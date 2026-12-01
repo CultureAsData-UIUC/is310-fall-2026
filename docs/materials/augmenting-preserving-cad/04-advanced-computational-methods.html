@@ -533,27 +533,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    .rename(columns<span class="op">=</span>{<span class="st">'index'</span>: <span class="st">'entity_type'</span>, <span class="dv">0</span>: <span class="st">'total_count'</span>})</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>totals[<span class="st">'entity_type'</span>] <span class="op">=</span> totals[<span class="st">'entity_type'</span>].<span class="bu">str</span>.replace(<span class="st">'_count'</span>, <span class="st">''</span>).<span class="bu">str</span>.upper()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="4c63412a" class="cell" data-execution_count="1">
+<div id="d0eb3a04" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
 
 <style>
-  #altair-viz-3d46fe6f4ba34ac281d4de60f11f4aa0.vega-embed {
+  #altair-viz-5f5ace2f971f463aafd8ffe80120fd98.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-3d46fe6f4ba34ac281d4de60f11f4aa0.vega-embed details,
-  #altair-viz-3d46fe6f4ba34ac281d4de60f11f4aa0.vega-embed details summary {
+  #altair-viz-5f5ace2f971f463aafd8ffe80120fd98.vega-embed details,
+  #altair-viz-5f5ace2f971f463aafd8ffe80120fd98.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-3d46fe6f4ba34ac281d4de60f11f4aa0"></div>
+<div id="altair-viz-5f5ace2f971f463aafd8ffe80120fd98"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-3d46fe6f4ba34ac281d4de60f11f4aa0") {
-      outputDiv = document.getElementById("altair-viz-3d46fe6f4ba34ac281d4de60f11f4aa0");
+    if (outputDiv.id !== "altair-viz-5f5ace2f971f463aafd8ffe80120fd98") {
+      outputDiv = document.getElementById("altair-viz-5f5ace2f971f463aafd8ffe80120fd98");
     }
 
     const paths = {
@@ -625,7 +625,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">lambda</span> x: (x <span class="op">-</span> x.<span class="bu">min</span>()) <span class="op">/</span> (x.<span class="bu">max</span>() <span class="op">-</span> x.<span class="bu">min</span>() <span class="op">+</span> <span class="fl">1e-9</span>)</span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Notice here though that I am normalizing the counts within each entity type, not across the whole dataset. This is because <code>PERSON</code> counts are on a completely different scale than <code>EVENT</code> counts, and I want to be able to compare genres within each entity type without one dominating the visualization.</p>
-<div id="96a35cad" class="cell" data-execution_count="2">
+<div id="5ba7624f" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>genre_means <span class="op">=</span> pd.read_csv(<span class="st">'../../assets/files/combined_novels_genre_entity_means.csv'</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>stacked_bar <span class="op">=</span> alt.Chart(genre_means).mark_bar().encode(</span>
@@ -647,23 +647,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-display" data-execution_count="2">
 
 <style>
-  #altair-viz-88db12e3200f4b8db76215085d6dcdee.vega-embed {
+  #altair-viz-935d7e77b78446d2895b5e1e17b8944c.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-88db12e3200f4b8db76215085d6dcdee.vega-embed details,
-  #altair-viz-88db12e3200f4b8db76215085d6dcdee.vega-embed details summary {
+  #altair-viz-935d7e77b78446d2895b5e1e17b8944c.vega-embed details,
+  #altair-viz-935d7e77b78446d2895b5e1e17b8944c.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-88db12e3200f4b8db76215085d6dcdee"></div>
+<div id="altair-viz-935d7e77b78446d2895b5e1e17b8944c"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-88db12e3200f4b8db76215085d6dcdee") {
-      outputDiv = document.getElementById("altair-viz-88db12e3200f4b8db76215085d6dcdee");
+    if (outputDiv.id !== "altair-viz-935d7e77b78446d2895b5e1e17b8944c") {
+      outputDiv = document.getElementById("altair-viz-935d7e77b78446d2895b5e1e17b8944c");
     }
 
     const paths = {
@@ -716,7 +716,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>This graph gives us a much better sense of how different genres use different kinds of entities. But it is still tricky to see the relationship. A heatmap would be a much better option.</p>
-<div id="76a25c9a" class="cell" data-execution_count="3">
+<div id="c8e44289" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>heatmap <span class="op">=</span> alt.Chart(genre_means).mark_rect().encode(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span>alt.X(<span class="st">'entity_type:N'</span>, title<span class="op">=</span><span class="st">'Entity Type'</span>),</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span>alt.Y(<span class="st">'genre:N'</span>, title<span class="op">=</span><span class="st">'Genre'</span>, sort<span class="op">=</span><span class="st">'-x'</span>),</span>
@@ -739,23 +739,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-display" data-execution_count="3">
 
 <style>
-  #altair-viz-0685fc773b2c4f32b967cba2a6272567.vega-embed {
+  #altair-viz-5ea1d3b8592c4326800ef972990ecb20.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-0685fc773b2c4f32b967cba2a6272567.vega-embed details,
-  #altair-viz-0685fc773b2c4f32b967cba2a6272567.vega-embed details summary {
+  #altair-viz-5ea1d3b8592c4326800ef972990ecb20.vega-embed details,
+  #altair-viz-5ea1d3b8592c4326800ef972990ecb20.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-0685fc773b2c4f32b967cba2a6272567"></div>
+<div id="altair-viz-5ea1d3b8592c4326800ef972990ecb20"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-0685fc773b2c4f32b967cba2a6272567") {
-      outputDiv = document.getElementById("altair-viz-0685fc773b2c4f32b967cba2a6272567");
+    if (outputDiv.id !== "altair-viz-5ea1d3b8592c4326800ef972990ecb20") {
+      outputDiv = document.getElementById("altair-viz-5ea1d3b8592c4326800ef972990ecb20");
     }
 
     const paths = {
@@ -1071,7 +1071,7 @@ Note
 <span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>fingerprint_df <span class="op">=</span> pd.DataFrame(fingerprint_rows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Which gives us the following genre vocabulary fingerprints:</p>
-<div id="6e72dd36" class="cell" data-execution_count="4">
+<div id="dd073200" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fingerprint_df <span class="op">=</span> pd.read_csv(<span class="st">'../../assets/files/combined_novels_genre_fingerprint.csv'</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>alt.Chart(fingerprint_df).mark_bar().encode(</span>
@@ -1084,23 +1084,23 @@ Note
 <div class="cell-output cell-output-display" data-execution_count="4">
 
 <style>
-  #altair-viz-d6aa2207a6bc4c5c993d23dc4f49e5fa.vega-embed {
+  #altair-viz-13d6188baa494868a3224970e1cb0a95.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-d6aa2207a6bc4c5c993d23dc4f49e5fa.vega-embed details,
-  #altair-viz-d6aa2207a6bc4c5c993d23dc4f49e5fa.vega-embed details summary {
+  #altair-viz-13d6188baa494868a3224970e1cb0a95.vega-embed details,
+  #altair-viz-13d6188baa494868a3224970e1cb0a95.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-d6aa2207a6bc4c5c993d23dc4f49e5fa"></div>
+<div id="altair-viz-13d6188baa494868a3224970e1cb0a95"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-d6aa2207a6bc4c5c993d23dc4f49e5fa") {
-      outputDiv = document.getElementById("altair-viz-d6aa2207a6bc4c5c993d23dc4f49e5fa");
+    if (outputDiv.id !== "altair-viz-13d6188baa494868a3224970e1cb0a95") {
+      outputDiv = document.getElementById("altair-viz-13d6188baa494868a3224970e1cb0a95");
     }
 
     const paths = {
@@ -1211,7 +1211,7 @@ Note
 <span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Matrix shape: </span><span class="sc">{</span>tfidf_matrix<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>tfidf_matrix<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> documents × </span><span class="sc">{</span>tfidf_matrix<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss"> terms"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Then if we visualize the genre centroids again, we should see fewer character names and more genre-distinctive terms:</p>
-<div id="ae8d4a60" class="cell" data-execution_count="5">
+<div id="53ec28cb" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fingerprint_df <span class="op">=</span> pd.read_csv(<span class="st">'../../assets/files/combined_novels_genre_fingerprint_without_entities.csv'</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize the updated genre centroids</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>alt.Chart(fingerprint_df).mark_bar().encode(</span>
@@ -1224,23 +1224,23 @@ Note
 <div class="cell-output cell-output-display" data-execution_count="5">
 
 <style>
-  #altair-viz-1fe5f2d6f58f43adbfeb458350ccd2b0.vega-embed {
+  #altair-viz-217c00eeec0344a49a7841cf823c4730.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-1fe5f2d6f58f43adbfeb458350ccd2b0.vega-embed details,
-  #altair-viz-1fe5f2d6f58f43adbfeb458350ccd2b0.vega-embed details summary {
+  #altair-viz-217c00eeec0344a49a7841cf823c4730.vega-embed details,
+  #altair-viz-217c00eeec0344a49a7841cf823c4730.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-1fe5f2d6f58f43adbfeb458350ccd2b0"></div>
+<div id="altair-viz-217c00eeec0344a49a7841cf823c4730"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-1fe5f2d6f58f43adbfeb458350ccd2b0") {
-      outputDiv = document.getElementById("altair-viz-1fe5f2d6f58f43adbfeb458350ccd2b0");
+    if (outputDiv.id !== "altair-viz-217c00eeec0344a49a7841cf823c4730") {
+      outputDiv = document.getElementById("altair-viz-217c00eeec0344a49a7841cf823c4730");
     }
 
     const paths = {
@@ -1470,7 +1470,7 @@ Note
 <span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">lambda</span> x: (x <span class="op">-</span> x.<span class="bu">min</span>()) <span class="op">/</span> (x.<span class="bu">max</span>() <span class="op">-</span> x.<span class="bu">min</span>() <span class="op">+</span> <span class="fl">1e-9</span>)</span>
 <span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This will give us a dataframe where each row is a genre-topic pair with the mean topic weight for that genre, normalized to a 0–1 scale within each topic. Now we can visualize this as a heatmap:</p>
-<div id="1899480c" class="cell" data-execution_count="6">
+<div id="548c191d" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>topic_genre_means <span class="op">=</span> pd.read_csv(<span class="st">'../../assets/files/combined_novels_topic_genre_means.csv'</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>alt.Chart(topic_genre_means).mark_rect().encode(</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span>alt.X(<span class="st">'topic:N'</span>, title<span class="op">=</span><span class="st">'LDA Topic'</span>),</span>
@@ -1492,23 +1492,23 @@ Note
 <div class="cell-output cell-output-display" data-execution_count="6">
 
 <style>
-  #altair-viz-ae868b804ff44de9b729d34e20d499c6.vega-embed {
+  #altair-viz-a9d80575fef04bfda576d2c8596b3e89.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-ae868b804ff44de9b729d34e20d499c6.vega-embed details,
-  #altair-viz-ae868b804ff44de9b729d34e20d499c6.vega-embed details summary {
+  #altair-viz-a9d80575fef04bfda576d2c8596b3e89.vega-embed details,
+  #altair-viz-a9d80575fef04bfda576d2c8596b3e89.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-ae868b804ff44de9b729d34e20d499c6"></div>
+<div id="altair-viz-a9d80575fef04bfda576d2c8596b3e89"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-ae868b804ff44de9b729d34e20d499c6") {
-      outputDiv = document.getElementById("altair-viz-ae868b804ff44de9b729d34e20d499c6");
+    if (outputDiv.id !== "altair-viz-a9d80575fef04bfda576d2c8596b3e89") {
+      outputDiv = document.getElementById("altair-viz-a9d80575fef04bfda576d2c8596b3e89");
     }
 
     const paths = {
