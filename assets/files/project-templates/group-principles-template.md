@@ -64,9 +64,6 @@ Aim for approximately four to six substantive principles. Add or remove the repe
 
 **Limits or disagreement:**
 
-## Shared Resources
-
-List the scholarship, datasets, archives, platforms, APIs, collections, and tools that most directly informed the principles. For each resource, include a link or citation and a short note about its value and any access or reuse restrictions.
 
 ## Contributions
 
