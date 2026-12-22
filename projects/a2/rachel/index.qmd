@@ -1,0 +1,103 @@
+---
+title: Representing Music Collaborations as Cultural Data
+author: Rachel T.
+toc: true
+execute:
+  enabled: false
+subtitle: An Analysis of Pop and Hip-Hop Collaborations Through MusicBrainz
+date: '2026-12-10'
+---
+
+[Group A2 project](../index.qmd)
+
+## Introduction
+Music platforms and institutions have different ways of organizing music, whether it is through genres, rankings, artist relationships, or other forms of information. These categories can affect how music is presented even if they help users in finding and understanding music. I planned to investigate pop artists' collaborations with hip-hop, rap, and R&B performers between 2010 and 2025 for my personal project. I specifically wanted to look at how record labels, song versions, and artist credits reflect these collaborations.
+The relationship between pop and hip-hop has also been shaped by radio stations and the music industry, which contributed to hip-hop becoming more mainstream (Coddington).
+In order to investigate this, I generated a custom dataset with 57 songs and audited MusicBrainz both manually and automatically. I intended to assess the consistency of these partnerships by comparing the data I manually gathered with the data obtained via the MusicBrainz API. Through this method, I discovered that the identification and interpretation of musical collaborations can be affected by variations in entity types, song versions, metadata formatting, and computational techniques.
+
+## Creating the Custom Dataset
+
+I chose to concentrate on pop singers for my custom dataset since I had been listening to their music lately, which sparked my curiosity about their collaborations with artists from other genres, especially hip-hop, rap, and R&B. I thought it would be fascinating to look at the records of these collaborations because I like listening to these genres as well.
+I used MusicBrainz to look for the releases and artist credits of songs that were released between 2010 and 2025. Before turning the data into a CSV file, I first organized it in Microsoft Excel. This made the data I gathered accessible through Python and gave me a summary of it.
+There are 13 columns and 57 records in my dataset. The song title, release year, pop artist, collaborating artist, collaborator genre, collaboration credit, song version, and record labels are all included in each entry, which is uniquely identified. In order to record where the information originated from and any questions I had, I also provided notes and source links.
+I had to think about what information was important and how I wanted to portray it while gathering the data. Some songs, for instance, had several versions, such as remixes, while others had distinct record labels or release dates. In order to highlight these variations, I made the decision to add a column for song versions. Without this distinction, collaborations that appeared exclusively in remixes could.
+Gathering information about record labels presented another difficulty. Depending on the country of distribution, some releases had different labels, while others had none at all. I noted unavailable labels as "Unknown" and gave comments explaining these uncertainties rather than assuming the information.
+These changes made it clear to me that building a dataset involves more than just gathering data. What users may learn from the dataset depends on choices regarding which fields to include, how to classify artists, and how to represent missing data.
+
+## Auditing Existing Culture as Data
+
+I decided to use MusicBrainz, a collaborative music database that gathers and arranges music metadata through community contributions, for my audit. I wanted to see if the data I manually gathered matched the data that was computationally extracted because MusicBrainz was also the main source for my own dataset.
+In order to investigate how information can differ based on the chosen release, I first manually audited three songs from nine different releases. I then extended my audit to look at all 57 songs in my initial dataset using Python and the MusicBrainz API.
+One challenge I came across was that the links I collected were directed to different MusicBrainz entity types. Of the 57 songs, 7 were releases, 14 were recordings, and 36 were release groups. Each entity type contains distinct information and expresses music in a unique way. As a result, instead of using the same retrieval technique for every song, I changed my Python software to obtain information based on the entity type.
+56 of the API queries made during my automated audit were successful, and one returned a 400 status code. With an emphasis on artist credits, release years, and record labels, I compared the obtained data with my original dataset.
+
+Out of 57 records, 48 correctly matched both artists for artist credits, five needed additional examination, and four had no artist credits at all.
+Release groups had the highest match rate (around 88.9%) when comparing artist credit matches across entity categories, followed by recordings (85.7%) and releases (57.1%). Nevertheless, my approach to information retrieval and the unequal distribution of entity kinds may potentially have an impact.
+
+After more analysis, it was found that all five of the tracks that needed to be reviewed matched the pop artist but not the collaborative artist. For instance, DaBaby and Ice Spice were not included in the artist credits received for Dua Lipa's "Levitating" and Taylor Swift's "Karma (Remix)," respectively. This shows how crucial it is to distinguish between different versions of songs while analyzing musical collaborations.
+"Lemon," a joint song by Rihanna and N.E.R.D., is another example. The returned credits contained "N.E.R.D." without the last period, even though my original dataset contained "N.E.R.D." This discrepancy led to the comparison failing because my software relied on exact string matching. This is not necessarily a sign of a mistake in MusicBrainz, but rather a shortcoming in my computational approach.
+
+## What the Datasets Reveal Together
+Prior to conducting the audit, I created my own dataset, which made it easier for me to understand the significance of the categorization of musical data. I was able to figure out differences in releases, artist credits, and song versions while manually gathering data. Nevertheless, in order to determine whether the data matched, my automated audit depended on certain criteria.
+Despite representing the same selection of songs, these datasets take different approaches to the data. While MusicBrainz employs many object types to categorize music, my unique dataset focuses on the connections between artists from various genres. Each dataset's goal affects the information's organization and emphasis.
+My original dataset's unique identifiers and MusicBrainz links allow the datasets to be merged. Comparing them, however, does not guarantee that each field contains the same data. Release groups, for instance, may include several releases, whereas recordings are specific recorded performances.
+This relates to the more general research issue presented by our group regarding the ways in which platforms and organizations classify music into genres, ranks, and other categories. MusicBrainz uses its metadata structure to classify music, whereas other platforms use popularity or artist relationships. These choices might affect what is apparent, what might be missed, and how scholars understand artist relationships.
+
+
+The links in my dataset referred to three different
+MusicBrainz entity types: recordings, releases, and
+release groups.[^entity-types]
+
+
+## Limits, Ethics, and Uncertainty
+
+The fact that my custom dataset does not include every collaboration between pop, hip-hop, rap, and R&B musicians from 2010 to 2025 is one of its limitations. Because I mainly focused on English-language or US-based collaborations, my findings may not fully reflect musical partnerships around the world.
+The classification of genres is an additional limitation. Throughout their careers, artists can perform in a variety of genres, and classifying them into a single genre may oversimplify their musical identities. As a result, my dataset's genre classifications shouldn't be taken as definitive accounts of every musician.
+There are limitations to my computational approach as well. When comparing artist credits, I changed the names of the artists to lowercase, however formatting and punctuation variations could still result in disparities. Therefore, a failed match does not always mean that a collaborating artist isn't included in MusicBrainz.
+Furthermore, only record label data is directly collected from release entities by my program. Therefore, the absence of record labels in my audit does not always mean that the data is not there elsewhere in MusicBrainz. The comparison cannot be considered as a completely independent verification of its accuracy because my initial dataset also depended on MusicBrainz.
+I utilized ChatGPT to help me debug my Python code during this process. In order to better understand why some comparisons failed, I looked at the outputs and looked into differences rather than just depending on the first results. This showed how crucial it is to combine human understanding with computational approaches when dealing with cultural data.
+
+My automated audit did not retrieve record label
+information for every song.[^label-limitation]
+
+[^label-limitation]: My Python program only retrieves
+record labels directly from release entities. Missing
+values therefore do not necessarily indicate that
+MusicBrainz lacks this information.
+
+## Conclusion
+
+Through creating my custom dataset and auditing MusicBrainz, I learned that transforming music into organized data calls for making decisions about categorizing, interpretation, and what information should be included. I was able to look at more music thanks to computational approaches, but they also had limitations that required manual inspection.
+In the end, how platforms and organizations classify music can affect how artist collaborations are portrayed and comprehended. Researchers should take into account how the data was collected, what its categories represent, and what information might have been missed rather than considering music metadata as a complete representation of musical culture.
+
+## Reproducibility and Reuse
+
+- **Group repository:** [IS 310 Fall 2026 Group a2](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/tree/main)
+- **Custom dataset:** [Music Collaborations Dataset](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Rachel/data/music_collaborations_dataset.csv)
+- **Notebook and code:** [Computational Analysis](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Rachel/code/analysis.ipynb)
+- **Documentation:** [README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Rachel/code/README.md/)
+- **License and reuse conditions:** This project follows the licensing terms established by IS 310 Group A2. All original Python scripts and Jupyter Notebooks are licensed under the MIT License, while the datasets, documentation, and visualizations are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). Researchers may reuse and modify these materials according to their respective licenses. Third-party materials and information originating from external platforms remain subject to their original rights and applicable terms.
+- **Suggested citation:** Tam, Rachel. 2026. "Representing Music Collaborations as Cultural Data: Exploring Pop, Hip-Hop, and R&B Collaborations Through MusicBrainz." University of Illinois Urbana-Champaign, IS 310.
+
+## Works Cited
+
+Barrett, Margaret. “‘Creative Collaboration’: An ‘Eminence’
+Study of Teaching and Learning in Music Composition.”
+*Psychology of Music*, vol. 34, no. 2, 2006, pp. 195–218.
+<https://doi.org/10.1177/0305735606061852>.
+
+Coddington, Amy. *How Hip Hop Became Hit Pop: Radio, Rap,
+and Race*. University of California Press, 2023.
+
+MusicBrainz. *MusicBrainz*. MetaBrainz Foundation,
+<https://musicbrainz.org/>.
+
+MusicBrainz. “MusicBrainz API.” *MusicBrainz*,
+<https://musicbrainz.org/doc/MusicBrainz_API>.
+
+MusicBrainz. “MusicBrainz Database.” *MusicBrainz*,
+<https://musicbrainz.org/doc/MusicBrainz_Database>.
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Rachel/data-essay-template.qmd) · [Group overview](../index.qmd)

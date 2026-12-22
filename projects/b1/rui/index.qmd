@@ -1,0 +1,115 @@
+---
+title: Who Is the Lesson For? Divine Punishment Myths as Data
+author: Rui Y.
+toc: true
+execute:
+  enabled: false
+subtitle: Retellings in Greek and Roman sources, and how Theoi.com files them
+date: '2026-12-11'
+---
+
+[Group B1 project](../index.qmd)
+
+## Introduction
+
+Greek myths of divine punishment are often described as teaching tools: Niobe boasts and loses her children, Arachne challenges Athena and becomes a spider. My project tests that description. I ask: **when ancient authors tell a punishment myth, what do they use it to do, and is it the same each time the story is retold?**
+
+I built a dataset of 72 versions of 50 punishment myths, each tied to one ancient source, with 111 separate claims about what each version is used to teach. I then audited Theoi Greek Mythology (theoi.com), a large public site that quotes ancient sources under entries for gods and other beings. My argument is that "punishment myth" is not a stable kind of story but a way of classifying stories. My dataset and Theoi each make some versions visible and others hard to see, depending on what the classification is organised around. In mine it is the lesson; in Theoi's it is the god.
+
+## Creating the Custom Dataset
+
+Narrowing my Milestone 1 topic and separating evidence from interpretation produced two design decisions.
+
+First, **one row is one version of a myth in one source**, not one myth. Niobe in Homer's *Iliad* and Niobe in Ovid's *Metamorphoses* are different rows, because they are doing different things. Buxton argues that Greek myths have to be read through the settings in which they were told, such as the household, the festival and the theatre.[^buxton] My `narrative_frame` field turns that argument into a column: is the story told by the poet, sung by a chorus, summarised in a handbook, or used by a character to persuade someone?
+
+Second, **interpretations live in a separate table**. Each claim has a function code (for example `MORTAL_LIMITS`, `XENIA`, `ETIOLOGY`), an evidence type (`explicit_in_text`, `implied_in_text`, `scholarly`, or `compiler_inference`), a confidence level, and, where relevant, an alternative reading. Of the 111 claims, 84 are stated outright by the source, 19 are implied by the plot, one comes from scholarship, and seven are only my inference. Sixteen are marked contested.
+
+I also had to decide whose myths count. Sixteen versions are Latin, mostly Ovid. I kept them, because for Arachne and for Baucis and Philemon Ovid is the earliest full telling to survive. But I marked them as Roman reception: an Ovidian version cannot stand in for what an earlier Greek audience heard.
+
+The clearest evidence for the version-level design is a single myth told twice:
+
+| Version | Source and frame | What the story is used to do |
+|---|---|---|
+| V013 | Homer, *Iliad* 24.601–617, exemplum in a speech | Achilles tells grieving Priam that even Niobe "remembered food" (*emnēsato sitou*), to persuade him to eat. `CONSOLATION_PERSUASION` |
+| V014 | Ovid, *Met.* 6.146–312, poet's narration | Niobe's pride and her refusal to worship Latona destroy her. `MORTAL_LIMITS` |
+
+In Homer, Niobe is not mainly a warning about pride. She is a precedent for surviving grief. A myth-level row would have made her one thing.
+
+Actaeon shows the same split, and it reaches into the question of whether the gods are just. In Euripides' *Bacchae* (337–340), Cadmus uses Actaeon's boast against Artemis to warn Pentheus. In Ovid, the narrator says that if you look closely you will find "bad luck, not a crime" (*fortunae crimen… non scelus*, *Met.* 3.141–142). He then reports that people argued over whether Diana was too harsh (3.253–255). I created `DIVINE_ARBITRARINESS` for cases like this, so that "teaching tool" would not be the only answer the data could give. Twelve claims carry that code.
+
+## Verifying What I Had Built
+
+The most important change in the final stage came from how the dataset was made. An AI model drafted the first rows and claims from its own knowledge of the texts, not from texts in front of it (see the AI statement in the [README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/rui-greek-mythology/README.md#12-ai-use-statement)). So the line numbers were exactly the kind of evidence a reader should not take on trust.
+
+I wrote `verify_loci.py` to turn each citation into a standard text reference, download that passage in Greek or Latin from the Perseus Scaife library, and check that the passage names the myth's figure. Of 68 loci it could fetch, 67 do. The exception, Sophocles' *Ajax* 758–777, is the right passage, but the seer Calchas never names Ajax there; he calls him "that man". The check also showed that Ovid never names Callisto (she is "the girl from Nonacris"), so a name search fails even though the reference is correct. Four works (Apollodorus' *Epitome*, Callimachus, Antoninus Liberalis and Bacchylides) are not available in Perseus under the identifiers I used, and remain unchecked. For 96 of the 103 claims based on the text, the output now stores a stable link and the opening words of the passage, so a reader can check a claim without relying on my summary.
+
+## Auditing Existing Culture as Data
+
+Theoi is a large, volunteer-run reference site that organises Greek mythology by gods and other beings, quoting ancient passages in older English translations under each entry. Its structure decides where a story lives. My audit question was **which of my versions Theoi represents, and how its classification shapes that**.
+
+`myth_audit.py` first checks whether each linked Theoi page cites the same work near the same lines. For the 20 versions with no page of their own, it searches 43 of Theoi's pages for gods and the Underworld. The Milestone 2 feedback warned me that "I could not find a page" is not the same as "Theoi omits the myth". So I gave every version a category and then read every page that the automatic check could not settle.
+
+That reading became my meaningful methodological failure. **The automatic result was wrong for 11 of the 24 versions I reviewed.** Theoi quotes the Tantalus and Sisyphus passages under the heading "Odyssey Book 11 (the Nekyia)", with no line numbers, so the matcher missed passages that were there. Meanwhile, name searches "found" things that were not there: the island of Ikaros for Icarus, the Giant Eurytos for Homer's archer, and "Alkyone" inside the Giant *Alkyoneus*. My first rule even counted the island as evidence for Icarus. After review:
+
+| Theoi coverage (72 versions) | Versions |
+|---|---|
+| Own page, citing this source | 49 |
+| Own page, telling the story from other sources | 3 |
+| No own page; this source quoted under another figure or god | 4 |
+| No own page; figure appears, but not this version | 8 |
+| Not found on any searched page | 8 |
+
+The gaps are not random. All 17 versions about titans, giants, demigods, nymphs and satyrs have a page of their own, but 19 of 50 mortal versions (38%) do not. Seven of the eight versions not found at all are about mortals.
+
+The reason lies in Theoi's categories. It files punishment stories under the punishing god: "Wrath of Artemis", "Wrath of Hermes". Yet there is no "Wrath" page for Zeus, Poseidon or Apollo, the gods who punish most often in my data. Six of the 20 versions with no page of their own are punished by Zeus. Stories with no divine punisher have no obvious place at all: Icarus, who disobeys his father and falls; Oedipus, destroyed through an oracle; the Myth of Er, where judges of the dead punish. When Theoi does tell such a story, it reassigns it to a god's role. Baucis and Philemon become a "Wrath of Hermes" story, and Zeus' speech about Aegisthus becomes one of Hermes' errands.
+
+## What the Datasets Reveal Together
+
+Because both datasets cite the same ancient lines, they can be joined passage by passage, and joining them shows that each classification hides what the other shows.
+
+Theoi asks *who punished?* So it holds the gods' anger well, but it loses a punishment story when the punisher is Zeus, or no one, or an oracle. My dataset asks *what is the story used to teach?* So it holds Niobe-as-consolation and Ovid's doubts about Diana, but it inherits the assumption in its own column name, `transgression`, that someone did wrong. The boundary cases show the strain. In *Prometheus Bound*, Io has done nothing (V062). Ovid's Ceyx and Alcyone suffer with no crime, although Apollodorus punishes the same couple for calling themselves Zeus and Hera (V060–V061). The audit made me revise my documentation: `transgression` now explicitly records the offence *as the source frames it*, including "not stated" and "none", rather than my judgement.
+
+Detienne and Vernant's work on sacrifice offers a useful contrast.[^vernant] Their reading of Hesiod's Prometheus treats the myth as founding a practice: why humans burn bones for the gods and keep the meat (*Theogony* 556–557). Neither a lesson-based nor a god-based classification captures that well. In my data it survives only as `ETIOLOGY`, one function among fifteen. This supports the broader point that myth was part of how Greek culture organised itself, not just a store of morals.[^survey]
+
+## Limits, Ethics, and Uncertainty
+
+Several limits remain. Theoi has thousands of pages and I searched 43, so "not found" means "not found where a site organised by gods would put it". The function claims are readings, not facts: the 16 contested claims and seven inferences are flagged so they can be filtered out. The checker confirms that a passage names the right figure, not that every line in a long range is exact. My descriptions of the three scholarly sources have not yet been checked against the books.
+
+AI assistance shaped the first draft of the data and code. I therefore treated its output as a hypothesis to check against Perseus and Theoi, not as evidence, and recorded where it failed: a wrong Theoi link for Pentheus, and the Icarus false match.
+
+## Conclusion
+
+Punishment myths do not teach one lesson each time they are told. The same Niobe consoles in Homer and warns in Ovid; the same Actaeon is guilty in Euripides and unlucky in Ovid. But the larger finding is about classification. Whether a story counts as a "punishment myth", and whether it is visible at all, depends on what the dataset is organised around. Theoi's god-centred structure leaves mortals, Zeus' victims and stories with no punisher at the edges. My lesson-centred structure brings them in, but has to keep reminding itself that some of its "transgressors" did nothing wrong.
+
+## Reproducibility and Reuse
+
+- **Group repository:** [is310-fall-2026-group-b1](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1)
+- **Custom dataset:** [data/myth_versions.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/rui-greek-mythology/data/myth_versions.csv) and [data/function_claims.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/rui-greek-mythology/data/function_claims.csv)
+- **Audit data:** [output/theoi_coverage.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/rui-greek-mythology/output/theoi_coverage.csv), with my review in [data/theoi_coverage_review.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/rui-greek-mythology/data/theoi_coverage_review.csv)
+- **Code:** [scripts/myth_audit.py](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/rui-greek-mythology/scripts/myth_audit.py) and [scripts/verify_loci.py](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/rui-greek-mythology/scripts/verify_loci.py)
+- **Verification output:** [output/locus_check.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/rui-greek-mythology/output/locus_check.csv) and [output/claim_evidence.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/rui-greek-mythology/output/claim_evidence.csv)
+- **Documentation:** [README.md](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/rui-greek-mythology/README.md)
+- **License and reuse conditions:** See the group repository's LICENSE. Quoted Greek and Latin passages come from public-domain Perseus editions. Theoi pages are not redistributed. Please don't reuse function claims as settled facts about what a myth "means".
+- **Suggested citation:** Yang, Rui. "Who Is the Lesson For? Divine Punishment Myths as Data." IS 310 Culture as Data, University of Illinois, Fall 2026.
+
+## Works Cited
+
+Buxton, Richard. *Imaginary Greece: The Contexts of Mythology*. Cambridge University Press, 1994.
+
+Detienne, Marcel, and Jean-Pierre Vernant, editors. *The Cuisine of Sacrifice among the Greeks*. Translated by Paula Wissing, University of Chicago Press, 1989.
+
+"V. Mythology." *New Surveys in the Classics*, vol. 46, 2016, pp. 64–78.
+
+Perseus Digital Library. Scaife Viewer, Tufts University, [scaife.perseus.org](https://scaife.perseus.org). Accessed 11 Dec. 2026.
+
+Theoi Project. *Theoi Greek Mythology*, [www.theoi.com](https://www.theoi.com). Accessed 11 Dec. 2026.
+
+Ancient texts are cited by standard book and line numbers, following the Perseus editions linked in `output/locus_check.csv`.
+
+[^buxton]: Buxton, *Imaginary Greece*. This is the reason for the `narrative_frame` field.
+[^vernant]: Vernant's essay in Detienne and Vernant, *The Cuisine of Sacrifice*, is the source of claim C002, the only claim in the dataset coded as `scholarly`.
+[^survey]: "V. Mythology," *New Surveys in the Classics* 46.
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/rui-greek-mythology/data-essay.md) · [Group overview](../index.qmd)

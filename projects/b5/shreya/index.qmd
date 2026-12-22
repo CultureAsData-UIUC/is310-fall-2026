@@ -1,0 +1,89 @@
+---
+title: 'Beyond the Numbers: Student Mental Health and Academic Performance'
+author: Shreya A.
+toc: true
+execute:
+  enabled: false
+date: '2026-12-10'
+---
+
+[Group B5 project](../index.qmd)
+
+## Introduction
+Students face various stresses which can have an impact on both their psychological wellbeing and educational progress. Looking at available data relating to student psychology, though, I recognized that a lot of the data is around assessing students’ stress rather than analysing why they may be stressed. 
+For my project, I wanted to analyze the various causes of stress for students as well as recognize gaps in knowledge relating to students’ educational experiences which are not always captured within current student psychology data. I then analyzed 60 items of publicly available data relating to universities
+alongside a 1,000-item mental health data set from Kaggle. Even though the Kaggle data provides details on students’ stress, psychological issues, and educational outcomes, my data emphasized the underlying reasons for students’ psychological issues. I aimed to demonstrate through my project how the way we gather 
+and structure data can influence our interpretation of students’ experiences. Even where there are no gaps in data, it does not necessarily provide complete insight into students’ situations. Research by Eisenberg et al. (2009) found that depression was associated with lower GPAs and a higher likelihood of dropping 
+out of college.
+
+## Creating the Custom Dataset
+For my custom dataset, I focused on public university resources that discuss student mental health, stress, and academic performance. I chose these resources because university websites are one of the places students can go to learn about mental health and find support. I organized 60 passages into a 
+CSV file and created categories based on mental health concerns, sources of pressure, academic impact, and the type of evidence provided. I also included the source links so that others could refer back to the original information. There were two key steps for creating my dataset. Firstly, I extracted information from university 
+websites and formed a smaller part from it, which would have been related to student mental health. Secondly, I structured those parts in categories in a CSV file. I provided the name of the university, title of the source, and the source link in order not to lose access to the original information after structuring it. It seemed to me 
+very necessary since the person who would analyze my dataset can interpret the passage in his or her way differently from mine. One of the challenges was deciding how to categorize each passage because 
+students can experience multiple types of stress at the same time. I included a category called "Not stated" to avoid making assumptions about information that was not mentioned. After creating the dataset, I used Python and Pandas to check for duplicate IDs, count the different categories, and create visualizations. 
+I found that 35 of the 60 passages discussed stress, with academic pressure being mentioned in 12 passages and financial pressure in 10. Something that stood out to me was that 37 of the 60 passages did not directly mention an academic impact. Although these resources discussed mental health, they did not always explain 
+how it could affect students academically. It is also important to recognize that these findings reflect the information provided by universities rather than the actual experiences of individual students. I also recognized that 39 of the 60 items gave generalized advice rather than presenting data from research or surveys. 
+This highlighted the importance of recognizing which sources of information were being used when analyzing the items. For instance, while universities may guide students in dealing with financial pressures, they do not necessarily provide statistics on how many students face these pressures. I added a "type of evidence" 
+category to recognize these differences. Additionally, I recognized that 20 items did not specify what was causing the pressure. Rather than making assumptions about the source of pressure, I listed these items under a separate "Not stated" category.
+
+![Sources of Pressure](images/figure-01.png)
+
+![Academic Impact](images/figure-02.png)
+
+[Custom Dataset](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/shreya-mental-health/data/student_mental_health.csv)
+
+[Data Dictionary](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/shreya-mental-health/data_dictionary.md)
+
+[Python Analysis](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/shreya-mental-health/mental_health_analysis.py) 
+
+## Auditing Existing Culture as Data
+For my existing dataset, I chose the University Students Mental Health dataset from Kaggle because it includes information about mental health, academic performance, and study habits. The dataset contains 1,000 records and 16 columns. I used Python and Pandas to look through the dataset and found that there were no missing 
+values or duplicate rows. However, something that stood out to me was how much information was still missing about students' personal experiences. For example, the dataset includes study stress levels but does not explain what is causing that stress. I also found that 483 records indicated depression, 474 indicated anxiety, 
+and only 67 indicated mental health support. When I compared mental health support and specialist treatment, I found that the values were identical across all 1,000 records. This made me question whether these two categories were collected separately or whether one was created using the other. Without knowing more about how 
+the dataset was created, it is difficult to determine what these numbers actually represent. This part of the project made me realize that checking for missing values is not enough to determine the quality of a dataset. It is also important to understand where the information came from, how it was collected, and what information 
+was left out. Asher BlackDeer et al. (2023) also looked at how depression and anxiety relate to academic performance among college students.
+
+![Mental health support and specialist treatment](images/figure-03.png)
+[Original Kaggle Dataset](https://www.kaggle.com/datasets/junnn0126/university-students-mental-health)
+[Dataset Audit](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/shreya-mental-health/dataset_audit.md) 
+
+## What the Datasets Reveal Together
+While analyzing both datasets, I recognized that financial issues were mentioned in 10 of my 60 entries, but financial pressure was not included as a category in the Kaggle dataset. This prompted me to consider how two students can experience similar levels of stress for different reasons. While my dataset provides 
+more detail on why students experience stress, I was unable to use the information from university resources to determine how widespread these issues are. I also kept the two datasets separate because my dataset focused on university resources rather than individual student responses. Interestingly, both datasets lacked certain 
+information, although in different ways. Had I only analyzed the Kaggle dataset, I probably would not have considered the different causes of student stress as much as I did. Heckman et al. (2014) found that 71% of the students in their study experienced financial stress. This made me question why financial pressure was not included 
+in the Kaggle dataset. Another thing that I found fascinating was how the representation of academic performance varied in both datasets. In the Kaggle dataset, there were details on the GPA of the students, study behavior, and how they were engaged academically. On the other hand, my dataset analyzed how the universities talked about 
+the effects of mental health on students’ academic performance. There are some things about academic performance that cannot always be captured through the use of grades. For instance, a student may perform well in their studies, but they might have trouble motivating themselves to study and even complete their assignments. Analyzing 
+their GPA would not reveal that they are experiencing problems. It is for this reason that I believe it is good to have both datasets. While the numerical data allows for easy comparison of information, the written resources. While the numerical data allows for easy comparison of information, the written resources provide more context 
+about the challenges students face and help us understand aspects of their academic experiences that may not be reflected in the numbers.
+
+## Limits, Ethics, and Uncertainty
+One of the main limitations of my dataset is that I only included 60 passages from university resources. These resources do not represent every university or every student's experience with mental health. Universities may also discuss certain mental health concerns more than others depending on the resources and 
+services they offer. Another limitation was deciding which category each passage belonged to. Some passages discussed multiple concerns, but organizing them into specific categories meant that some information was lost. I also think it is important to be careful when working with mental health data because everyone's 
+experiences are different and cannot always be explained through numbers. With the Kaggle dataset, I was unable to  find enough information about how the data was collected. Because of this, I cannot assume that the findings reflect the experiences of college students in general.
+
+## Conclusion
+Prior to starting on this project, I had not really considered which pieces of information might be excluded when constructing a data set. Initially, I didn’t recognise any real issues with the Kaggle data set as it contained no missing data. It was only once I compared this data set with my own that I began to recognize 
+omissions within datasets. For instance, while we can recognise how stressed someone is, this does not always provide us with knowledge regarding what problems they are facing. I believe that recognising these omissions should be considered when analyzing data, particularly where data relates to personal information. 
+
+## Reproducibility and Reuse
+I included both datasets, my Python code, visualizations, and documentation in our group GitHub repository. I also created a data dictionary to explain what each category in my dataset means. Anyone interested in my project can download the files and run the Python script to reproduce my analysis. If someone wanted 
+to build on my research, they could include resources from more universities or explore other sources of student stress. However, the findings should not be used to make assumptions about individual students or diagnose mental health concerns. Anyone reusing the data should also review the original sources and their 
+reuse conditions.
+
+[GitHub Project Repository](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/tree/main/milestone_4_final_project_submission/shreya-mental-health)
+
+## Works Cited
+Asher BlackDeer, A., Patterson Silver Wolf, D. A., Maguin, E., & Beeler-Stinn, S. (2023). Depression and anxiety among college students: Understanding the impact on grade average and differences in gender and ethnicity. *Journal of American College Health, 71*(4), 1091–1102. <https://doi.org/10.1080/07448481.2021.1920954>
+Eisenberg, D., Golberstein, E., & Hunt, J. B. (2009). Mental health and academic success in college. *The B.E. Journal of Economic Analysis & Policy, 9*(1). <https://doi.org/10.2202/1935-1682.2191>
+Heckman, S., Lim, H., & Montalto, C. (2014). Factors related to financial stress among college students. *Journal of Financial Therapy, 5*(1). <https://doi.org/10.4148/1944-9771.1063>
+Kaggle. University Students Mental Health. <https://www.kaggle.com/datasets/junnn0126/university-students-mental-health>
+
+## AI Use Disclosure
+I used ChatGPT to help with organizing my dataset, errors in my Python code, and revisions to my essay.
+
+---
+
+**Suggested citation:** Shreya A. (2026). *Beyond the Numbers: Student Mental Health and Academic Performance*. IS 310, University of Illinois Urbana-Champaign.
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/shreya-mental-health/data-essay.qmd) · [Group overview](../index.qmd)

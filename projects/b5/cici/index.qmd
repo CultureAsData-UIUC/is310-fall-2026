@@ -1,0 +1,97 @@
+---
+title: Three Hours Is Not Three Hours
+author: Cici Z.
+toc: true
+execute:
+  enabled: false
+subtitle: How college advice and a Kaggle dataset define social media distraction
+date: '2026-12-11'
+---
+
+[Group B5 project](../index.qmd)
+
+## Introduction
+
+Three hours on social media can mean so many different things. It could be a group chat planning a project, a LinkedIn session before a career fair, or (honestly, more often for me) scrolling TikTok in bed. At the start of the semester, my group wanted to know how habits like gaming, sleep, and social media affect grades. But the more I worked with the data, the more I started wondering about something else: who actually decides what counts as "distraction"?
+
+For this project, I made a dataset of 64 passages from 40 public U.S. college web pages that give students advice about social media. I also audited a Kaggle dataset called the *Student Productivity & Digital Distraction Dataset*. My argument is that colleges decide whether social media is distracting based on purpose, timing, and intention, but the Kaggle dataset can only record how much someone uses it, and social media doesn't even affect its productivity score!
+
+## Creating the Custom Dataset
+
+My original plan was a diary study where UIUC students would log every time they used social media and why. After Milestone 1 feedback though, I realized that collecting my classmates' routines for a public dataset would cause a lot of privacy and consent problems. So instead, I decided to look at the advice colleges publicly give students about social media.
+
+I searched for pages in four groups (study tips, counseling and wellbeing, career services, and community for new students) between October 21 and November 3, 2026. Each row in [`items.csv`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/cici-social-media/data/items.csv) is one passage, meaning one piece of advice or one claim, not a whole page. I did it this way because one page can say a few different things. For example, a Northern Arizona University finals guide tells students to put their phones away, but then right after says students who need education apps can just use Do Not Disturb instead (I005, I006). If I had labeled the whole page as "distracting," I would have lost that second idea.
+
+Turning the pages into data took two steps. First, I paraphrased each passage and kept its URL. Then I labeled each paraphrase with fields like `stated_purpose`, `boundary_framing` (distracting, productive, or conditional), `boundary_rule`, `evidence_cited`, `responsibility_frame`, and `speaker_role`.
+
+The biggest decision I made was adding a "conditional" category. At first I thought everything would be either good or bad, but a lot of advice actually says social media is okay only sometimes. For example, Lone Star College's tutoring center offers to lend students a Pomodoro timer if their phone's timer distracts them (I008). The phone isn't banned, but it's only okay until it starts pulling you in, and then the college steps in to help. On the flip side, a Missouri State career blog says LinkedIn is not the place for memes or pictures of your food (I050). There, social media counts as productive, but only if you look professional!
+
+![How advice frames social media by purpose, counted by passage (left) and by page (right).](images/figure-01.png)
+
+My script, [`script.py`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/cici-social-media/code/script.py), checks that every label is in my category list, looks for duplicate rows, and flags any passage with quotation marks so I know I actually paraphrased. It also makes the chart above. What stood out to me is that **24 of 25 study-focus passages call social media distracting or conditional, but 20 of 26 networking and community passages call it productive.** Since some pages had more passages than others, I also made a version where each page only counts once, and the pattern stayed roughly the same (21 of 22 and 18 of 24).
+
+I also noticed something interesting about who is supposed to fix the problem. When advice calls social media distracting, it tells the individual student to change 18 out of 22 times (put your phone away, delete the app, etc.). But when advice calls it productive, it points to the college's own services 10 out of 21 times, like LinkedIn workshops. So it kind of seems like social media only counts as "good" when the college is the one organizing it.
+
+## Auditing Existing Culture as Data
+
+The Kaggle dataset was uploaded by Mansehaj Preet under a CC0 license. It has 20,000 rows and says it can be used to study how phone use, social media, and gaming affect productivity and academic performance. Gebru et al. (2021) argue that datasets should come with documentation explaining how and why they were made, and this one actually has a short version of that. It says the data was "synthetically generated using Python" and that `productivity_score` comes from "a weighted formula," but it never says what the weights are.
+
+My audit question was how this dataset turns distraction and productivity into numbers. In my [audit notebook](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/cici-social-media/notebooks/audit_kaggle.ipynb), I first checked the data against the description. Almost every correlation between the columns is 0, so things like sleep and stress have nothing to do with each other. That makes sense if every column was made separately. I also found that `student_id` just counts from 1 to 20,000.
+
+Next, I used a linear regression to figure out the productivity formula. It turned out to be 4 × study hours + 2.5 × sleep hours − 1.5 × phone hours + 0.15 × attendance − stress + 0.3 × focus, rescaled to 0 to 100. My formula matches all 20,000 rows exactly!
+
+![The weights in productivity_score. Social media, YouTube, and gaming hours are all 0.](images/figure-02.png)
+
+This was honestly the biggest surprise of my whole project. Even though the dataset is literally named for digital distraction, **social media, YouTube, and gaming hours don't affect productivity at all.** The only "distraction" in the formula is total phone hours, and every hour counts the same no matter what you're doing on your phone. Additionally, `final_grade` isn't related to any other column, not even study hours. So if someone trained a model on this data, they would "find" that social media doesn't matter, but really that's just how the formula was written.
+
+The audit also helped me fix a mistake I made earlier. In Milestone 1, I said this dataset was made by merging three other datasets. When I read the Mendeley Data page more carefully, I realized it was actually the opposite! A research team's dataset (Khalil, 2026) used this Kaggle dataset as one of its three sources and matched records "on unique identifiers." But since the Kaggle ID is just a row number, that would match rows by their position, not by an actual person. The Mendeley page also never mentions that this data is synthetic. I didn't download the Mendeley files, so I marked this as "plausible" in my [evidence log](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/cici-social-media/data/audit_evidence_log.csv) instead of confirmed.
+
+## What the Datasets Reveal Together
+
+I can't really join the two datasets, since one is advice and the other is made-up students. Instead, I compared how they each define distraction. 26 of my passages say what decides whether social media is distracting, so I grouped those rules into types like timing, purpose, intention, and setting.
+
+![What college advice says decides distraction. Only "amount" appears in the Kaggle data.](images/figure-03.png)
+
+**Only 2 of the 26 rules are about amount**, and amount is the only thing the Kaggle data records. Things like timing ("check social media between study blocks") or purpose ("it's fine for coursework apps") don't have a column at all. This connects to Junco (2012), who found that what students did on Facebook mattered, not just how often they used it.
+
+Making my own dataset also changed how I looked at the Kaggle data. Since I had a hard time deciding whether some passages were "distracting" or "conditional," it really stood out to me that the Kaggle data never had to make that decision at all. Someone just picked −1.5 points per phone hour. Rawson and Muñoz (2019) say that data cleaning hides a lot of small decisions, and the Kaggle page describes its data as clean and ready for machine learning, which is exactly what hides the formula. This also pushed me to be more open about my own decisions, which is why I added an `alternative_label` field for the nine passages where I could see another label working too.
+
+To be fair though, my dataset has its own limits. The Kaggle data puts sleep and stress next to phone use for every row, which mine doesn't do at all. And my passages are claims, not measurements, since 27 of 64 don't cite any evidence! Only four name their research, like one study-tips page that cites Feng et al. (2019) on Facebook use and academic distraction.
+
+## Limits, Ethics, and Uncertainty
+
+My dataset comes from search results, so it's not a random sample, and I didn't save my exact search terms (which I would definitely do next time). Almost half of my passages are from campus newspapers, while counseling pages, news articles, and platform announcements only have two each, so I can't say much about those groups. Paraphrasing helps protect students who were quoted in newspapers, but since I kept the URLs, they aren't completely anonymous. That's why I recorded speaker roles but didn't keep any names.
+
+## Conclusion
+
+College advice almost never just says "use social media less." It says when, why, and where. But in the Kaggle data, all of that turns into one number for phone hours, and social media isn't even part of the formula! The biggest thing I learned from this project is that a dataset's name tells you what it's about, but only the data shows you what it actually measures. Therefore, before using a score like `productivity_score` to say something about students, it's really worth asking who made the formula and what they left out.
+
+## Reproducibility and Reuse
+
+- **Group repository:** [CultureAsData-UIUC/is310-fall-2026-group-b5](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5)
+- **Custom dataset:** [data/items.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/cici-social-media/data/items.csv)
+- **Notebook and code:** [notebooks/audit_kaggle.ipynb](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/cici-social-media/notebooks/audit_kaggle.ipynb) and [code/script.py](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/cici-social-media/code/script.py)
+- **Documentation:** [README.md](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/cici-social-media/README.md)
+- **License and reuse conditions:** My dataset, code, and writing follow the repository license. The Kaggle data is CC0. Please use my dataset to study how colleges talk about social media, not as proof of what students actually do, and don't republish the original pages' text.
+- **Suggested citation:** Zhu, C. (2026). *How U.S. colleges frame social media (productive vs distracting)* [Data set and data essay]. IS 310 Culture As Data, Group B5, University of Illinois Urbana-Champaign. <https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5>
+
+## AI Use Disclosure
+I used Claude to help with organizing my dataset, errors in my Python code, and revisions to my essay.
+
+## Works Cited
+
+Feng, S., Wong, Y. K., Wong, L. Y., & Hossain, L. (2019). The Internet and Facebook usage on academic distraction of college students. *Computers & Education, 134*, 41–49. <https://doi.org/10.1016/j.compedu.2019.02.005>
+
+Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., & Crawford, K. (2021). Datasheets for datasets. *Communications of the ACM, 64*(12), 86–92. <https://doi.org/10.1145/3458723>
+
+Junco, R. (2012). The relationship between frequency of Facebook use, participation in Facebook activities, and student engagement. *Computers & Education, 58*(1), 162–171. <https://doi.org/10.1016/j.compedu.2011.08.004>
+
+Khalil, E. (2026). *A multidimensional integrated dataset of behavioral and performance for academic student* (Version 2) [Data set]. Mendeley Data. <https://doi.org/10.17632/hy72mnwt28.2>
+
+Preet, M. (n.d.). *Student productivity & digital distraction dataset* [Data set]. Kaggle. Retrieved November 20, 2026, from <https://www.kaggle.com/datasets/sehaj1104/student-productivity-and-digital-distraction-dataset>
+
+Rawson, K., & Muñoz, T. (2019). Against cleaning. In M. K. Gold & L. F. Klein (Eds.), *Debates in the digital humanities 2019* (pp. 279–292). University of Minnesota Press. <https://doi.org/10.5749/j.ctvg251hk.26>
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/cici-social-media/data-essay.qmd) · [Group overview](../index.qmd)

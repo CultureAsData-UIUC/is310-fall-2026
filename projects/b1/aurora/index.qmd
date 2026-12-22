@@ -1,0 +1,99 @@
+---
+title: Organizing Arthurian Cinema
+author: Aurora734
+toc: true
+execute:
+  enabled: false
+date: '2026-12-18'
+---
+
+[Group B1 project](../index.qmd)
+
+## Introduction
+
+For my project, I chose to investigate on screen depictions of Arthurian legends. Arthurian legends refers to the set of legends and stories featuring King Arthur, Camelot, the Knights of the Round Table, or other such related characters and motifs. In the dataset I have created, I have mapped out a snapshot of some Arthurian films and the books, plays, musicals, comics, and medieval texts that have influenced them. In the dataset I have audited (The Beginner's Guide to Arthurian Cinema by the folks over at The Arthurian Preservation Project), instead of representing the relationships between films in a structured format, the creators of this dataset outlined a list of films and television shows organized as an educational introduction to anyone wanting to get into watching on screen Arthurian depictions. In comparing these two datasets, I aim to examine what notable differences occur due to their very different purposes. The differences found between the two datasets show how the same type of data can be collected, organized, and represented very differently depending on who is collecting is and what the goals of the collector are.
+
+## Creating the Custom Dataset
+
+In this dataset, I have created a relational digraph that documents movies based in Arthurian legend and the other Arthurian media that influenced these movies. The graph is made up of color-coded nodes (pieces of media) and edges (relationships) coded in a python script using GraphViz's python package based around the dot language for coding relational graphs. The key for the colors of the nodes and edges is as follows:
+
+**Media formats:**
+
+- Film = green
+- Medieval Text = red
+- Book = blue
+- Stage Production = yellow
+- Other = orange
+
+**Relationship types:**
+
+- Adaptation = purple
+- Inspiration = cyan
+- Continuation (i.e. same series) = black
+
+For this dataset, I am defining Arthurian cinema as movies primarily focusing on stories or characters from Arthurian legend. This does not include every film featuring an Arthurian character (ex: *Night at the Museum: Secret of the Tomb*, which features Sir Lancelot), nor does it include every film inspired by or referencing Arthurian legend (ex: *Ready Player One*, in which the questing protagonist goes by the name Parzival). While I hope for this dataset to end up representing all of Arthurian cinema, for the sake of time, I have had to start with a small set of movies with easily documentable influences. In realizing I would need to limit this project's scope, I have chosen to specifically focus on depictions of Mark Twain's *A Connecticut Yankee in King Arthur's Court* as it is "arguably the text most frequently turned to by filmmakers" (Harty, 2006), depictions of Hal Foster's *Prince Valiant* comic strips as it is a very unique format to have been adapted to film, and films focused on the character of Percevel (who has too many name variations to list out here) as well as films related to T.H. White's *The Once and Future King*, two categories which both have very layered influences involving stage productions and multiple textual sources.
+
+After my grandfather came in to speak to our class and mentioned that no one goes to the library to get physical books for research nowadays, I decided to get actual physical books to do the research for this project. Consequently, my main sources of information for this dataset were Kevin J. Harty's essay "Lights! Camelot! Action!" in the book *King Arthur on Film: New Essays on Arthurian Cinema* (1999) and Susan Aronstein's book *Hollywood Knights* (2005). In addition to these sources, I also used Harty's essay "Cinema Arthuriana" from *A History of Arthurian Scholarship* (2006) as well as Wikipedia and IMDb as references during my information collection process.
+
+As I researched, I noted down important findings in my [data_notes.md file](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/f48fb931e61cde05b34122df68a49721896eed33/aurora-arthuriana/custom-dataset/data_notes.md), first more loosely under the "Research tidbits" section and then more structured under the "Specific relationships" section. I then took the specific relationships I noted in this latter section and coded them into my python script by first creating each node and then creating each edge. I often had to make difficult and sometimes arbitrary decisions about how to differentiate between an "inspiration" and an "adaptation", and I would often go off of the specific wording of my sources[^inspiration-wording], personal assessments based on how far a film strayed from its source text[^adaptation-distance], and second opinions garnered from those around me[^second-opinion].
+
+## Auditing Existing Culture as Data
+
+The dataset I have audited can be found on The Arthurian Preservation Project's (APP) [website](https://www.arthurianpreservationproject.com/home), which serves to make Arthurian media accessible to anyone who is interested and to educate those who wish to learn about Arthurian media. Their collections range from medieval texts to modern retellings, to films, shows, documentaries, and more. As far as I can tell, the creators of this project have remained anonymous, though they do maintain a [Tumblr page](https://arthurianpreservationproject.tumblr.com/) that features periodic updates about the project's progress. A more formal timeline of the project's progress can be found on their website's [Updates page](https://www.arthurianpreservationproject.com/updates). For my audit, I have chosen to focus on the page of their website titled "[The Beginner's Guide to Arthurian Cinema](https://www.arthurianpreservationproject.com/further-reading/beginners-guide-to-arthurian-cinema)" in order to investigate how the creators of this project have chosen to organize and present on screen depictions of Arthuriana. As the title suggests, this page is meant to be a helpful introduction to depiction of Arthuriana on screen, though the explicit mention of "Cinema" feels a bit inaccurate given that the page also covers television series.
+
+The list of films and tv shows is not an exhaustive one, and I noticed the absence of many films and tv shows[^missing-media], likely due to these pieces not being part of their collection of media files. Each media example is listed with it's title, a link to the media file[^removed-media], the release year or years, the language or languages, and a description to help readers assess whether they are interested in watching. The media examples are organized into six categories, each with an explanatory description, that are meant to help readers navigate to what they may want to watch: Medieval Adaptations; Sword & Sorcery (& Society); So Bad It's Good; Low Budget, High Stakes; Old Stories, New Cultures; and TV Series. There are many instances of films and tv shows being listed under multiple of these categories, with the "Old Stories, New Cultures" list featuring no unique items. 
+
+I chose to collect this data by hand into a csv file as it is a rather small dataset, and this allowed me to carefully process each individual piece of information myself, something that wouldn't have happened had I simply tried webscraping the page. Notable things I noticed when assessing the page include:
+
+- Each of the six lists is ordered by release year starting with the oldest item.
+- The content of the descriptions for each item varied quite a bit.
+- The descriptions often featured subjective assessments of the media they were describing or other media they were using for comparison (in some cases, assessments that I personally disagreed with).
+- The descriptions also often featured mentions of specific people behind the creation of the media artifact, but these mentions were not consistent across the list items, with some mentioning directors, some mentioning actors, and even one mentioning a costume designer.
+- Many of the descriptions mentioned what the media artifacts were based upon, with some referencing very specific sources and many others just referencing Arthurian figures.
+
+## What the Datasets Reveal Together
+
+In creating my own dataset, I became much more understanding of having a work in progress collection that is still working out its kinks. Both my dataset and the guide I audited share this aspect of their status. I conducted the audit after the completion of my own dataset, which was helpful for my goal of comparing the differences between the two datasets as it meant the organization of the guide did not impact my organization of my influence map. The two datasets can not be meaningfully joined together as they feature very different categories and purposes, and they are structured in very different ways. Comparing the two datasets reveal very interesting differences and similarities.
+
+Both datasets feature subjective information that negatively impacts the scholarly validity of the datasets but positively impacts their usefulness for general information gathering. If a viewer of the audited guide has little knowledge of a movie in the "So Bad It's Good" category, even if they end up disagreeing with the assessment of the film as "Bad", it is still useful information that the creators of the dataset chose to put the film in this list. Similarly, though the distinction between adaptation and inspiration can be flimsy at times in my custom dataset, the relationships are nonetheless helpful for those viewing my graph as it still shows that one piece of media influenced the other, even if the way it influenced can be debated.
+
+An interesting difference between the two datasets is the choice of inclusion vs exclusion. In my dataset, I specifically referenced *Night at the Museum: Secret of the Tomb* as a movie that would not count as something to be included. Imagine my amusement when that very film I'd used as a counterexample was included in the dataset I audited! Overall, the APP guide is much more broad in what it includes, even going as far as to include *A Knight's Tale* which is an adaptation of a non-Arthurian medieval text. The difference in scope is indicative of the different purposes of each project. The APP data is broad because it is meant to be broad, open-access, and informative. My dataset is more specific as the broader I get, the more difficult it is to actually track and verify influences.
+
+## Limits, Ethics, and Uncertainty
+
+My dataset is unfortunately still very incomplete compared to what I would like it to look like. As already mentioned, the distinctions between adaptations and inspirations are not well defined or outlined, and in addition to this, the documentation on where I found my information is very unrefined and not up to the standards that it should be meeting.
+
+## Conclusion
+
+"Arthurian Cinema" is a complicated world with boundaries that are heavily up for interpretation. Arthurian media is a widely expansive category that stretches across many different mediums and over a thousand years into the past. All this is to say that collecting and categorizing Arthuriana can be done in many different ways catered to many different purposes, and no matter how you collect data on Arthuriana, it is incredibly difficult not to have flaws and subjectivity baked into how you represent it. Let this be a lesson to readers that you should never take categories or potentially subjective assessments at face value. Utilize subjective data in ways that make sense for the level of subjectivity present, and never treat subjective data as objective data.
+
+## Reproducibility and Reuse
+
+- **Group repository:** [CultureAsData-UIUC / is310-fall-2026-group-b1](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1.git)
+- **Custom dataset:** [cinematic_arthuriana_influences.gv.pdf](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/3be7f8cba0cd7e175c9da3bb0de659eee3feee9f/aurora-arthuriana/custom-dataset/cinematic_arthuriana_influences.gv.pdf)
+- **Code:** [cinematic_arthuriana_influences.py](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/3be7f8cba0cd7e175c9da3bb0de659eee3feee9f/aurora-arthuriana/custom-dataset/cinematic_arthuriana_influences.py)
+- **Documentation:** [README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/f48fb931e61cde05b34122df68a49721896eed33/aurora-arthuriana/README.md)
+- **License and reuse conditions:** All of the data collected herein and all of the associated files such as this data essay are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). That being said, please exercise caution when using any of my cinematic Arthuriana influences data for research purposes as the project is quite limited in scope and unfortunately was created with more haste than it should've been.
+- **Suggested citation:** Aurora734. (2026, December 18). Cinematic Arthuriana. GitHub. <https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/tree/3be7f8cba0cd7e175c9da3bb0de659eee3feee9f/aurora-arthuriana>
+
+## Works Cited
+
+Aronstein, S. L. (2005). *Hollywood knights : Arthurian cinema and the politics of nostalgia*. Palgrave Macmillan.
+
+Harty, K. J. (2006). Cinema Arthuriana. In Lacy, N. J. (Ed.), *A history of Arthurian scholarship* (pp.252-260). D.S. Brewer.
+
+Harty, K. J. (Ed.). (1999). *King Arthur on film : New essays on Arthurian cinema*. McFarland & Company.
+
+[^inspiration-wording]: e.g. The 1954 film *Prince Valiant* was said to have a *Perceval*-style narrative rather than being "based on" or "adapted from" *Perceval* (Aronstein, 2005), so I labeled this relationship as an inspiration
+
+[^adaptation-distance]: e.g. The film *Unidentified Flying Oddball* features the Connecticut Yankee figure as a crash-landed astronaut (Harty, 1999), so I decided this strayed far enough from Twain's novel to be considered an inspiration rather than an adaptation.
+
+[^second-opinion]: e.g. At one point I asked my mom, who was sitting next to me as I was working, if a talking "remake" (Harty 1999) of a silent film counted as an adaptation of the original silent film, to which she said yes.
+
+[^missing-media]: e.g. Disney's well-known animated *The Sword in the Stone* and the popular BBC tv show *Merlin*, which is mentioned in the description of one of the films on the list
+
+[^removed-media]: There is one exception to this, Sir Lanval (2011), which was apparently removed from their collection of media files after a copyright strike.
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/aurora-arthuriana/data-essay.qmd) · [Group overview](../index.qmd)

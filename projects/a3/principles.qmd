@@ -1,0 +1,100 @@
+---
+title: 'Sports across borders: collective principles for working with sports cultural
+  data'
+toc: true
+---
+
+[Group A3 project](index.qmd)
+
+**Group:** A3 · IS310 Fall 2026  
+**Contributors represented by the project files:** Drew B., Mason L., Joy  
+**Repository:** <https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3>
+
+**Status:** Collectively developed principles informed by each member's research, with AI-assisted documentation.
+
+## Purpose and scope
+
+Sports are experienced locally, nationally and globally through media coverage, athlete mobility, leagues, federations and fan communities. Researchers working with sports articles, interviews, roster data, national affiliation fields or platform metrics need to preserve those differences. These principles are intended for future cultural-data researchers creating or auditing sports data. They address public records and media representations, not private fan data, self-reported identity surveys, or causal estimates of migration or audience growth.
+
+## How we developed these principles
+
+We developed our collective principles together, drawing on each
+group member's individual research, findings, and knowledge gained throughout
+the project. By combining perspectives from basketball, soccer, and tennis, we identified common considerations for collecting,
+interpreting, and documenting sports-related cultural data.
+
+Our shared Milestone 1 and Milestone 2 materials propose examining athlete development and mobility, international NBA stars; Joy's individual tennis nationality-switching project was later merged into the repository. We draw on the actual [Drew media review and roster audit](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/final%20project%20submission/drew_nba_media_analysis/README.md), [Mason soccer audit](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/final%20project%20submission/mason_soccer_mobility/README.md), [Joy's nationality-switching audit preview](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/Milestone%202/joy_tennis_nationality/reports/audit_preview_summary.md). The projects do not share the same coding scale or units, and the degree of student verification differs.
+
+## Principle 1: Keep country, team, citizenship and belonging separate
+
+**Claim:** A single nationality field should not stand in for origin, legal citizenship, national-team representation, team affiliation, or personal and fan identity.
+
+**Why it matters:** Athletes' connections cross borders and can change over time. Institutional categories are not necessarily the same as an athlete's narrated experience.
+
+**Evidence:** In Drew's dataset NBA019–020 discuss Embiid's national-team choice and ties; the NBA's two roster tables instead list Cameroon and leave the additional ties cell blank. Mason's U.S. Soccer cards distinguish club, hometown and place of birth; the linked bios provide additional detail. Joy's tennis audit finds that Shevchenko's KAZ match codes appear before his documented 2024 switch (36 appearances in the preview). Falcous and Maguire (2006) and Slater et al. (2023) provide useful context for locally mediated sports identity.
+
+**Recommended practice:** Keep original source fields and source-defined meanings. Use separate time-indexed fields or evidence notes for different affiliations; preserve multiple connections without guessing citizenship.
+
+**Limits or disagreement:** Some sources only publish one code, and the selection criteria may be undocumented. Do not automatically label this an error or infer missing affiliations. Use provisional examples cautiously.
+
+## Principle 2: Preserve provenance, purpose and date
+
+**Claim:** Every record needs a traceable source and an explanation of why the producer made it; a platform hosting a source is not necessarily the original producer.
+
+**Why it matters:** Leagues, federations, clubs, journalists and fans have different interests and publication conventions.
+
+**Evidence:** Drew's AP stories on NBA.com are classified independent because AP produced them. The NBA opening-night tables describe specific seasons, while articles tell stories at different times. Mason's Aaronson transfer pilot shows that announcement and transaction dates differ. Joy's preview records a mirror and pinned commit because the original data repository was inaccessible.
+
+**Recommended practice:** Record originator, host, original URL, release and access dates, inspected scope, and exact passage or row locator. Preserve dated snapshots or minimal factual evidence where lawful. Document substitutions and unavailable sources.
+
+**Limits or disagreement:** A source can be syndicated, updated, blocked or dated ambiguously. Mark the condition rather than silently assigning dates or substituting inferred content.
+
+## Principle 3: Separate audience claims from measurements
+
+**Claim:** A fan quotation, a media narrative, an institutional promotion, and a quantified audience measure are different evidence types.
+
+**Why it matters:** Popularity is not directly established by repeated mentions or an athlete's statement. Hutchins and Rowe (2012) emphasize a changing networked sports-media environment, making the differences among media participants and forms consequential.
+
+**Evidence:** Drew's reviewed sample has only two measured-data articles (NBA010, NBA017) out of 25; six make no substantial audience claim. NBA023 records a team claim about Japanese-language outreach rather than an independently measured result.
+
+**Recommended practice:** Code evidence type in addition to portrayal. State who reported a measurement, its denominator and period if available. Keep claims scoped to the source and avoid inferring causality or audience nationality from country or publisher labels.
+
+**Limits or disagreement:** Even numerical figures may come from promotional institutions and lack definitions. Direct quotations represent the speaker, not every fan.
+
+## Principle 4: Preserve evidence and meaningful absence
+
+**Claim:** A blank field or a detail not found in an inspected source is not evidence that the underlying relationship does not exist.
+
+**Why it matters:** Structured formats make comparison possible but often omit family, history, support and identity. Reporting can also omit ties present in institutional tables.
+
+**Evidence:** In Mason's audit, youth training and club history are stated in all ten matched longer bios but none of the ten short roster cards. Drew's roster audit shows extra ties for three of seven focal players in each season, while four cells are blank; Hachimura's Benin connection appears in the tables but his sampled media narratives chiefly concern Japan. Joy's preview notes no in-scope main-draw matches for Dzalamidze, not an absence of her career.
+
+**Recommended practice:** Distinguish not stated, blank, not in schema, not applicable, and inaccessible/uncertain. Save a precise evidence note and use both quantitative checks and close reading.
+
+**Limits or disagreement:** A richer source is not automatically better for every question. Some omitted details are outside the format's purpose; comparisons should not rank all sources by a raw number of fields.
+
+## Principle 5: Make transformations, uncertainty, and labor reproducible
+
+**Claim:** Publish the path from media material to working representation to structured data. Keep code, codebooks, revisions, and review status separate from claims of correctness.
+
+**Why it matters:** Manual notes, AI suggestions and computational joins each make choices that affect results. Cultural coding involves interpretation, and a structurally valid CSV is not proof of correct coding.
+
+**Evidence:** Drew's preserved November review log documents 21 confirmations and four AI-assisted revisions, including NBA025's distinction between international recognition and national representation. His final script joins without overwriting those decisions. Joy's project documents candidates, snapshots, duplicate removal, language and review constraints. Mason's README distinguishes his provisional classifications from the profile comparison.
+
+**Recommended practice:** Use stable IDs, preserve original and derived values, check unique keys and valid codes, document environment and dependencies, identify code/AI/human roles, and record disagreements rather than erasing them. Follow [The Turing Way reproducibility guidance](https://book.the-turing-way.org/reproducible-research/overview/) and respect third-party rights when sharing evidence.
+
+**Limits or disagreement:** Exact collection may not be reproducible if search results or pages change, and no script can decide meaning independently. A small purposive sample and a single coder require explicit limits. The available snapshot does not establish that each member completed a second-coder review.
+
+## Contributions
+
+Drew's existing NBA review and the final roster comparison support the NBA examples; Mason's existing files support the soccer examples; Joy's existing files support the tennis examples. The synthesis above was drafted with AI assistance from those files. It should be reviewed by each member; no new group meetings, approvals or revisions by other students are claimed. See the [dated group work log](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/group-work-log.md) for recorded roles and provenance.
+
+## Scholarly references
+
+- Falcous, M., & Maguire, J. (2006). Imagining “America”: The NBA and local–global mediascapes. *International Review for the Sociology of Sport, 41*(1), 59–78. <https://doi.org/10.1177/1012690206066961>
+- Hutchins, B., & Rowe, D. (2012). *Sport beyond television: The internet, digital media and the rise of networked media sport.* Routledge. <https://doi.org/10.4324/9780203120415>
+- Slater, K., Burch, L. M., & Zimmerman, M. H. (2023). On the “Basketball Africa League”: Framing analysis of the broadcast commentary of an African professional basketball league. *Communication & Sport, 11*(5), 968–992. <https://doi.org/10.1177/21674795221103408>
+
+---
+
+[Original collective principles](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/group-principles.md)

@@ -1,0 +1,107 @@
+---
+title: What the Scouting Report Says and What the Dataset Leaves Out
+author: Jack G.
+toc: true
+execute:
+  enabled: false
+subtitle: Hand-coding pre-draft language about NFL quarterbacks, 2013–2022, and auditing
+  nflverse
+date: '2026-12-11'
+---
+
+[Group A4 project](../index.qmd)
+
+## Introduction
+
+Before every NFL draft, scouting sites turn college quarterbacks into short lists of strengths and weaknesses. After this, open datasets separate these players into categories like round, pick number, "approximate value" etc. This essay dives into how pre-draft scouting reports frame athleticism versus intelligence and leadership,and how these descriptions of players change by how late or early they were drafted. This project also dives into what open datasets, like nflverse, leaves out about draft prospects and NFL players.
+
+The project began as a study of race and NFL positions, building on Marquez-Velarde et al. (2023), who find that quarterback has stayed a predominantly white position since 1960. After speaking with my instructor, I determined that this was too broad of a topic and a position couldn't determine anything in particular. The nflverse draft table has no race column, and I decided not to infer race myself, so this project does not code race or make claims about it. I shifted my thoughts to how nfl scouts talk about quarterbacks, and how open data leaves some of this pre-draft insight out once the player has started their career in the NFL.
+
+I built a custom dataset of 60 hand-coded quarterbacks and audited the nflverse draft picks table. First round draft reports have a lot to say about the physicality of the quarterbacks (18 of 20 found reports gave athleticism a prominent role, against 4 of 20 for intellect and leadership), the descriptions of quarterbacks in the later rounds thins out, and the open data records nothing about how these players were described. 
+
+## Creating the Custom Dataset
+
+**Sources and sampling.** The cultural material is the pre-draft scouting report on WalterFootball, a single site and so a single editorial voice. `src/make_sample.py` builds a command line frame of every nflverse quarterback drafted 2013–2022 (113 players) and takes 10 from 6 groups: two eras (2013–17, 2018–22) multiplied by three round groups (round 1, rounds 2–3, rounds 4–7). The random seed is 310, so the sample can be regenerated, which I confirmed with my notebook. 
+
+**From report to record.** For each player I searched for his report. The working representation is the report's URL, the date on the page, and up to five keyword phrases of at most four words that I wrote myself. I did not copy report text because the reports are copyrighted. I then coded each found report: `athleticism_emphasis` and `intellect_emphasis` (none, some, or prominent), `overall_tone`, and `confidence`. `src/qb_review.py` asked me for every field and sent an error message on anything inputted not in the frame; it made no coding decisions. Rows with `report_found = no` stay in the dataset, because a missing report tells a data story.
+
+**What the codes look like.** Josh Allen (2018, pick 7) and Patrick Mahomes (2017, pick 10) were drafted a year and three slots apart, and both their reports stress athletic ability. Allen's got a prominent athleticism code ("hard to sack; running threat; good athlete; quick release") and none for intellect. Mahomes's got prominent for both: "excellent arm strength; reads safeties well; athletic; cannon for arm" beside "good leadership; competitive; good character; hard worker." Even in the first round, there isn't a massive amount of consistency. At the other end, Tom Savage (2014, pick 135) got "some" athleticism and "none" for intellect, and I noted, "not a lot of information on intellectual ability."
+
+**A method that failed: tone.** I defined `overall_tone` as favorable versus critical, but my written rule said something else: a plethora of information meant positive, some information meant moderate, and little information meant negative. So the column tracks how much a report says, which follows how high the player was drafted, not necessarily how good the information is. My notes show the mix: Jameis Winston is "positive" because there was "a lot of info," while Garrett Grayson is "mixed" because "scouts were sceptical." I use `overall_tone` in none of my findings. It stays in the created dataset, and I documented the small issue. 
+
+Computation supported each step: a seeded sample, an input tool that enforced the schema, a cleanup script for eight cells where I had typed the word "none" into text columns, and a validation check (60 records, 0 problems).
+
+## Auditing Existing Culture as Data
+
+nflverse is an open-source project that publishes sports data. Its draft picks table is loaded, in the nflreadr documentation's words, "courtesy of PFR" (Pro Football Reference), and the nflverse data repo explains its commits as automated through github commands. The table is used as a pipeline from PFR, not entered by hand like I did with the custom dataset. I downloaded it on October 7, 2026 and audited it with `src/audit.py` and the notebook, checking what it records about a quarterback, what it leaves out about a quarterback, and what categories it uses to label player positions.
+
+**Records.** The table has 12,927 rows and 36 columns covering 1980 to 2026. Every column is an identifier, a draft slot, or an outcome (games, approximate value, Pro Bowls, career stats). One column, `car_av`, is empty for every row.
+
+**Omissions.** No column name looks like a draft evaluation, differing from WalterFootball. There is also no race column in the nflverse data.
+
+**Labels.** 27 position values are shown and collapse into 14 categories and each player is assigned one category. For quarterbacks the mapping is clean (`QB` maps only to `QB`), but only one label covers every type of quarterback. Elsewhere the collapsing is uneven: C, G, OL, OT, and T all become OL, while FS keeps its own category. This makes sense because C, G, OL, and T are all offensive linemen positions, but FS is a singular position not grouped together, similar to a quarterback, but on the defensive side of the ball.
+
+**Missing values.** PFR IDs are missing for 28.7% of 1980s picks and 20.0% of 1990s picks, falling to 0.4% in the 2010s and 0.0% in the 2020s. This is most likely due to the lack of internet in the 90s and 2000s. The documentation I read into doesn't necessarily, so I left the report as unexplained. All 60 of my quarterbacks matched on `pfr_player_id`.
+
+**Trevor Siemian** shows the description gap from the other side of the draft, as he was a later pick. He was a seventh-round pick (2015, pick 250), and I found no reporting on him from WalterFootball. nflverse still records 40 games, an approximate value of 16, and two seasons as a primary starter. His career is in the open data, while it isn't in the data I created.
+
+## What the Datasets Reveal Together
+
+The two datasets join cleanly on `pfr_player_id`, which is the reason to build both. nflverse shows what happened to the player in the league. My dataset says how he was described beforehand. Neither contains the other.
+
+The obvious reading of the join is wrong. Players with a prominent athleticism code have a median of 82 games and approximate value of 52, against 14 games and 2.5 for "some." This looks like the careers of these players were predicted, but 18 out of the 20 prominent players were first round picks, so round is telling the story in both of these columns. Within rounds 4–7, the 8 players with a report and the 12 without one have the same median approximate value (1.0), and the groups are too small to say more.
+
+What the join does show is that scouting coverage follows the draft hierarchy. Reports were found for all 20 first-rounders, 16 of 20 in rounds 2–3, and 8 of 20 in rounds 4–7; in 2018–22 only 2 of 10 late-round players had a report, against 6 of 10 in 2013–17. This data is starting to tell us something here. Later round picked players are less covered, and usually less prominent when they get to the league and start their career. Obviously there will always be outliers.
+
+| Round group | Reports found | Athleticism "prominent" | Intellect/leadership "prominent" |
+|---|---|---|---|
+| Round 1 | 20 | 18 (90%) | 4 (20%) |
+| Rounds 2–3 | 16 | 8 (50%) | 5 (31%) |
+| Rounds 4–7 | 8 | 2 (25%) | 2 (25%) |
+
+![Share of found reports coded prominent, by round group](images/figure-01.png)
+
+Creating my own data changed how I read nflverse. After deciding what counted as "athleticism," I stopped treating its single `QB` label as neutral. The audit changed my work too: it led me to compare my sample with the full frame of 113 (median games are 82.5 against 81 in round 1, 29 against 32 in rounds 2–3, and 7.5 against 9 in rounds 4–7, so the sample is close to the frame), and to treat "not found" as a finding. Drucker (2011) argues that data are made, not given, and boyd and Crawford (2012) that big data is not neutral. These sources helped me come to this conclusion. With that being said, these aren't the only things that help me come to this conclusion that big data isn't neutral. This course has really helped me grasp that idea and helped further my research in this project. Both datasets here show it: PFR decided what to record, and I decided what counted as athleticism.
+
+## Limits, Ethics, and Uncertainty
+
+**One site, one coder.** Every code reflects WalterFootball's writers and my reading. There is no second coder and no reliability check.
+
+**Small groups and absent reports.** Rounds 4–7 have 8 found reports, and 2018–22 rounds 4–7 have 2, comparing data here isn't possible. "Not found" means I did not find a report.
+
+**A snapshot and an open license.** nflverse updates over time, so my audit describes the copy I downloaded on October 7, 2026. The nflreadr package that distributes the table is MIT-licensed, but that covers the software, and I found no separate license for the data, which comes from Pro Football Reference. I cite the table and do not redistribute it.
+
+**Ethics.** The data names real players, I store the data from WalterFootball as my own keywords. The categories I use in my curated data interpret the language from WalterFootball. They are not claims about the players or about bias.
+
+**AI use.** Throughout this project, I used Claude to help me diagnose errors throughout the massive scripts I was running. Errors like variables that weren't recognized in the terminal are issues I ran into frequently and Claude helped me diagnose where my code was wrong. I also used AI to help me with lost files. After never using github, or VS code before navigating the file paths has been a bit of a challenge for me. Generally, I didn't use AI a lot in this project other than diagnosing code errors, and virtual environment errors.
+
+## Conclusion
+
+The question was how scouting reports frame quarterbacks and what nflverse leaves out. First round reports dive heavily into physical attributes rather than intellectual ability, and overall coverage of players plummet the lower the player was drafted. The draft table keeps the round, the pick, and the career, and leaves out the description that the player came into the league with. The two datasets cannot be read as one dataset, because the description follows the draft position, so neither explains the other. When a pre-draft report calls a quarterback athletic, that is a scout's description. These reports leave the quarterback once they have been drafted, and who gets described depends on where the player was drafted.
+
+## Reproducibility and Reuse
+
+- **Group repository:** [is310-fall-2026-groupa4](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/tree/main)
+- **Custom dataset:** [`data/coded/qb_records.csv`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/jack-project/data/coded/qb_records.csv)
+- **Notebook and code:** [`notebooks/qb_scouting_analysis.ipynb`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/jack-project/notebooks/qb_scouting_analysis.ipynb) and [`src/`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/tree/main/jack-project/src)
+- **Documentation:** [README.md](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/jack-project/docs/README-finalpartis310project.md)
+- **License and reuse conditions:** My coded fields (report URLs, emphasis codes, keywords, tone, confidence, and notes) are released under CC BY 4.0; please credit Jack G.. The columns carried from nflverse (season, round, pick, team, name, IDs, college) are not covered by that license and remain subject to nflverse's and Pro Football Reference's terms. Use the coding definitions in the README, treat the codes as interpretation and not fact, and do not treat `report_found = no` rows as missing at random. The full nflverse table is not redistributed here; see its source for terms.
+- **Suggested citation:** Goby, Jack. 2026. *Scouting Language for NFL Quarterbacks, 2013–2022* (hand-coded dataset and data essay). IS 310, University of Illinois Urbana-Champaign.
+
+## Works Cited
+
+boyd, danah, and Kate Crawford. 2012. "Critical Questions for Big Data: Provocations for a Cultural, Technological, and Scholarly Phenomenon." *Information, Communication & Society* 15 (5): 662–679. <https://doi.org/10.1080/1369118X.2012.678878>
+
+Drucker, Johanna. 2011. "Humanities Approaches to Graphical Display." *Digital Humanities Quarterly* 5 (1). <https://dhq-static.digitalhumanities.org/pdf/000091.pdf>
+
+Marquez-Velarde, Guadalupe, Rachel Grashow, Christy Glass, Anne M. Blaschke, Gary Gillette, Herman A. Taylor, and Alicia J. Whittington. 2023. "The Paradox of Integration: Racial Composition of NFL Positions from 1960 to 2020." *Sociology of Race and Ethnicity*. <https://doi.org/10.1177/23326492231182597>
+
+nflverse. n.d. "nflverse-data: Automated Data Releases." GitHub. <https://github.com/nflverse/nflverse-data>
+
+nflverse. n.d. "Data Dictionary: Draft Picks" and "`load_draft_picks()`," nflreadr documentation. <https://cloud.r-project.org/web/packages/nflreadr/vignettes/dictionary_draft_picks.html>
+
+WalterFootball. Pre-draft scouting reports, 2013–2022. <https://walterfootball.com>
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/jack-project/docs/data-essay.md) · [Group overview](../index.qmd)

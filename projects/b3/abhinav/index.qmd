@@ -1,0 +1,114 @@
+---
+title: What Big Ten Spending Numbers Leave Out
+author: Abhinav P.
+toc: true
+execute:
+  enabled: false
+date: '2026-12-18'
+---
+
+[Group B3 project](../index.qmd)
+
+## Introduction
+
+I've always been interested in sports, and with how much name, image and likeness (NIL) deals have grown, I've started paying more attention to the financial side of college sports. When our group split up the project, I picked athletic spending because I thought it would be really interesting to see how these colleges spend their money and where the money goes. Since I go to Illinois, I wanted to see how much we spend on football compared to other Big Ten schools.
+
+I figured finding the financial reports would be the hardest part of the project. Once I had the numbers, I thought comparing them would be pretty straightforward, but I quickly realized there were some problems. One of the first ones I came across was with Purdue's football spending.
+
+The [Knight-Newhouse football spending table](https://knightnewhousedata.org/reports/3c45c499) showed a 100% decrease for Purdue from 2023 to 2024. Purdue spent over $31 million on football in 2023, so this didn't make much sense to me. The table listed N/A for 2024, but when I went to [Purdue's page on the same website](https://knightnewhousedata.org/fbs/big-ten/purdue-university), I found $31,387,598. Compared to $31,441,226 the year before, spending had only gone down by about 0.17%.
+
+This made me wonder how much information I was missing by only looking at the totals. I wanted to better understand how schools report their expenses and what those categories tell us about where the money goes.
+
+## Creating the Custom Dataset
+
+I started with Illinois and Purdue because I wanted to compare two public Big Ten schools using the same spending categories. The [2024 Knight-Newhouse expense report](https://knightnewhousedata.org/reports/58d7a6f8) had 12 categories for each school, including coaching compensation, recruiting, scholarships and facilities. I originally wanted to include NIL estimates too, but I left them out because an athlete's estimated value doesn't tell me how much the athlete received or how much the university paid.
+
+Each row in my [dataset](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/athletic_spending.csv) represents a spending category or total for a school, fiscal year and source. I kept the original category names, amounts, percentages when available and source links. I also gave each row an ID to match the records with my [source checks](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/source_checks.csv).
+
+One thing I had a harder time figuring out was who received the money. For example, I listed lenders as possible recipients of debt payments, but the reports didn't identify specific lenders. The columns `payer_actor`, `recipient_or_beneficiary` and `financial_relationship` are based on my understanding of the categories rather than information directly reported by the schools.
+
+I also collected football spending totals for the 13 schools in the 2023 and 2024 table. For coaching compensation, I looked at Illinois, Iowa, Michigan, Michigan State, Ohio State and Purdue from 2020 through 2025. All six were Big Ten members throughout those years, and I wanted to be able to check each number individually.
+
+I expanded my dataset from 86 to 122 records by combining my data with [our group's financial dataset](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Brayden/big_ten_finance_final.csv). This let me compare 2025 department expenses from Knight-Newhouse and the federal Equity in Athletics Disclosure Act (EADA) database for all 18 schools. Based on Professor LeBlanc's feedback, I added an `analysis_subset` column to separate the four comparisons. Football coaching expenses are already included in total football expenses, so adding them together would count some of the same money twice.
+
+## Auditing Existing Culture as Data
+
+Since most of my data came from Knight-Newhouse, I wanted to look more closely at where their numbers came from. The Knight Commission and Syracuse University's Newhouse School use public records requests to collect financial reports universities submit to the NCAA. After reading their [methodology](https://knightnewhousedata.org/about-the-data), I wanted to see how much detail was missing from their categories compared to the original reports.
+
+I used a [Python script](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/check_dataset.py) to check for duplicates, missing amounts and differences between my dataset and the saved source figures. All 50 public table checks and 36 coaching compensation checks matched. Even the blank entry for Purdue counted as a match because my code checked whether I copied the data correctly, not whether the reported decrease made sense.
+
+This reminded me of Jones (2020), who used Benford's Law to look at how often different digits appeared first in five years of college athletics financial data. Most of the data followed the expected pattern, but this doesn't mean every reported number was accurate. I had a similar limitation with my own checks.
+
+I kept Purdue's original entry blank and used my [Jupyter notebook](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/spending_analysis.ipynb) to compare the 12 schools with amounts available for both years. Eleven reported higher football spending in 2024, with Wisconsin being the only school reporting a decrease. If I had used Purdue's individual profile, there would have been two schools with a decrease.
+
+### Looking into Illinois's coaching compensation
+
+When I was checking Illinois's football coaching expenses, I initially thought I only needed to look at line 22 of the NCAA financial report. In 2024, Illinois reported $15,136,621, which matched exactly what I had in my dataset from Knight-Newhouse. I figured I would do the same thing for 2025, but this time Illinois reported $15,546,663 on line 22 while Knight-Newhouse reported $16,457,750.
+
+After going through Illinois's [2025 financial report](https://fightingillini.com/documents/download/2026/2/13/FY25_AUP_-_Final_6_30_25.pdf#page=21), I found the missing $911,087 on line 41A under postseason coaching compensation. This accounted for about 69% of the increase between the two years.
+
+I went back to Illinois's [2024 NCAA report](https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/fightingillini.com/documents/2025/1/23/UIUC_NCAA_Report_Final_1.15.25.pdf#page=80) and noticed the school reported zero on lines 23 and 41A, which explained why my original method worked for 2024. I ended up updating the line references for all 36 coaching records without changing the dollar amounts. Five of the six schools reported higher coaching expenses in 2025 than in 2020, although I didn't adjust for inflation.
+
+## What the Datasets Reveal Together
+
+When I saw Illinois had spent almost $48 million on facilities, debt service and equipment in 2024, I wanted to see what improvements the school had made to its athletic facilities. I went back to [page 81 of the Illinois report](https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/fightingillini.com/documents/2025/1/23/UIUC_NCAA_Report_Final_1.15.25.pdf#page=81) to get a better idea of where the money went.
+
+![Illinois and Purdue reported $47.7 million and $30.0 million in this category. Both reported zero indirect institutional support.](images/figure-01.png){fig-alt="In millions of dollars, Illinois and Purdue reported 24.61 and 12.98 for overhead, 19.99 and 14.53 for debt and leases, and 3.07 and 2.52 for equipment."}
+
+Of the $47.7 million, only about $3.1 million went toward equipment, uniforms and supplies. Around $20 million went toward debt payments, leases and rental fees, and another $24.6 million went toward overhead and administration. Illinois spent about $17.6 million more than Purdue in this category, but around $11.6 million of the difference came from overhead.
+
+Lawrence, Gabriel and Tuttle (2010) suggest dividing shared expenses based on how each program uses the resources. I thought about this when I saw Illinois reported $650,318 in overhead directly under football but had another $23.1 million in overhead without specifying a sport.
+
+Smith, Burt and Gentile (2019) also discuss problems with dividing shared expenses. One school might divide maintenance costs based on the number of athletes, while another might look at how often each team uses a facility. Both schools might spend the same amount but report different expenses for football.
+
+I ran into a similar issue comparing Illinois's overhead in 2024 and 2025. At first, overhead appeared to decrease by $9.1 million, but the NCAA moved facilities maintenance and operations onto a separate line, 35A, in 2025. Illinois reported almost $8 million there, so when I added the two amounts together, the decrease was closer to $1.1 million.
+
+## Limits, Ethics, and Uncertainty
+
+I was able to find Illinois's original reports for both years, but I had a harder time finding Purdue's. All 12 categories matched the [figures I saved from Extra Points](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/milestone2.md), but the [original document](https://library.extrapointsmb.com/view/6663) requires a subscription, so I couldn't verify them directly against Purdue's NCAA report.
+
+I also had to consider changes in Big Ten membership. Oregon, UCLA, USC and Washington [joined in August 2024](https://bigten.org/news/2025/8/29/2025-8-29-blog-big-ten-expansion-timeline-and-history-37958.aspx). My earlier football comparison included 13 of the previous 14 members. I checked membership by fiscal year for all 122 records. EADA had 2025 expenses for all 18 schools, but Knight-Newhouse was missing Northwestern and USC. Getting public records from private schools is more difficult, so I left those amounts blank rather than treating them as zero.
+
+Another thing I wasn't able to figure out was why Illinois's 2025 expenses differed between the two sources. EADA reported $174,612,181, while Knight-Newhouse reported $189,859,538. I matched the second amount with Illinois's original report but couldn't explain the $15,247,357 difference. Rather than assuming one source was wrong, I kept both amounts.
+
+Throughout the project, I used ChatGPT to help organize my data, find scholarly sources, write and test Python code and draft and revise this essay. I checked results against saved figures and original reports when available. More information is in my [AI use log](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/ai-use-log.md). My dataset uses school-level expenses, so I avoided making claims about how much individual athletes or coaches received.
+
+## Conclusion
+
+If someone had asked me at the beginning of this project how much Illinois spent on football in 2024, I would've told them around $39 million. I'd still give them the same number today, but I would also explain that Illinois had $23.1 million in overhead without specifying a sport. I don't know how much of those expenses went toward football.
+
+I originally wanted to see which schools spent more, but I ended up spending most of my time figuring out what was included in those numbers. If I were to compare two schools again, I would spend more time looking at how they report their expenses before comparing their totals.
+
+## Reproducibility and Reuse
+
+- **Group repository:** [The Business of College Sports](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3)
+- **Custom dataset:** [Athletic spending dataset](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/athletic_spending.csv)
+- **Supporting data:** [Source checks](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/source_checks.csv) and [Financial report lines](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/report_lines.csv)
+- **Notebook and code:** [Jupyter notebook](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/spending_analysis.ipynb), [Python script](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/check_dataset.py) and [Validation results](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/validation_output.txt)
+- **Documentation:** [README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/README.md), [Milestone 2 documentation](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/milestone2.md) and [AI use log](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/ai-use-log.md)
+- **License and reuse conditions:** The [group license](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/LICENSE) covers original writing, figures and data contributions under CC BY 4.0 and code under the MIT License. Anyone reusing the data should credit the original authors, identify any changes and follow the terms of the original sources.
+- **Suggested citation:** Penaganti, A. (2026, December 18). *What Big Ten Spending Numbers Leave Out* [Data essay, dataset and notebook]. IS 310, Group B3, University of Illinois Urbana-Champaign. [Project folder](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/tree/main/Abhinav).
+
+## Works Cited
+
+Big Ten Communications. (2025, August 29). [Big Ten expansion: A legacy of strategic growth](https://bigten.org/news/2025/8/29/2025-8-29-blog-big-ten-expansion-timeline-and-history-37958.aspx).
+
+Extra Points Library. (2024). [FY24 FRS report, Purdue University](https://library.extrapointsmb.com/view/6663). Secondary figures preserved in my [Milestone 2 documentation](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/milestone2.md).
+
+Jones, W. A. (2020). A Benford analysis of National Collegiate Athletic Association Division I finance data. *Journal of Sports Economics, 21*(3), 234-255. [https://doi.org/10.1177/1527002519887430](https://doi.org/10.1177/1527002519887430)
+
+Knight-Newhouse College Athletics Database. (n.d.). [About the data](https://knightnewhousedata.org/about-the-data), [football spending](https://knightnewhousedata.org/reports/3c45c499), [department expenses](https://knightnewhousedata.org/reports/58d7a6f8), [Illinois profile](https://knightnewhousedata.org/fbs/big-ten/university-illinois-urbana-champaign) and [Purdue profile](https://knightnewhousedata.org/fbs/big-ten/purdue-university).
+
+Lawrence, H. J., Gabriel, E. A., & Tuttle, L. E. (2010). Using activity-based costing to create transparency and consistency in accounting for Division I intercollegiate athletics. *Journal of Intercollegiate Sport, 3*(2), 366-381. [https://doi.org/10.1123/jis.3.2.366](https://doi.org/10.1123/jis.3.2.366)
+
+Smith, J., Burt, I., & Gentile, M. (2019). The role of activity based accounting in athletic departments: Theory, research questions, and an empirical test. *The BRC Academy Journal of Business, 9*(1), 1-32. [https://doi.org/10.15239/j.brcacadjb.2019.09.01.ja01](https://doi.org/10.15239/j.brcacadjb.2019.09.01.ja01)
+
+University of Illinois Urbana-Champaign. (2024). [NCAA Membership Financial Reporting System report, FY2024](https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/fightingillini.com/documents/2025/1/23/UIUC_NCAA_Report_Final_1.15.25.pdf#page=80) (pp. 80-81).
+
+University of Illinois Urbana-Champaign. (2025). [Statement of revenues and expenses, year ended June 30, 2025](https://fightingillini.com/documents/download/2026/2/13/FY25_AUP_-_Final_6_30_25.pdf#page=21) (Exhibit I, p. 21).
+
+U.S. Department of Education. (n.d.). [Equity in Athletics Data Analysis](https://ope.ed.gov/athletics/). See the [saved Illinois disclosure](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Brayden/source_cache/eada_145637.json).
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Abhinav/data-essay.qmd) · [Group overview](../index.qmd)

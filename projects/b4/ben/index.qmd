@@ -1,0 +1,86 @@
+---
+title: Birth Country and Pay in MLB Free Agency
+author: Ben T.
+toc: true
+execute:
+  enabled: false
+subtitle: Building a dataset, and auditing one, after Masella (2017)
+date: '2026-12-18'
+---
+
+[Group B4 project](../index.qmd)
+
+## Introduction
+
+This project began with the intent to explore whether race affects how Major League Baseball teams pay free agents. However, after extensive efforts, I determined that I could not find or build a measure of race that I trusted and that could be used without inferring players' racial identities. Thus, I pivoted my question to a similar question, but on a smaller scale: Does a player’s birth country relate to the value of his contract?
+
+My model for this research was John Masella’s (2017) research. He regressed the log of average annual value (AAV) on contract length, wins above replacement (WAR) and a “Non-white” indicator for 150 free-agent contracts from 2012 to 2015, in which he found no evidence of discrimination. I built a similar dataset for the 2024-25 and 2025-26 offseasons, audited Masella’s dataset, and ran a regression like his, substituting birth country in place of race. Economists have modeled baseball pay as a function of performance since at least Scully (1974), who estimated salary equations in logarithmic form because star players may earn more than their performance alone explains. This hints at the possibility of certain negotiating power that stars hold as well as the potential popularity factor that many star players possess. Masella’s model and mine follow that approach, with WAR as the performance measure.
+
+## Creating the Custom Dataset
+
+Source and Structure: The dataset has 153 rows, one per major-league free-agent contract: 49 from 2024-25 and 104 from 2025-26. Each row has the player, new team, contract years, total value, AAV, birth country, WAR, position, and age from the season before signing. It also includes an `id` column to give each row a unique identifier. A `source_url` column provides the source link for each row of information.
+
+To collect the contracts in the dataset, I used a Python scraper. It reads each slide of two Bleacher Report free-agent tracker articles. I excluded certain slides from the articles which included deals on trades, extensions, and minor-league deals, because I purely wanted players who signed major-league contracts as a free-agent. Unfortunately, this source was not perfect, having many slides that named a signing but did not provide any further detail on the contract. For 60 rows in the dataset, I looked up the contract terms by hand, finding information from [MLB.com](http://MLB.com) and ESPN. WAR, position, and player age came from Baseball-Reference exports, while birth country came from the Lahman database.
+
+Decisions: Every column represents a decision I made. I counted guaranteed money as value, not including buyouts and incentives. Nationality in my dataset means birth country in Lahman’s database, which says where someone was born and nothing about citizenship or their identity. Puerto Rico is considered non-US, although it is a US territory.
+
+My process for this dataset also changed. I initially planned three offseasons, but I dropped the 2023-24 offseason as I determined the two offseasons I included provide a sufficient amount of data. I also planned to follow Masella’s method of only including players with 6+ years of service. I decided not to do that due to many non-US-born players coming directly from an international league, meaning if I included it the data would be heavily skewed. My dataset does contain some instances with missing WAR values, this was due to players coming from international leagues or having an extended time away from the major-leagues. These instances were kept in the dataset, so it is important to recognize why they are there.
+
+Findings: Of the 153 contracts, 98 went to US-born players and 55 to players born elsewhere. The median AAV is \$8.50M for non-US-born players and \$7.38M for US-born players.
+
+Two contracts show the spread. Juan Soto’s 15-year, \$765M deal with the Mets is the only non-US contract above \$30M AAV, while eight US-born players were above that line. At the other end, 15 contracts are under \$2M, such as Jorge Mateo’s \$1M deal with the Braves, and they sit at the bottom of both groups.
+
+Further analysis could be done to explore if there’s any association between US-born and non-US-born players inking larger value contracts, as the overall contract data will set around the league median due to a high-majority of contracts being in that range.
+
+## Auditing Existing Culture As Data
+
+I audited Masella’s dataset because mine followed his closely. His contracts came from ESPN’s free-agent tracker and his performance data from Baseball-Reference. He kept players with at least six years of service and excluded pitchers. I found no replication data, so I could only check his documentation and reported results. He explored a dataset that had 76 white and 74 non-white contracts. While a similar data count, Masella had a more even percentage.
+
+The most challenging part to check was race. Masella says the variable was created looking at roster pictures and names. He also grouped Asian, Black, and Hispanic players into one “non-white” group. He did not provide any in-depth explanation of his assigning of the race variable beyond what was described. Scully (1974) handled race differently. His only race measure was the share of Black players on a team, and it went into an equation for team revenue, not into player pay. Masella’s model and mine both put a player-level group variable directly into the pay equation, which is why how that variable is defined matters so much.
+
+I chose not to copy his coding in this aspect. It would mean assigning race to about 150 real people from photos and names, which I think is unreliable and ethically unfair.
+
+## What the Datasets Reveal Together
+
+My model has Masella’s form: ln(AAV) on contract years, WAR and a non-US indicator, finding the robust standard errors using the 143 contracts that have a WAR value. Each extra win of WAR goes with about 38% higher AAV. The non-US coefficient is \-0.084, an estimated 8% lower AAV, but the 95% confidence interval runs from about \-29% to \+20% with p \= 0.53. Due to this, there is not sufficient evidence to support a difference in pay between US-born and non-US-born players.
+
+Both my data exploration and Masella’s data exploration ended in results that are not statistically significant. Both of us used small samples, used wide intervals, and used group variables that weren’t the most representative. Since we explored different questions while using similar techniques, our datasets can be compared in form but not considered the same or joined in any manner. We explored different time periods and explored a different group variable.
+
+Creating my own data helped me understand why he made the decisions he did. I had to make decisions on what type of contracts to include in my final data, ultimately making the decision to remove extensions and minor-league contracts. While I chose a different route than Masella, who only chose contracts of players with more than six years of service, I can see why he decided that was a good litmus test for a contract signing.
+
+## Limits, Ethics, and Uncertainty
+
+The data covers two offseasons and depends on one main tracker for contract terms, so its mistakes carry into mine. Outlets sometimes disagree about the same deal (one reported a \$1M contract for Starling Marte where another reported \$2M), and I picked one source for each. The data also does not include any information on injuries, payroll, or multiple important variables that play into MLB contract signings.
+
+Missing WAR for ten instances is another clear limit. Ten rows in the dataset have no WAR, with six of them belonging to non-US players, mostly Japanese and Korean players who signed through international posting. Due to this, they did not have a previous MLB WAR to report, yet they often signed fairly large contracts. Having to drop them from the regression may bias the non-US estimate, and I’m not entirely sure which direction it may bias it.
+
+On ethics, birth country is a classification of real people. Anyone reusing the data should treat it as a place of birth, not an identity, and should not use it to judge individual players. That is why I declined to code race, and I am aware that using nationality as a variable is a classification choice in its own regard, bringing with it it’s own consequences. Other work on sports points the same way. Loland (2021) argues that categories used in sport are choices about fairness and not neutral facts, and Worster (2024) discusses nationality in international sport as a legal status with real consequences for athletes. Birth country is not the same as nationality, so my variable is a narrower and cruder measure than the one Worster describes.
+
+## Conclusion
+
+The question I started with, whether race affects pay, was not answerable, and the one I ultimately ended up with, whether birth country is related to pay, I can only partly answer. After accounting for performance and contract length, I cannot distinguish a salary gap between US-born and non-US-born players, but my interval is wide enough to hide any meaningful gap. What I took away, however, is how much of a result in an analysis project is decided by the classification and collection choices made before any model is even run. This draws from both Masella’s collection and classification decisions as well as decisions I had to make myself throughout this project.
+
+## Reproducibility and Reuse
+
+- **Group repository:** [is310-fall-2026-group-b4](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4)
+- **Custom dataset:** [my_contracts_final.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/ben_mlb_data/data/my_contracts_final_export.csv)
+- **Notebook and code:** [analysis.ipynb](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/ben_mlb_data/notebooks/analysis.ipynb), [scrape_contracts.py and merge_stats.py](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/tree/main/ben_mlb_data/code)
+- **Documentation:** [README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/ben_mlb_data/README.md), [dataset documentation](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/ben_mlb_data/data/dataset_documentation.md), [Masella audit](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/ben_mlb_data/data_audit.md)
+- **License and reuse conditions:** [CC0 1.0 Universal]. Birth country is a place of birth, not an identity, and the data should not be used to judge individual players. Contract terms come from Bleacher Report trackers and the sources listed in the `source_url` column, so check those sites' terms before reusing them. The Lahman Baseball Database must be credited if its birth-country data is reused.
+- **Suggested citation:** Taylor, Ben. 2026. "MLB Free-Agent Contracts and Birth Country, 2024-25 and 2025-26." Dataset and data essay, IS310 Fall 2026, group B4. <https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/tree/main/ben_mlb_data>
+
+## Works Cited
+
+Loland, S. (2021). Classification in sport: A question of fairness. European Journal of Sport Science, 21(11), 1477–1484. <https://doi.org/10.1080/17461391.2021.1923816>
+
+Masella, J. (2017). Racial salary discrimination in Major League Baseball: A closer look. <https://www.semanticscholar.org/paper/Racial-Salary-Discrimination-in-Major-League-A-Look-Masella/ec10753000c0be75797ee8d0d24d4f0faa11bf49>.
+
+Scully, G. W. (1974). Pay and performance in Major League Baseball. American Economic Review, 64(6), 915–930. <https://www.jstor.org/stable/1815242>
+
+Worster, W. T. (2024). Respecting the right to nationality in international sport. In Boillet, V., Weerts, S., & Ziegler, A. (Eds.), Sports and Human Rights. Springer. <https://doi.org/10.1007/978-3-031-56452-9>
+
+Data sources: Lahman Baseball Database (People table, birth country); Baseball-Reference (WAR, position, age); Bleacher Report MLB free-agent trackers for 2024-25 and 2025-26 (links are in the `source_url` column of the dataset).
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/ben_mlb_data/data-essay.qmd) · [Group overview](../index.qmd)

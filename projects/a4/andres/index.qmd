@@ -1,0 +1,106 @@
+---
+title: Goals, Value, and the Myth of the Most Important Position
+author: Andres
+toc: true
+execute:
+  enabled: false
+subtitle: What Transfermarkt data shows and what it hides about positional value in
+  soccer
+date: '2026-12-11'
+---
+
+[Group A4 project](../index.qmd)
+
+## Introduction
+
+Ask a soccer fan which position matters most and you usually get the same answer: striker. They score the goals, they win the games. But importance is not something you can just look up. It depends on what you measure and how you build the data behind it. In this essay I look at that problem using two datasets. One is a custom position level summary I built from Transfermarkt player data. The other is the original Kaggle dataset I audited to build it.
+
+My main point is that the answer to which position is most important is decided by the metric you pick, and the metric itself carries assumptions about what counts as valuable. Market value says forwards are most important. Goal contributions per 90 minutes say the same thing, but that is only because the metric is built around scoring. When I flip it around and ask what the market pays per unit of attacking output, the ranking reverses. Goalkeepers break the metric completely.
+
+That is not just a stats thing. It shows that importance in soccer is a category people construct, and building data about it means making choices that shape the answer.
+
+## Creating the Custom Dataset
+
+The cultural material here is the pro soccer player as recorded on Transfermarkt. Transfermarkt is a community edited database where users estimate player market values, and fans, journalists, and clubs all use it as a reference. The Kaggle dataset called Football Data from Transfermarkt (maintained by David Cariboo) scrapes that site into 12 structured CSV files.
+
+I downloaded the whole dataset (about 915 MB) and used two files: players.csv (50,149 rows) and appearances.csv (1,894,350 rows). My script (code/build_custom_dataset.py) joins them on `player_id`, aggregates appearances per player (goals, assists, minutes, matches), and then groups those player records by the broad `position` field. That field is one of Attack, Midfield, Defender, Goalkeeper, or Missing.
+
+I chose the broad `position` field instead of the detailed `sub_position` field on purpose. `sub_position` has 13 categories like Centre Back, Centre Forward, Goalkeeper, Central Midfield, Defensive Midfield, Right Back and so on. That is richer, but for a position level comparison 13 groups means small samples at the edges and a table that is hard to read. The broad field lumps wingers in with strikers, which loses nuance because a winger and a centre forward are not the same thing. But it gives me four big groups that are easy to compare.
+
+That choice has a cost. It makes the analysis cleaner, but it hides exactly the differences fans argue about. When someone says striker is the most important position, they usually mean centre forward, not Attack broadly. My data build erased that distinction.
+
+The output file position_summary.csv has four real rows (Attack, Midfield, Defender, Goalkeeper) plus a Missing row that I kept instead of deleting so the gap is visible. The script also computes goals per 90, assists per 90, goal contributions per 90, and a rough market value per goal contribution per 90 ratio. That last one is where things get weird, and I come back to it later.
+
+## Auditing Existing Culture as Data
+
+The existing data is not neutral. Transfermarkt market values are community estimates, not measurements. They reflect fan opinion, transfer market activity, and media narrative as much as actual performance. The dataset docs also say the scraping pipeline paused in mid 2026, so the data is frozen at one moment. I audited three things: coverage, consistency, and missing values.
+
+For coverage, across 50,149 players the position breakdown is Defender 15,961, Midfield 14,272, Attack 13,502, Goalkeeper 5,828, and Missing 586. So defenders are the biggest group at almost 32 percent, attackers are only about 27 percent, and goalkeepers are about 11.6 percent. That matters because a mean over 15,961 defenders and a mean over 5,828 goalkeepers are not equally stable.
+
+For missing values, 8,621 players (17.2 percent) have no market value at all. That is a big hole and it is probably not random. It likely skews toward youth players, lower league players, and retired players who never had a public valuation. The Missing row also has an average market value of about 150,852 EUR compared to 1.81 million EUR for Attack, which fits the idea that Missing is mostly unclassified young or obscure players.
+
+For consistency, the Goalkeeper count matches exactly between `position` (5,828) and `sub_position` (5,828), which is a good sign the pipeline is internally consistent. The `sub_position` counts are very top heavy: Centre Back 8,766, Centre Forward 6,749, and Goalkeeper 5,828 are the biggest, while Second Striker has only 286. That is another reason I did not want to base the whole analysis on `sub_position`.
+
+The audit finding that matters most is that the existing data already encodes importance through the market value field. A player's market value is not an independent quality measure you can compare against goals. It is itself a social judgment shaped by what fans and the market think is valuable. So when I find that Attack has the highest average market value (1,807,509 EUR) and Goalkeeper the lowest (712,459 EUR), I have not discovered that attackers are more important. I have just rediscovered that the market already prices attackers higher. That circularity is the real finding.
+
+## What the Datasets Reveal Together
+
+Putting my custom summary next to the audit gives a clear split.
+
+By market value the ranking is Attack then Midfield then Defender then Goalkeeper. The averages are 1.81 million EUR for Attack, 1.67 million for Midfield, 1.41 million for Defender, and 0.71 million for Goalkeeper. That is about a 2.5x gap between Attack and Goalkeeper, and a smaller but real gap between Attack and Defender of about 1.3x.
+![Average market value by position, from Transfermarkt player data](images/figure-01.png)
+
+
+
+By on field output the gap is way bigger. Goals per 90: Attack 0.31, Midfield 0.12, Defender 0.04, Goalkeeper 0.00. Assists per 90: 0.17, 0.12, 0.06, 0.00. Combined goal contributions per 90: 0.49, 0.23, 0.10, 0.00. Attackers produce about 5x the goal contributions of defenders and way more than goalkeepers.
+![Goal contributions per 90 minutes by position](images/figure-02.png)
+
+So if you measure importance as goals plus assists, Attack wins easily. But that is almost circular. You are measuring forwards by a stat forwards are supposed to produce. You would not measure a defender by saves or a goalkeeper by tackles.
+
+Now flip the metric. Market value per goal contribution per 90 gives Attack 3.72 million EUR, Midfield 7.10 million, and Defender 13.56 million. The ranking totally reverses. The market pays less per unit of attacking output for forwards than for defenders, because goals are cheap in Attack heavy groups and rare in Defender heavy groups. This metric is rough and arguably backwards (why value a defender by goals?), but that is the whole point. When you pick a metric, you pick what importance means, and the answer flips.
+![Market value per goal contribution per 90 by position, excluding Goalkeeper](images/figure-03.png)
+
+Then Goalkeeper breaks it. The market value per goal contribution per 90 for Goalkeeper is about 230 million EUR, which is a meaningless number caused by dividing by almost zero (22 total goals across 11.8 million goalkeeper minutes). This is a real methodological failure in my own work, and it is useful evidence. It shows a metric built for goal scoring positions cannot be applied to non scoring positions without producing nonsense. The failure is not a bug to hide. It shows the limit of the whole goal contribution frame.
+
+The deeper point is that the audit showed market value is already a popularity laden estimate, and building my own position summary showed that any aggregate I compute over it carries those assumptions forward. The two datasets do not just confirm each other. They show the same thing from different angles: there is no metric independent answer to which position matters most, because the metrics themselves contain the answer.
+
+## Limits, Ethics, and Uncertainty
+
+A few things are still unresolved.
+
+First, market value is not truth. It is an estimate made by an unspecified community on a website, and it reflects transfer conditions, visibility, and fan opinion. Using it as a stand in for importance is circular by design, and I tried to make that circularity visible instead of hiding it. A better importance measure would be something like a model of contribution to match outcomes, not a website valuation.
+
+Second, the Missing group (586 players) and the 8,621 null market values are not random. They probably over represent young players, lower league players, and retired players. So all per position averages are biased toward well documented players, mostly established players in big leagues. That is a coverage limit, not just a missing data note.
+
+Third, my aggregation choice (broad position) is consequential. It collapses wingers, strikers, and second strikers into Attack, which erases the exact distinctions fans care about. A follow up at the `sub_position` level would be more honest, but the samples get thin for categories like Second Striker (286 players).
+
+Fourth, the market value per goal contribution metric is conceptually flawed for non attacking positions and numerically broken for Goalkeepers. I kept it in the dataset because the failure is informative, but it should not be used as a real efficiency measure without a different denominator for defensive and goalkeeper output.
+
+Finally, on AI tools: I used an AI assistant to help debug parts of the pandas code and draft the structure of this essay. I checked every number against the actual CSVs, all the numbers in the essay come from running the script on the real data, and the argument and interpretation are mine. When the AI suggested something that did not match what the data showed, I went with the data.
+
+## Conclusion
+
+The question of which soccer position is most important does not have one answer, and that is not a failure of the data. It is the finding. Measured by market value, attackers lead. Measured by goal contributions per 90, attackers lead by even more. But both metrics assume scoring is what matters. When you flip the metric to market value per unit of output, defenders become the most expensive per unit, and goalkeepers break the ratio entirely.
+
+What readers should take away is not that forwards are most important or that defenders are undervalued. It is something more basic: before you ask which position matters, ask how the data made that position visible or invisible. Transfermarkt market value bakes in a prior belief about value. My position aggregation erased the difference between a winger and a striker. My efficiency ratio assumed a denominator that only exists for scoring positions. Every choice is an interpretation, and the answer is built out of those interpretations. Seeing how the data was constructed is seeing why the answer is never neutral.
+
+## Reproducibility and Reuse
+
+- Group repository: [is310-fall-2026-group-a4](https://github.com/andresbus/is310-fall-2026-group-a4)
+- Custom dataset: [Andres/data/position_summary.csv](https://github.com/andresbus/is310-fall-2026-group-a4/blob/main/Andres/data/position_summary.csv)
+- Notebook and code: [Andres/code/build_custom_dataset.py](https://github.com/andresbus/is310-fall-2026-group-a4/blob/main/Andres/code/build_custom_dataset.py)
+- Documentation: [Andres/data/README.md](https://github.com/andresbus/is310-fall-2026-group-a4/blob/main/Andres/data/README.md)
+- License and reuse conditions: Raw data is from Kaggle under the license on the dataset page. The derived summary CSV is released under the repo LICENSE.md. Reuse should note that market values are Transfermarkt community estimates, not official measurements, and the data is frozen at mid 2026.
+- Suggested citation: Andres. (2026). Goals, Value, and the Myth of the Most Important Position [Data essay]. IS310, Group A4. <https://github.com/andresbus/is310-fall-2026-group-a4>
+
+## Works Cited
+
+Pelechrinis, K., and Winston, W. L. (n.d.). A Skellam Regression Model for Quantifying Positional Value in Soccer.
+
+Cariboo, D. (2026). Football Data from Transfermarkt [Data set]. Kaggle. <https://www.kaggle.com/datasets/davidcariboo/player-scores>
+
+Transfermarkt. (2026). Transfermarkt: Football transfers, rumours, market values and news. <https://www.transfermarkt.com>
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Andres/data-essay.qmd) · [Group overview](../index.qmd)

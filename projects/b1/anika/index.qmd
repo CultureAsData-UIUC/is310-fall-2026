@@ -1,0 +1,124 @@
+---
+title: 'Reimagining Familiar Stories: Modern Fairy-Tale Retellings as Cultural Data'
+author: Anika
+toc: true
+execute:
+  enabled: false
+---
+
+[Group B1 project](../index.qmd)
+
+*A study of five fairy-tale traditions and their modern book adaptations*
+
+
+## Introduction
+
+Fairy tales are often treated as familiar stories with established characters, plots, and lessons. However, these stories do not remain unchanged. Authors continue to reinterpret them by changing their settings, characters, conflicts, and messages. Some adaptations preserve recognizable plots, while others use a familiar character or idea to create an entirely different story. These changes raise an important question: **How do modern book retellings of highly visible and less visible fairy tales differ in themes, character changes, settings, and interpretations of their original stories?**
+
+To investigate this question, I created a dataset of 62 published books connected to five traditional fairy tales: Rapunzel, Cinderella, Baba Yaga, The Pied Piper of Hamelin, and The Wild Swans. I selected these stories using Fairytalez.com's *Top 100 Most Popular Fairy Tales* as a starting point. Their different positions in the ranking allowed me to examine adaptations of both highly ranked and lower-ranked stories.
+
+I also audited Fairytalez.com to understand how an existing cultural database organizes these stories and represents their popularity. Examining both sources matters because a website's ranking does not necessarily show how a story is adapted, while a collection of modern books does not explain the full history or cultural background of the traditional stories. Together, the datasets show how fairy tales are organized, interpreted, and transformed.
+
+## Creating the Custom Dataset
+
+My custom dataset contains 62 book records and 15 fields. Each row represents one published book or book-length adaptation. Fields include title, author, publication year, original tale, setting, character changes, protagonist agency, themes, original and adapted messages, source URL, retelling type, and a unique `adaptation_id`.
+
+I used Fairytalez.com's *Top 100 Most Popular Fairy Tales* as the sampling frame for selecting five stories: Rapunzel (rank 2), Cinderella (rank 3), Baba Yaga (rank 20), The Pied Piper of Hamelin (rank 79), and The Wild Swans (rank 85). I primarily discovered possible adaptations through user-created Goodreads lists, then used Goodreads pages and other available book information to collect book details.
+
+The sample includes 15 Rapunzel books, 15 Cinderella books, 12 Baba Yaga books, 10 Pied Piper books, and 10 Wild Swans books. These totals describe my sample, not every adaptation that exists.
+
+I classified books as direct retellings, loose retellings, folklore-inspired, multi-tale adaptations, continuations, or uncertain. Direct retellings preserve a recognizable central plot; loose retellings make substantial changes while retaining an identifiable connection. Folklore-inspired books use characters, motifs, or traditions without necessarily adapting one specific plot. Multi-tale adaptations combine stories, continuations extend existing stories, and uncertain classifications reflect insufficient information.
+
+Including folklore-inspired books was especially important for Baba Yaga, a recurring figure in Slavic folklore rather than a character tied to one fixed narrative.
+
+I used Python and pandas to inspect the CSV, count books by tale and category, summarize publication years, and examine recurring themes. Matplotlib produced the visualizations. The [dataset](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/anika-fairytales/data/fairytale_dataset.csv), [methodology](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/anika-fairytales/documentation/dataset_methodology.md), and [analysis script](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/anika-fairytales/scripts/fairytale_analysis.py) are available in the project.
+
+## Auditing Existing Culture as Data
+
+The existing dataset I audited was Fairytalez.com, a website that organizes fairy tales, fables, and folktales. The website describes its collection as containing more than 4,000 stories. Its Top 100 list is based on stories most read by visitors. This makes it useful for examining popularity within the website's audience, but it does not necessarily represent worldwide popularity or cultural importance.
+
+My audit examined the Top 100 list, the alphabetical index, and individual pages for the five stories in my custom dataset. I recorded rankings, attributed authors, regions, reading levels, and related entries. I also compared the initial rankings with the rankings visible during my December 8, 2026 review.
+
+The audit found that three rankings remained the same: Rapunzel at 2, Cinderella at 3, and Baba Yaga at 20. The Pied Piper moved from rank 79 to 84, while The Wild Swans moved from rank 85 to 89. These changes demonstrate why recording collection dates matters. Fairytalez.com does not clearly explain its ranking calculation or the time period it represents, so I cannot determine why the rankings changed.
+
+The alphabetical index also revealed relationships among different versions of familiar stories. Cinderella had related entries associated with Irish, Scottish, and Bulgarian traditions. The Wild Swans page connected the story to *The Six Swans*, *The Twelve Wild Ducks*, and earlier Scandinavian and German oral traditions. Baba Yaga appeared as a recurring folklore figure, with more than one related entry.
+
+These findings show that an existing database can organize stories in ways that make some relationships visible while leaving others unclear. Fairytalez.com provides useful information about traditional stories and its own popularity rankings, but it does not provide a consistent record of modern book adaptations or their publication histories. My audit observations are documented in [`data/fairytalez_audit_observations.csv`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/anika-fairytales/data/fairytalez_audit_observations.csv), and the written audit is available in [`fairytalez_audit.md`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/anika-fairytales/fairytalez_audit.md).
+
+## What the Datasets Reveal Together
+
+The custom dataset and Fairytalez.com audit show different parts of fairy-tale culture. Fairytalez.com organizes and ranks traditional stories, while my dataset examines how authors adapt those stories into modern books. Because the sources describe different materials, their counts cannot be directly combined.
+
+Direct retellings are the largest category in my sample: 38 of the 62 books, or approximately 61.3 percent.
+
+| Retelling type | Number of books | Percentage |
+|---|---:|---:|
+| Direct retelling | 38 | 61.3% |
+| Folklore-inspired | 9 | 14.5% |
+| Loose retelling | 6 | 9.7% |
+| Multi-tale adaptation | 3 | 4.8% |
+| Continuation | 3 | 4.8% |
+| Uncertain | 3 | 4.8% |
+| **Total** | **62** | **100%** |
+
+The categories differ across the five tales. Rapunzel has 13 direct retellings out of 15 books, and Cinderella has 12 out of 15. Baba Yaga has nine folklore-inspired books out of 12. This difference reflects Baba Yaga's role as a recurring folklore figure rather than one fixed story.
+
+Individual books illustrate these distinctions. In *Ella Enchanted* by Gail Carson Levine, Ella's curse of obedience changes the Cinderella story while preserving its recognizable connection, so I classified it as a direct retelling. *Cress* by Marissa Meyer uses Rapunzel elements in a science-fiction setting and larger series, making it a loose retelling. *Vassa in the Night* by Sarah Porter reimagines Baba Yaga and the Vasilisa story in modern-day Brooklyn, also substantially changing the original narrative.
+
+These examples show that adaptations can preserve a plot, change its setting, or draw on folklore without following one specific story. The audit also showed that traditional tales have multiple versions and cultural relationships, making classification more complicated than simply matching titles.
+
+Scholars help explain why these changes matter. Vanessa Joosen (2011) describes the relationship between fairy-tale scholarship and modern retellings as an ongoing intertextual dialogue. Maria Tatar (2010) examines the transformative role of fairy tales, while Mackenzie A. Parsons (2023) studies how changes to characters, narrators, audiences, and settings affect retold stories. Together, these works support the idea that adaptations do more than repeat traditional tales: they create new interpretations.
+
+The visualization below shows the number of books collected for each tale.
+
+![Number of books in the sample by original fairy tale](images/figure-01.png)
+
+The second visualization compares retelling categories across the five stories.
+
+![Retelling types by fairy tale](images/figure-02.png)
+
+These visualizations make the sample easier to compare, but the counts represent only the books I selected, not every adaptation available.
+
+## Limits, Ethics, and Uncertainty
+
+This project has several limitations. First, Goodreads user-created lists were my primary discovery source. These lists are useful for finding potential adaptations, but they are not comprehensive or systematically organized. Books that were not included in the lists I found may be missing. I also did not preserve a complete discovery log recording every list title, search phrase, date, or the order in which each book was found.
+
+Second, many annotations rely on available book descriptions and online information rather than a full reading of every book. This affects how confidently I can describe character changes, themes, protagonist agency, and adapted messages. Although the dataset includes source URLs, it does not contain a separate evidence excerpt for every interpretive decision.
+
+Third, the retelling categories involve subjective judgments. Another researcher might classify a book differently, especially when a work combines several stories or draws on a broad folklore tradition. The three uncertain classifications acknowledge that the available information was not always sufficient to make a confident decision. The protagonist-agency and theme fields are qualitative descriptions, not standardized measurements.
+
+The computational analysis also has limits. My script counts theme terms by splitting text at punctuation such as commas and semicolons. This helps identify repeated wording, but it cannot recognize every similar idea expressed with different words. The resulting counts should not be treated as an objective measurement of a book's meaning.
+
+Python, pandas, and matplotlib helped organize and summarize the records, but the classifications and interpretations remained human decisions. AI-assisted support was used during parts of the coding and writing process; computational outputs and project decisions were checked against the dataset and available sources rather than treated as automatically correct. The audit also showed that Fairytalez.com's rankings can change and that its ranking methodology is not fully explained. These uncertainties are important to preserve rather than hide.
+
+## Conclusion
+
+This project shows that modern fairy-tale adaptations have different relationships with traditional stories. Most books in my sample are direct retellings, but patterns differ across tales. Rapunzel and Cinderella are represented mainly through recognizable retellings, while Baba Yaga appears more often through broader folklore influences.
+
+Creating the dataset showed me that adaptations do not always fit neatly into one category. The audit also revealed limitations in existing cultural databases: rankings change, cultural variants may be separated, and one website's popularity rankings cannot represent a story's overall cultural importance.
+
+Ultimately, fairy tales are not fixed stories. They are part of an ongoing cultural process in which familiar characters, plots, and ideas are adapted and given new meanings.
+
+## Reproducibility and Reuse
+
+- **Group repository:** [Culture As Data UIUC — IS 310 Fall 2026, Group B1](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1)
+- **Individual project folder:** [anika-fairytales](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/tree/main/anika-fairytales)
+- **Custom dataset:** [fairytale_dataset.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/anika-fairytales/data/fairytale_dataset.csv)
+- **Notebook and code:** [Analysis folder](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/tree/main/anika-fairytales/analysis) and [scripts folder](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/tree/main/anika-fairytales/scripts)
+- **Documentation:** [Dataset methodology](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/anika-fairytales/documentation/dataset_methodology.md), [project README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/anika-fairytales/README.md), and [Fairytalez audit](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/anika-fairytales/fairytalez_audit.md)
+- **Reuse conditions:** No separate project license was located at the time of writing. When reusing this dataset, preserve the record identifiers, cite the project and original source links, and treat interpretive fields as qualitative annotations rather than objective facts. The sample is not an exhaustive list of all adaptations. Check the original sources for their own reuse restrictions.
+- **Suggested citation:** Anika. 2026. "Reimagining Familiar Stories: Modern Fairy-Tale Retellings as Cultural Data." IS 310 individual final project, University of Illinois Urbana-Champaign. Dataset and supporting materials in the Culture As Data UIUC Fall 2026 Group B1 repository.
+
+## Works Cited
+
+[Fairytalez.com](https://Fairytalez.com). "Top 100 Most Popular Fairy Tales." Accessed December 8, 2026. <https://fairytalez.com/>.
+
+Joosen, Vanessa. *Critical and Creative Perspectives on Fairy Tales: An Intertextual Dialogue between Fairy-Tale Scholarship and Postmodern Retellings*. Wayne State University Press, 2011.
+
+Parsons, Mackenzie A. *Once Upon a Time, Again: Exploring the Function of Fairy Tale Retellings*. Master's thesis, Brigham Young University, 2023.
+
+Tatar, Maria. "Why Fairy Tales Matter: The Performative and the Transformative." *Western Folklore* 69, no. 1 (2010): 55–64.
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/anika-fairytales/data-essay.md) · [Group overview](../index.qmd)

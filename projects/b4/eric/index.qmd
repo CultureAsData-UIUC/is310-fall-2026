@@ -1,0 +1,108 @@
+---
+title: Examing Wages in the Games Industry
+author: Eric C.
+toc: true
+execute:
+  enabled: false
+subtitle: And the People Involved
+date: '2026-12-18'
+---
+
+[Group B4 project](../index.qmd)
+
+## Introduction
+
+Across the entertainment industry, discrimination appears as a feature in society. Whether that discrimination reveals itself through the stereotyping of people, systemic issues, or disrespect within workspaces, discrimination is very real. The realm of discrimination I sought to explore was wage discrimination in the games industry. As the games industry has continued to balloon in prominence, it is worth examining the state of it. The industry has taken on more women playing games, but what about women working in the industry(Gisbert-Pérez et al, 2024)? Like in other areas of the tech industry, it is dominated by men(Bailey, 2022). This dominance of men in the tech sector made me curious about wage discrimination across gender in the games industry. Before beginning research, I hypothesized that women would be make less than men and that in general that there would be less women in the field than men. This research has no intent on proving anything causal. This is an observational study of discrepancies between Male and Female employees. Throughout this process, other areas of research revealed itself that could be interesting to follow up on.
+
+To answer this question, I created a custom dataset that contains Labor Condition Applications(LCA). These applications would be used as proxy for job listings(though that comes with its own questions and issues). Using that custom dataset, I compared it with data from Evva Karr who surveyed many people within the games industry. Karr's dataset comprised of anonymous, self-reported data including salaries, gender, job titles. By examining these datasets together, we are able to get a rounded look at wages in the games industry. LCA data can be used as a potential benchmark for salary expectations along with comparing it to real data provided by people in the industry.
+
+
+## Creating the Custom Dataset
+
+To create this dataset, I used a website that created a [H1B Salary Database](https://h1bdata.info/index.php). This data is openly available information provided by the US Department of Labor.This website indexes Labor Condition Applications(LCA) that are filed by companies to hire foreign workers. The data is structured in a way that allows for easy access to information such as job title, salary, location, company name, submission date and starting date. I selected this data because it provides a comprehensive view of the wages offered in the games industry. When researching, there was difficulty trying to find job listings in the games industry that provided salary information. This website having salary information was incredibly useful. 
+
+From this website, I explored two prominent game companies in the industry. Rockstar Games Inc and Epic Games Inc. Between these two companies, I scraped around 300 rows of data of salary information, job titles, and dates with my [table_scraping.py script](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/code/table_scraping.py). I inserted these into a csv file called Rockstar_Epic_H1B_Salaries.csv. Since all of these LCAs had been submitted in different years, to standardize all of the salaries, I added a new column that applied an appropriate inflation calculation based on the year the LCA was submitted. The year I chose was 2020 and this data was saved as Rockstar_Epic_H1B_Salaries_adjusted.csv. This process was done by my [inflation_adjust.py script](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/code/inflation_adjust.py). This script also had to remove any LCA submitted in 2026 since the inflation library I used, cpi, did not have the ability to calculate that year. 
+
+From this point, I needed a way to make our data comparable to the data that was to be audited. This required some way of categorizing job titles. Eva Karr's dataset had listed job titles and separately job categories. It seemed natural to me to try and categorize the job titles I had collected. This was difficult since a lot of job titles I was not knowledgeable on. As a result, I tried to follow how Karr seemed to categorize job titles and made a python script, [categorizer.py](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/code/categorizer.py), to do so. This culminated in an initial categorization dataset called RockEpicCategoryInflation.csv done by the python script. 
+
+After this initial categorization, a lot of rows were generically labeled "Senior". This is where I followed my own labeling rules to further categorize these rows of data. If the row had the word "Programmer" or "Engineer", they would be categorized as a "Senior Software Developer". If the row had words like "Artist", "QA", or "Animator", they would be categorized as "Senior X" where X is whatever their prominent key word is. This followed the logic that Karr seemed to use when categorizing these job titles. This is the most transformative and interpretative part of this research that was open to a lot of issues, but it did create overlap between mine and Karr's dataset. Ultimately, this created the finished dataset called [RockEpicCategoryInflationEdited.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/data/RockEpicCategoryInflationEdited.csv). A lot of rows were not categorized and labeled as "Uncategorized". A lot did not fit into the categorization that Karr used and also some job titles were not clear enough to categorize. Below is the list of counts of each job category. In the end, I created 293 rows of data.
+![Final Categorization Counts](images/figure-01.png)
+
+
+## Auditing Existing Culture as Data
+
+The dataset I audited was created by Evva Karr. They are a veteran in the games industry. Karr is the CEO and Founder of the company, Glitch. Separate of that, Karr created an open survey for game developers to share their salaries. Karr made this survey in 2020 with the goal of helping people to get paid what they deserve(Karr, 2021). This dataset added data between the years 2020-2022. This directory has since then not added more data. As a result, this dataset rests with 800 rows of data from game developers all over the world. The [Global Game Dev Salaries dataset](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/data/Global_GameDev_Salaries_EvvaKarr.csv) records the job title, country, currency, gross salary in USD and their own currency, gender, ethnicity and more. This was a comprehensive dataset that would allow for a lot of analysis of many types of questions. This dataset inspired the entirety of the project. I wanted to investigate the demographics of game developers. I wanted to investigate the differences between Male and Female developers in the industry. 
+
+To analyze these topics, I used a [jupyter notebook](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/notebooks/salary_Analysis.ipynb), pandas, and altair. I looked at the initial dataset from Karr that revealed that of the 819 responses, 494 respondees were male. 268 were female. This male dominance seems to be consistent with other research in the industry(Buck, 2022). I decided to make a subset of the data. I first filtered out non-American responses. Since the custom dataset was comprised of only American LCAs, even if foreign salaries were adjusted to USD, they would be lower than American salaries. I also filtered the data to only rows from 2020. I did this so I would not have to adjust for inflation or other mishaps. Additionally, for the majority of the analysis I filtered out genders that fell outside of the typical binary. Unfortunately, there was not a lot of data with these identities and were hard to analyze. For the scope of this project, it was limited to the analysis between male and female respondees. This resulted in the final subset being 332 rows of data. 
+
+From there, I examined three common jobs categories in Karr's dataset. I examined software developers, artists, and producers. I created three boxplot visualizations to show the range of salaries between male and female respondees. For software developers and artists, male respondees had higher salary medians than female respondees. In fact, male respondees made about 5.5% and 9.2% more, respectively. Producers, interestingly, had more female in population and also had a higher median salary than males with a 24% higher median. In the end, male respondees made more money than female respondees in most fields with some exceptions.     
+
+
+## What the Datasets Reveal Together
+
+As previously mentioned, I made three boxplot visualizations. These visualizations also plotted the data from my custom dataset to see how they compare to male and female respondees. 
+All three plots had the H1B data have a leading median. Between software developers, artists and producers all H1B data reported a higher median salary. 55%, 20%, and 18% higher median salaries, respectively. This is incredibly large difference. When taken at face value, it suggests that all respondees are being paid less than they probably should be. Additionally, it also reveals that in an ideal world where all things are equal, both male and female respondees should be closer to the median salary from my custom dataset. Independent of gender, the median salary of H1B should be where both male and female respondees salaries are. 
+
+However, this synthesis can only be a simple comparison rather than anything steadfast. We could use this custom dataset to compare how much money developers from these two companies make in comparison to the average game developer respondee from Karr's dataset.  
+
+*The interactive versions reproduce the three comparisons using medians, quartiles, and whiskers rounded to the nearest $1,000. Individual outliers and groups with fewer than five records are omitted from the interactive charts; the original figures remain below.*
+
+<iframe class="project-chart" src="charts/salary-software-developer.html" title="Software developer salary boxplot" loading="lazy" style="width:100%;height:350px;border:0"></iframe>
+
+::: {.callout-note collapse="true"}
+## Original software developer figure
+
+![Box plot of Software Developers](images/figure-02.png)
+:::
+
+<iframe class="project-chart" src="charts/salary-artist.html" title="Artist salary boxplot" loading="lazy" style="width:100%;height:350px;border:0"></iframe>
+
+::: {.callout-note collapse="true"}
+## Original artist figure
+
+![Box plot of Artists](images/figure-03.png)
+:::
+
+<iframe class="project-chart" src="charts/salary-producer.html" title="Producer salary boxplot" loading="lazy" style="width:100%;height:350px;border:0"></iframe>
+
+::: {.callout-note collapse="true"}
+## Original producer figure
+
+![Box plot of Producers](images/figure-04.png)
+:::
+
+
+
+## Limits, Ethics, and Uncertainty
+
+There are several issues with this research. The custom dataset I made are from LCA submissions from two incredibly wealthy companies. These salaries represent very highly paid people and their salaries are influenced by immigration laws. These cannot be directly compared to salaries from US citizens. Regardless, it can still provide some insight into the game industries wages. 
+
+When categorizing, a lot of data is intepretive. As previously mentioned, I had to further categorize after using my python script. This is not ideal and creates variance when trying to replicate. However, hopefully with the general guidelines I provided, it is relatively consistent. Even after categorizing by hand, a lot of data went uncategorized and therefore went unused. There is potential to further improve the custom dataset. There was no AI used in this research. 
+
+## Conclusion
+
+Wages in the games industry seems to be unbalanced. As far as our interest in the wages of the games industry between male and female employees goes, it is very common for male employees to make more money than females. This research has found that there seems to be consistent difference in wages per job category and found that respondees from Karr's dataset make far less than H1B salary data from Rockstar Games Inc and Epic Games Inc. With data concerning people, it is very sensitive. People work tirelessly to produce good work in their fields. Regardless of median, mean, or average salaries, this data does not represent people's skill or ability. This cultural material should be seen as a tool to advocate for one's self in the games industry.  
+
+
+## Reproducibility and Reuse
+
+- **Group repository:** [is310-fall-2026-group-b4](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/tree/main)
+- **Custom dataset:** [RockEpicCategoryInflationEdited.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/data/RockEpicCategoryInflationEdited.csv)
+- **Notebook and code:** [Code Folder](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/tree/main/eric_game_data/code)
+- **Documentation:** [README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/README.md)
+- **License and reuse conditions:** The license used by this project is CC0 1.0 Universal. You may remix this project as you'd like. 
+- **Suggested citation:** Campos, Eric. (2026). Examining Wages in the Games Industry. School of Information Sciences, University of Illinois Urbana-Champaign.
+
+## Works Cited
+
+Bailey, E. N., Miyata, K., & Yoshida, T. (2019). Gender composition of teams and studios in video game development. Games and Culture, 16(1), 155541201986838. <https://doi.org/10.1177/1555412019868381>
+
+Buck, A. R. (2022). The price of consent: Identity wages in the games industry. Journal of Contemporary Ethnography, 51(6), 868–894. <https://doi.org/10.1177/08912416221085558>
+
+Gisbert-Pérez, J., Martí-Vilar, M., Merino-Soto, C., Chans, G. M., & Badenes-Ribera, L. (2024). Gender differences in internet gaming among university students: a discriminant analysis. Frontiers in psychology, 15, 1412739. <https://doi.org/10.3389/fpsyg.2024.1412739> 
+
+Evva Karr (@EvvaKarr) on x. X (formerly Twitter). (2021, August 12). <https://x.com/EvvaKarr/status/1425938472146292746>
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/data-essay-template.qmd) · [Group overview](../index.qmd)

@@ -419,6 +419,25 @@ document.addEventListener("DOMContentLoaded", function () {
   updateButton();
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.location.pathname.includes("/projects/")) document.body.classList.add("project-page");
+  const charts = Array.from(document.querySelectorAll("iframe.project-chart"));
+  if (!charts.length) return;
+  window.addEventListener("message", function (event) {
+    if (event.origin !== window.location.origin && !(window.location.protocol === "file:" && event.origin === "null")) return;
+    const frame = charts.find(item => item.contentWindow === event.source);
+    if (!frame || event.data?.type !== "project-chart-size" || !Number.isFinite(event.data.height)) return;
+    // Very tall galleries retain their own scrolling region instead of taking over the essay.
+    frame.style.height = Math.max(120, Math.min(820, event.data.height)) + "px";
+  });
+  for (const frame of charts) {
+    const measure = () => frame.contentWindow?.postMessage({type: "project-chart-measure"}, window.location.origin === "null" ? "*" : window.location.origin);
+    frame.addEventListener("load", measure);
+    measure();
+  }
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

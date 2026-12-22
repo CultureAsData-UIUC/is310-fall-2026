@@ -1,0 +1,102 @@
+---
+title: 'Student Habits and Academic Performance: Collective Principles for Working
+  With Student Behavior and Performance Data'
+toc: true
+---
+
+[Group B5 project](index.qmd)
+
+**Group:** B5  
+**Contributors:** Tergel M., Cici Z., Allison Q., Shreya A.  
+**Repository:** <https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5>
+
+## Purpose and Scope
+
+These principles are for anyone working with student behavior and performance data, meaning datasets that turn things like gaming, social media, sleep, and mental health into numbers and connect them to grades or productivity. They also apply to the public advice, campus articles, and wellness pages that talk about these habits.
+
+We wrote them for future IS 310 students and anyone who downloads student datasets for class projects or research. Our projects focused on U.S. university students. These principles don't cover medical data or K-12 students.
+
+## How We Developed These Principles
+
+At the start of the semester, we wanted to know which habits affect grades. After Milestone 1 feedback, we realized we couldn't collect our classmates' data for a public project, and that a better question was how student life gets measured and defined. Each of us then built a dataset from public sources and audited an existing one:
+
+- **Tergel (gaming):** 43 passages from college sources about gaming; audit of the Kaggle *Gaming vs Academic Performance* dataset.
+- **Cici (social media):** 64 passages from 40 college web pages about social media; audit of the Kaggle *Student Productivity & Digital Distraction Dataset*.
+- **Allison (sleep):** audit of CMU's *Nightly Sleep Time and GPA* dataset.
+- **Shreya (mental health):** 50 passages from public U.S. college websites about mental health and academic performance, coded by mental health concern, source of pressure, and academic impact; audit of the Kaggle *University Students Mental Health* dataset.
+
+We compared our findings in meetings and while making our December 8 presentation. These five principles are the patterns that came up across our projects.
+
+## Principle 1: Consider the Context Behind the Data
+
+**Claim:** The same numbers can reflect very different circumstances in students' lives.
+
+**Why it matters:** Numbers like hours of sleep or screen time look objective, but they leave out why someone did something. Two students with the same number can be living very different lives.
+
+**Evidence:** In Allison's audit, two students who both sleep six hours could be staying up to study or just be night owls, and the CMU data can't tell them apart. Shreya found the same thing with mental health: two students can have the same stress level or GPA but be dealing with completely different situations, like financial pressure or family expectations, which the numbers in the Kaggle mental health dataset don't show. In Cici's dataset, colleges say the same social media apps are distracting for studying but useful for networking and making friends. Junco (2012) found that what students did on Facebook mattered, not just how much time they spent on it.
+
+**Recommended practice:** When a source gives a reason or purpose, record it in its own field instead of only keeping the number.
+
+**Limits or disagreement:** Context is harder to record consistently than numbers, and a lot of existing datasets just don't have it.
+
+## Principle 2: Understand Where the Data Comes From
+
+**Claim:** How data is collected, categorized, or generated affects what it can tell us.
+
+**Why it matters:** A dataset can look like it's about real students when it isn't, or its categories can come from choices nobody explains.
+
+**Evidence:** Cici's Kaggle dataset is synthetic, and its `productivity_score` comes from a formula where social media hours count for nothing, even though the dataset is named for digital distraction. A research dataset on Mendeley later reused it without saying it was synthetic. Tergel's Kaggle gaming dataset is also synthetic and was built so moderate gaming helps grades and heavy gaming hurts them. Allison's CMU data comes from Fitbit measurements, so "sleep" means whatever the device and the study's rules counted as sleep. Gebru et al. (2021) argue that every dataset should explain how and why it was made.
+
+**Recommended practice:** Read the dataset's documentation, then check it against the data itself. Write down what you could confirm and what you couldn't.
+
+**Limits or disagreement:** Some datasets don't document anything, so the best we can do is say what's unknown.
+
+## Principle 3: Avoid Labeling Behaviors as Simply Good or Bad
+
+**Claim:** Gaming, social media, and other habits can serve different purposes depending on the situation.
+
+**Why it matters:** If we only allow "good" or "bad," we lose all the cases in between, and those turned out to be really common.
+
+**Evidence:** Cici added a "conditional" category because a lot of college advice says social media is fine only at certain times, like during study breaks. Tergel separated "not stated" from "neutral," because many passages talk about gaming as a way to relax or make friends without saying anything about grades. Shreya coded the source of pressure behind student stress (academic, personal, financial, social, or family) instead of treating stress as one thing. Bowker and Star (1999) show that categories always involve choices, even when they look neutral.
+
+**Recommended practice:** Include in-between categories (like "conditional" or "not stated") and write down the rule for when to use them.
+
+**Limits or disagreement:** More categories make the data harder to count and compare.
+
+## Principle 4: Recognize What the Data Cannot Tell Us
+
+**Claim:** Not everything is measurable, and a relationship between two variables doesn't necessarily mean one causes the other.
+
+**Why it matters:** It's easy to look at a chart and assume one habit causes good or bad grades. Our data usually can't support that.
+
+**Evidence:** Allison's audit shows that even if sleep and GPA are related in the CMU data, that doesn't prove sleep caused the grades. In Cici's Kaggle dataset, `final_grade` isn't related to anything, because it was generated separately. Cici's, Tergel's, and Shreya's datasets record what sources *say* about habits and mental health, not what students actually experience.
+
+**Recommended practice:** Say clearly what kind of claim your data can support, and avoid cause-and-effect language unless the study design supports it.
+
+**Limits or disagreement:** Some patterns are still useful to describe even if they don't prove causation.
+
+## Principle 5: Be Transparent and Respect Student Privacy
+
+**Claim:** Clearly document research decisions and limitations while protecting students' personal information.
+
+**Why it matters:** Other people can only trust and reuse our data if they know how we made it. But student habits, grades, and mental health are sensitive, and removing names doesn't always make data anonymous.
+
+**Evidence:** All of us dropped plans to collect data from classmates after Milestone 1 feedback. Cici, Tergel, and Shreya built their datasets from public college websites instead of collecting anyone's personal information, and Shreya avoided asking classmates about their mental health or grades, which our professor flagged as especially sensitive. Cici, Tergel, and Allison all disclose how they used AI tools and how they checked the results. Rawson and Muñoz (2019) argue that data cleaning hides many decisions, which is why we write ours down.
+
+**Recommended practice:** Keep a README with your decisions, limitations, and AI use. Paraphrase instead of quoting students, and don't include identifying details you don't need.
+
+**Limits or disagreement:** Paraphrasing protects people but makes it harder for others to check our labels against the original wording.
+
+## References
+
+Bowker, G. C., & Star, S. L. (1999). *Sorting things out: Classification and its consequences*. MIT Press.
+
+Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., & Crawford, K. (2021). Datasheets for datasets. *Communications of the ACM, 64*(12), 86–92. <https://doi.org/10.1145/3458723>
+
+Junco, R. (2012). The relationship between frequency of Facebook use, participation in Facebook activities, and student engagement. *Computers & Education, 58*(1), 162–171. <https://doi.org/10.1016/j.compedu.2011.08.004>
+
+Rawson, K., & Muñoz, T. (2019). Against cleaning. In M. K. Gold & L. F. Klein (Eds.), *Debates in the digital humanities 2019* (pp. 279–292). University of Minnesota Press. <https://doi.org/10.5749/j.ctvg251hk.26>
+
+---
+
+[Original collective principles](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/collective-principles.md)

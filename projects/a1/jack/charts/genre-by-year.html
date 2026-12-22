@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genre distribution by release year</title>
+<script src="../../../chart-assets/vega-embed.js"></script>
+<style>body{margin:8px;font-family:system-ui,sans-serif;background:white;color:#222}#chart{max-width:100%;overflow:auto}#status{margin:0;font-size:.9rem} </style>
+</head><body><div id="chart" role="region" tabindex="0" aria-label="Genre distribution by release year"></div><p id="status" role="status">Loading chart...</p>
+<script type="application/json" id="spec">{"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-cefd02bdb8cae92164140fdcb957ccd2"}, "mark": {"type": "bar", "size": 15}, "encoding": {"color": {"field": "genre", "type": "nominal"}, "order": {"field": "count", "sort": "descending", "type": "quantitative"}, "tooltip": [{"field": "genre", "type": "nominal"}, {"field": "count", "type": "quantitative"}], "x": {"field": "year", "type": "temporal"}, "xOffset": {"field": "genre", "type": "nominal"}, "y": {"field": "count", "type": "quantitative"}}, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-cefd02bdb8cae92164140fdcb957ccd2": [{"year": "2024-01-01T00:00:00", "genre": "Horror", "count": 5}, {"year": "2020-01-01T00:00:00", "genre": "Horror", "count": 5}, {"year": "2016-01-01T00:00:00", "genre": "Horror", "count": 3}, {"year": "2024-01-01T00:00:00", "genre": "Supernatural", "count": 3}, {"year": "2017-01-01T00:00:00", "genre": "Mystery", "count": 3}, {"year": "2017-01-01T00:00:00", "genre": "Horror", "count": 3}, {"year": "2020-01-01T00:00:00", "genre": "Science Fiction", "count": 3}, {"year": "2025-01-01T00:00:00", "genre": "Horror", "count": 3}, {"year": "2016-01-01T00:00:00", "genre": "Mystery", "count": 2}, {"year": "2016-01-01T00:00:00", "genre": "Eldritch", "count": 2}, {"year": "2022-01-01T00:00:00", "genre": "Mystery", "count": 2}, {"year": "2022-01-01T00:00:00", "genre": "Horror", "count": 2}, {"year": "2021-01-01T00:00:00", "genre": "Horror", "count": 2}, {"year": "2021-01-01T00:00:00", "genre": "Supernatural", "count": 2}, {"year": "2021-01-01T00:00:00", "genre": "Mystery", "count": 2}, {"year": "2020-01-01T00:00:00", "genre": "Supernatural", "count": 2}, {"year": "2023-01-01T00:00:00", "genre": "Horror", "count": 2}, {"year": "2025-01-01T00:00:00", "genre": "Science Fiction", "count": 2}, {"year": "2024-01-01T00:00:00", "genre": "Eldritch", "count": 2}, {"year": "2022-01-01T00:00:00", "genre": "Comedy", "count": 2}, {"year": "2022-01-01T00:00:00", "genre": "Historical Fiction", "count": 2}, {"year": "2020-01-01T00:00:00", "genre": "Comedy", "count": 2}, {"year": "2020-01-01T00:00:00", "genre": "Anthology", "count": 2}, {"year": "2020-01-01T00:00:00", "genre": "Eldritch", "count": 2}, {"year": "2025-01-01T00:00:00", "genre": "Dystopian", "count": 2}, {"year": "2025-01-01T00:00:00", "genre": "Satire", "count": 2}, {"year": "2020-01-01T00:00:00", "genre": "Mystery", "count": 2}, {"year": "2026-01-01T00:00:00", "genre": "Mystery", "count": 2}, {"year": "2026-01-01T00:00:00", "genre": "Science Fiction", "count": 2}, {"year": "2025-01-01T00:00:00", "genre": "Eldritch", "count": 2}, {"year": "2019-01-01T00:00:00", "genre": "Horror", "count": 2}, {"year": "2021-01-01T00:00:00", "genre": "Fantasy", "count": 2}, {"year": "2019-01-01T00:00:00", "genre": "Science Fiction", "count": 2}]}}</script>
+<script>
+const chart = document.getElementById('chart');
+function reportHeight() {
+  if (window.parent === window) return;
+  const status = document.getElementById('status');
+  const height = Math.ceil(chart.getBoundingClientRect().height + (status ? status.getBoundingClientRect().height : 0) + 16);
+  window.parent.postMessage({type:'project-chart-size', height}, location.origin === 'null' ? '*' : location.origin);
+}
+new ResizeObserver(reportHeight).observe(chart);
+window.addEventListener('message', event => {
+  if (event.source === window.parent && event.data?.type === 'project-chart-measure') reportHeight();
+});
+const spec = JSON.parse(document.getElementById('spec').textContent);
+if ("genre-by-year" === 'genre-by-year' && window.innerWidth < 500) {
+  // Keep the original chart encoding, but move the legend below the plot on phones.
+  spec.width = Math.max(180, window.innerWidth - 70);
+  spec.encoding.color.legend = {...spec.encoding.color.legend, orient:'bottom', columns:2};
+  spec.encoding.x.axis = {...spec.encoding.x.axis, labelOverlap:'greedy'};
+}
+if ("genre-by-year".startsWith('salary-') && window.innerWidth < 500) {
+  spec.width = Math.max(160, window.innerWidth - 115);
+  for (const layer of spec.layer) {
+    if (layer.encoding?.x?.axis) layer.encoding.x.axis.tickCount = 3;
+  }
+}
+vegaEmbed('#chart',spec,{actions:false}).then(()=>{document.getElementById('status').remove();reportHeight()}).catch(()=>{document.getElementById('status').textContent='The chart could not load. Refer to the essay or original notebook.';reportHeight()});
+</script>
+</body></html>

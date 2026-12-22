@@ -1,0 +1,120 @@
+---
+title: When Does a Study Break Become a Distraction?
+author: Tergel M.
+toc: true
+execute:
+  enabled: false
+subtitle: How college sources and a synthetic dataset connect gaming to grades
+date: '2026-12-17'
+---
+
+[Group B5 project](../index.qmd)
+
+## Introduction
+
+One student at the University of Texas at Austin described studying video games and practicing them the way he would for a class. He also said gaming helped him relax. The difference for him was that he didn't have to worry about getting a bad grade (Myers, 2024).
+
+His comment came from a story about a gaming event during midterms. It ended up in my spreadsheet as I008, one of 28 passages where I marked the academic effect of gaming as `not_stated`. That might seem odd for a passage that specifically mentions grades. He explained why he enjoyed playing, but he never said what happened to his grades when he played.
+
+For our group project on student life and academic performance, I collected 43 passages from 19 public sources about gaming. I also audited *Gaming vs Academic Performance*, a Kaggle dataset with 8,000 simulated students. I wanted to know when gaming becomes a problem for schoolwork. The tricky part was figuring out who had already answered that question for me. On Kaggle, the person who generated the grades had already decided to penalize heavy gaming.
+
+## How I chose and coded the passages
+
+I originally planned to scrape Reddit and TikTok for posts about balancing games and school. I ran into problems getting access to the platforms and switched to web searches. I ended up using campus newspapers, university news and wellness pages, and a few national publications and sites for parents. I could still find students talking about their own experiences, but now a reporter had picked which students to interview and which parts of the conversation to publish.
+
+I went through the material one passage at a time. In the Texas article, I kept the student's comments about grades and a teaching assistant's explanation of the event. I left out a section on counseling and academic stress because it didn't mention gaming. That's why the IDs skip I009. I also left out seven articles I couldn't access.
+
+The first step was to paraphrase each selected passage, leaving student names out and recording its URL and location in the source. Then I turned the paraphrase into a row. Each passage has its own `item_id`, while passages from the same article share a `source_id`. I separated claims when the speaker or recommendation changed. When one speaker gave two connected reasons for playing, I could record both in the same row using a primary and secondary role.
+
+For example, the teaching assistant in I007 said that playing together helped students deal with school stress and get to know each other (Myers, 2024). I put stress relief first and belonging second. If you look at the bar for belonging in my [chart](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/tergel-gaming/chart_role_by_framing.png), that comment is missing. The chart only counts the first label.
+
+Bowker and Star (1999) write about how classification systems hide some of the details that go into making a category. Here, I could change the count for belonging just by switching the order of two labels, even though I'd still agree with both. I kept the second label and an interpretation note in the CSV so someone else could see what went into that count.
+
+## What counts as an academic claim?
+
+In I005, the student editorial board at Lehigh suggests saving gaming for weekends or until after major academic milestones (Brown and White Editorial Board, 2024). I coded that passage as leisure, marked its academic framing as conditional, and assigned responsibility to the individual student. The editors give readers a way to decide when to play. A label like “harmful” would lose the fact that their advice leaves room for gaming.
+
+I014 helped me draw the line between `neutral` and `not_stated`. In a [2003 student newspaper article](https://www.idsnews.com/article/2003/07/playing-video-games-not-taking-away-from-studying), a student said he quit gaming during his first semester because he was worried about grades. He missed the social side of playing, started again, and said his studies hadn't suffered (Brodsy and Irvine, 2003). I coded that as `neutral`. Unlike the student in Texas, he actually described how he thought his schoolwork was going after he started playing again.
+
+I used a [Python script](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/tergel-gaming/validate.py) to check IDs, dates, duplicate paraphrases and labels, then count the passages in each category. Only 15 of the 43 passages explicitly addressed academic effects. Even among the 14 passages about addiction or problematic play, eight left the effect on schoolwork unstated. The other six described academic harm.
+
+Four sources accounted for 28 of my 43 passages. Since I could get several rows out of one article, I tried counting each source just once per topic.
+
+| Primary role | Passages | Distinct sources |
+|:--|--:|--:|
+| Addiction or problematic play | 14 | 9 |
+| Community or belonging | 11 | 9 |
+| Leisure | 8 | 3 |
+| Stress relief | 6 | 4 |
+| Competition or esports | 2 | 2 |
+| Distraction | 2 | 2 |
+
+By passage count, problematic gaming came up more often than belonging. By source count, they tied at nine each. And the eight passages on leisure came from just three sources. Splitting up articles gave me room to include different speakers, but it also gave some articles a lot more weight in my chart.
+
+## Checking the schedules and grades on Kaggle
+
+AI Explorer (2026) describes *Gaming vs Academic Performance* as a dataset for projects like predicting grades. The creator used Python to generate students' schedules and grades, building in relationships between gaming, studying, sleep, attendance and grades. I started with a basic check. Could the hours in each student's schedule fit into a day?
+
+The [audit notebook](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/tergel-gaming/gaming-data-audit.ipynb) compares the original and updated CSVs bundled in release 2. Each contains 8,000 unique student IDs and 14 columns, with no missing cells or duplicate rows. I matched the files by ID and added up each record's daily gaming, study, and sleep hours. In the original file, 98 totals exceeded 24 hours. The highest was 26.45.
+
+The updated file fixed all 98 impossible schedules. It also changed some schedules that already fit into a day. For example, the total for student 23 went from 23.40 hours to 22.99. The grade stayed at 100.82. I rounded both files to six decimal places before comparing them. The hours changed for 249 students, but every grade stayed the same.
+
+That 100.82 also made me check the grading scale. I counted 134 grades above 100. I kept them because I couldn't find a rule saying grades had to stop at 100. For the comparison below, I grouped the updated records into two-hour intervals to make the averages easy to compare.
+
+| Daily gaming hours | Simulated records | Mean grade |
+|:--|--:|--:|
+| Under 2 | 1,895 | 82.24 |
+| 2 to under 4 | 1,941 | 72.42 |
+| 4 to under 6 | 2,107 | 62.64 |
+| 6 to 8 | 2,057 | 49.13 |
+
+The highest gaming-time group averaged 33.11 grade points below the lowest in the simulation. I can reproduce that gap from the CSV. What I can't reproduce is how the creator assigned a grade to any one student. The description mentions a penalty for excessive gaming, but I couldn't tell where it kicked in or how much of the gap it explained.
+
+## What the datasets reveal together
+
+The Lehigh editorial makes a distinction the Kaggle table can't reproduce. Two students could each play for two hours on the same evening. One has turned in a paper and the other still has to write it. The editorial's advice could differ for those students even if their total gaming and study hours match. The table has no field for when an assignment was due or whether it got done before the game started.
+
+Schmitt and Livingston (2015) studied gaming addiction and academic performance among 477 first-year men at one liberal arts college. Their study gives readers a specific population and a particular concept of problematic play to examine. In the Kaggle file, gaming hours and the generated addiction score have a correlation of about 0.91. Treating that score as independent confirmation that long hours indicate addiction would require knowing how the creator calculated it.
+
+I couldn't join a public claim to a simulated student. Comparing the definitions instead made me reconsider my own `addiction_problem` label. It records that a source presented gaming as a problem. A researcher would need different evidence to conclude that the person described met any diagnostic criteria.
+
+## Limits, ethics, and uncertainty
+
+Bender and Friedman (2018) argue that documenting whose language a dataset contains helps readers judge where its findings apply. My sample favors material I could locate online, and thirteen passages from four sources have unknown publication dates. I would hesitate to use the collection to describe changes over time. The Kaggle records span ages 16 to 24 and lack a campus or country field, so they also cannot establish a pattern among U.S. university students.
+
+I personally compared all 43 passages with their original sources and checked each paraphrase and its labels before marking the rows as verified. I left names out of the paraphrases, though readers can still find them through the links.
+
+## Conclusion
+
+The Texas student said he could put the same effort into a game as he did into a class and still find it relaxing. What changed was the pressure of being graded. If I recorded only his hours, I'd lose the one detail he gave for why gaming felt like a break. Using the 33-point gap to recommend a time limit would take that a step further. We'd be giving him advice based on a penalty someone programmed into a simulation.
+
+## Reproducibility and reuse
+
+- [Group B5 repository](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5) and [passage data](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/tergel-gaming/items.csv), [codebook](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/tergel-gaming/codebook.md), and [reproduction instructions](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/tergel-gaming/README.md).
+- Run the [audit notebook](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/tergel-gaming/gaming-data-audit.ipynb) in Jupyter with Python 3 and pandas. Section 4 reproduces the grade table. Section 5 counts passages and distinct sources by primary gaming role.
+- Group B5 licenses its original work under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Kaggle release lists MIT terms. Original articles retain their own rights. Cite the sources and avoid identifying individual students in reuse.
+- Suggested citation — Myagmarsaikhan, Tergel. 2026. “When Does a Study Break Become a Distraction?” Data essay and gaming passage dataset. IS 310, Group B5, University of Illinois Urbana-Champaign.
+
+## AI Use Disclosure
+
+I used Codex to revise the essay, prepare documentation, revise the Jupyter notebook, and check both tables against the data.
+
+## Works cited
+
+AI Explorer. 2026. [*Gaming vs Academic Performance*](https://www.kaggle.com/datasets/aiexplorer77/gaming-vs-academic-performance). Version 2, June 26. Kaggle.
+
+Bender, Emily M., and Batya Friedman. 2018. “[Data Statements for Natural Language Processing: Toward Mitigating System Bias and Enabling Better Science](https://aclanthology.org/Q18-1041/).” *Transactions of the Association for Computational Linguistics* 6, 587–604.
+
+Bowker, Geoffrey C., and Susan Leigh Star. 1999. [*Sorting Things Out: Classification and Its Consequences*](https://mitpress.mit.edu/9780262024617/sorting-things-out/). MIT Press.
+
+Brown and White Editorial Board. 2024. “[Editorial: Ditching the Disc](https://thebrownandwhite.com/2024/12/03/beyond-the-screen-and-controller/).” *The Brown and White*, December 3.
+
+Brodsy, Alyson, and Martha Irvine. 2003. “[Playing video games not taking away from studying](https://www.idsnews.com/article/2003/07/playing-video-games-not-taking-away-from-studying).” *Indiana Daily Student*, July 7.
+
+Myers, Kevin. 2024. “[Students Turn to Gaming for Relief from Midterm Stress](https://www.reportingtexas.com/students-turn-to-gaming-for-relief-from-midterm-stress/).” *Reporting Texas*, October 24.
+
+Schmitt, Zachary L., and Michael G. Livingston. 2015. “[Video Game Addiction and College Performance Among Males: Results from a 1 Year Longitudinal Study](https://doi.org/10.1089/cyber.2014.0403).” *Cyberpsychology, Behavior, and Social Networking* 18 (1), 25–29.
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b5/blob/main/milestone_4_final_project_submission/tergel-gaming/data-essay.qmd) · [Group overview](../index.qmd)

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>National and global chart overlap</title>
+<script src="../../../chart-assets/vega-embed.js"></script>
+<style>body{margin:8px;font-family:system-ui,sans-serif;background:white;color:#222}#chart{max-width:100%;overflow:auto}#status{margin:0;font-size:.9rem} </style>
+</head><body><div id="chart" role="region" tabindex="0" aria-label="National and global chart overlap"></div><p id="status" role="status">Loading chart...</p>
+<script type="application/json" id="spec">{"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}}, "data": {"name": "data-08ffeaad6b3937c2f6dff8bffb9abc16"}, "facet": {"column": {"field": "threshold", "sort": ["Global Top 10", "Global Top 200"], "title": null, "type": "nominal"}}, "spec": {"layer": [{"mark": {"type": "rect"}, "encoding": {"color": {"field": "overlap_count", "scale": {"domain": [0, 10], "scheme": "blues"}, "title": "Matches / 10", "type": "quantitative"}, "tooltip": [{"field": "market_name", "title": "Country chart", "type": "nominal"}, {"field": "week_end", "title": "Week ending", "type": "ordinal"}, {"field": "threshold", "title": "Global cutoff", "type": "nominal"}, {"field": "overlap_count", "title": "Matches out of 10", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "week_end", "title": "Chart week ending", "type": "ordinal"}, "y": {"field": "market_name", "sort": ["United States", "Brazil", "Nigeria", "South Korea"], "title": null, "type": "nominal"}}}, {"mark": {"type": "text", "fontSize": 15}, "encoding": {"color": {"condition": {"test": "(datum.overlap_count >= 6)", "value": "white"}, "value": "#172b3a"}, "text": {"field": "overlap_count", "type": "quantitative"}, "tooltip": [{"field": "market_name", "title": "Country chart", "type": "nominal"}, {"field": "week_end", "title": "Week ending", "type": "ordinal"}, {"field": "threshold", "title": "Global cutoff", "type": "nominal"}, {"field": "overlap_count", "title": "Matches out of 10", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "week_end", "title": "Chart week ending", "type": "ordinal"}, "y": {"field": "market_name", "sort": ["United States", "Brazil", "Nigeria", "South Korea"], "title": null, "type": "nominal"}}}], "height": 180, "width": 300}, "title": "A zero depends on which Global chart cutoff is used", "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-08ffeaad6b3937c2f6dff8bffb9abc16": [{"week_end": "2026-08-13", "market_name": "United States", "threshold": "Global Top 10", "overlap_count": 4}, {"week_end": "2026-08-13", "market_name": "Brazil", "threshold": "Global Top 10", "overlap_count": 0}, {"week_end": "2026-08-13", "market_name": "Nigeria", "threshold": "Global Top 10", "overlap_count": 0}, {"week_end": "2026-08-13", "market_name": "South Korea", "threshold": "Global Top 10", "overlap_count": 0}, {"week_end": "2026-09-10", "market_name": "United States", "threshold": "Global Top 10", "overlap_count": 4}, {"week_end": "2026-09-10", "market_name": "Brazil", "threshold": "Global Top 10", "overlap_count": 0}, {"week_end": "2026-09-10", "market_name": "Nigeria", "threshold": "Global Top 10", "overlap_count": 0}, {"week_end": "2026-09-10", "market_name": "South Korea", "threshold": "Global Top 10", "overlap_count": 0}, {"week_end": "2026-10-08", "market_name": "United States", "threshold": "Global Top 10", "overlap_count": 6}, {"week_end": "2026-10-08", "market_name": "Brazil", "threshold": "Global Top 10", "overlap_count": 0}, {"week_end": "2026-10-08", "market_name": "Nigeria", "threshold": "Global Top 10", "overlap_count": 0}, {"week_end": "2026-10-08", "market_name": "South Korea", "threshold": "Global Top 10", "overlap_count": 0}, {"week_end": "2026-08-13", "market_name": "United States", "threshold": "Global Top 200", "overlap_count": 10}, {"week_end": "2026-08-13", "market_name": "Brazil", "threshold": "Global Top 200", "overlap_count": 1}, {"week_end": "2026-08-13", "market_name": "Nigeria", "threshold": "Global Top 200", "overlap_count": 0}, {"week_end": "2026-08-13", "market_name": "South Korea", "threshold": "Global Top 200", "overlap_count": 2}, {"week_end": "2026-09-10", "market_name": "United States", "threshold": "Global Top 200", "overlap_count": 9}, {"week_end": "2026-09-10", "market_name": "Brazil", "threshold": "Global Top 200", "overlap_count": 0}, {"week_end": "2026-09-10", "market_name": "Nigeria", "threshold": "Global Top 200", "overlap_count": 0}, {"week_end": "2026-09-10", "market_name": "South Korea", "threshold": "Global Top 200", "overlap_count": 1}, {"week_end": "2026-10-08", "market_name": "United States", "threshold": "Global Top 200", "overlap_count": 10}, {"week_end": "2026-10-08", "market_name": "Brazil", "threshold": "Global Top 200", "overlap_count": 1}, {"week_end": "2026-10-08", "market_name": "Nigeria", "threshold": "Global Top 200", "overlap_count": 0}, {"week_end": "2026-10-08", "market_name": "South Korea", "threshold": "Global Top 200", "overlap_count": 0}]}}</script>
+<script>
+const chart = document.getElementById('chart');
+function reportHeight() {
+  if (window.parent === window) return;
+  const status = document.getElementById('status');
+  const height = Math.ceil(chart.getBoundingClientRect().height + (status ? status.getBoundingClientRect().height : 0) + 16);
+  window.parent.postMessage({type:'project-chart-size', height}, location.origin === 'null' ? '*' : location.origin);
+}
+new ResizeObserver(reportHeight).observe(chart);
+window.addEventListener('message', event => {
+  if (event.source === window.parent && event.data?.type === 'project-chart-measure') reportHeight();
+});
+const spec = JSON.parse(document.getElementById('spec').textContent);
+if ("global-overlap" === 'genre-by-year' && window.innerWidth < 500) {
+  // Keep the original chart encoding, but move the legend below the plot on phones.
+  spec.width = Math.max(180, window.innerWidth - 70);
+  spec.encoding.color.legend = {...spec.encoding.color.legend, orient:'bottom', columns:2};
+  spec.encoding.x.axis = {...spec.encoding.x.axis, labelOverlap:'greedy'};
+}
+if ("global-overlap".startsWith('salary-') && window.innerWidth < 500) {
+  spec.width = Math.max(160, window.innerWidth - 115);
+  for (const layer of spec.layer) {
+    if (layer.encoding?.x?.axis) layer.encoding.x.axis.tickCount = 3;
+  }
+}
+vegaEmbed('#chart',spec,{actions:false}).then(()=>{document.getElementById('status').remove();reportHeight()}).catch(()=>{document.getElementById('status').textContent='The chart could not load. Refer to the essay or original notebook.';reportHeight()});
+</script>
+</body></html>

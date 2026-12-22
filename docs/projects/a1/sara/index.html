@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Sara J.">
+<meta name="dcterms.date" content="2026-12-11">
+
+<title>Investigating TikTok’s Explore Page – IS310 - Culture As Data Fall 2026</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../assets/images/favicon.ico" rel="icon">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-529c26969d27a2a2473a4b9f3bafd9fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-8548d451cbde00b83e20f2b3ceda2474.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-529c26969d27a2a2473a4b9f3bafd9fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../assets/images/favicon.ico" alt="" class="navbar-logo light-content">
+    <img src="../../../assets/images/favicon.ico" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">IS310 - Culture As Data Fall 2026</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../schedule/index.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../assessments/index.html"> 
+<span class="menu-text">Assessments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../policies.html"> 
+<span class="menu-text">Policies</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../materials/introducing-defining-cad/01-CAD-tools.html"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../projects/index.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#creating-the-custom-dataset" id="toc-creating-the-custom-dataset" class="nav-link" data-scroll-target="#creating-the-custom-dataset">Creating the Custom Dataset</a></li>
+  <li><a href="#auditing-existing-culture-as-data" id="toc-auditing-existing-culture-as-data" class="nav-link" data-scroll-target="#auditing-existing-culture-as-data">Auditing Existing Culture as Data</a></li>
+  <li><a href="#what-the-datasets-reveal-together" id="toc-what-the-datasets-reveal-together" class="nav-link" data-scroll-target="#what-the-datasets-reveal-together">What the Datasets Reveal Together</a></li>
+  <li><a href="#limits-ethics-and-uncertainty" id="toc-limits-ethics-and-uncertainty" class="nav-link" data-scroll-target="#limits-ethics-and-uncertainty">Limits, Ethics, and Uncertainty</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#reproducibility-and-reuse" id="toc-reproducibility-and-reuse" class="nav-link" data-scroll-target="#reproducibility-and-reuse">Reproducibility and Reuse</a></li>
+  <li><a href="#works-cited" id="toc-works-cited" class="nav-link" data-scroll-target="#works-cited">Works Cited</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Investigating TikTok’s Explore Page</h1>
+<p class="subtitle lead">What does TikTok feature to guest users on it’s explore page? What does that say about popularity on the Internet in 2026?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sara J. </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 11, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../../projects/a1/index.html">Group A1 project</a></p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>TikTok is a platform for users to upload and share short-form video content. As of 2026, Tiktok currently has 2.21 billion monthly active users globally (Singh, 2026).</p>
+<p>I am one of those users, and I personally use the app to like videos, share content with my friends, and keep collections of helpful videos related to my hobbies, like recipe videos, gaming tips, and fashion guides. However, my feed, with all it’s interactions, reflects my own viewing history, so it tells me little about what TikTok is promoting to people by default.</p>
+<p>With so many users and with features to track video engagement such as comments, likes, and saves, TikTok has a wealth of data pertaining to trends and popular content. TikTok has chosen to offer this data to researchs through an academic API, but restrictive terms of service, and needing approval from the platform for research has made this largely untested in published work (McNulty, 2023).</p>
+<p>Researchers have used workarounds to collect data from the front end of the platform using a logged-out front page and saving a personal For You page (fyp) over time (McNulty, 2023). This project employs similar methods to how McNulty’s work was done, on a much smaller scale.</p>
+<p>In this project, I collected a sample of videos and corresponding metrics from TikTok’s Explore page using a logged-out guest session and audited them by hand for additional language details and AI-generated content. In my sample of the Explore page, 35% of videos contained some AI-generated elements according to my hand audit, though I could not establish a clear link between AI use and engagement.</p>
+<p>My research questions were:</p>
+<ol type="1">
+<li>What content is served to logged-out guest users on the Explore page?</li>
+<li>How prevalent is AI-generated content among those videos?</li>
+<li>Do videos containing AI-generated content differ in engagement (likes, shares, saves, comments, relative to views) from videos without it?</li>
+</ol>
+</section>
+<section id="creating-the-custom-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="creating-the-custom-dataset">Creating the Custom Dataset</h2>
+<p>In order to get a read on what TikTok’s algorithm determines is ‘popular’ content, I decided my best bet would be the Explore page. Because platforms control much of what counts as popular (McNulty, 2023), the Explore page is a useful place to see what TikTok itself decides to feature to its users.</p>
+<p>Initially, I imagined my method for collecting video data would be to scroll through TikTok, note important metrics from the video, or even scrape them per video, and do this around 50 times. However, when I tried to implement my methods, I ran into two problems. Pausing on a video, even briefly, would likely bias the algorithm, and affect subsequent videos. Also, using an account that I owned and had scrolling history on would also bias my data collection. For my study then, I needed to use a fresh/guest account and employ a method to instantly collect video data without ‘watching’ anything. Collecting from the front end of a logged-out page follows approaches described by McNulty (2023). To fix both these problems, I investigated using a web scraper to achieve both courses of action.</p>
+<p>TikTok’s Research API is the authorized route for researchers interested in their data. However access requires, among other things, an ethical review, a formal research proposal, demonstrated expertise, and agreement to the Research Tools Terms of Service (TikTok). I did not apply because these requirements are designed for larger research programs and could not be met within the timeline of a one-semester course project.</p>
+<p>To collect data without scrolling, I used Playwright with Chromium to open a guest instance of the Tiktok Explore page. Once the instance of Chromium was launched, I had the scraper capture page responses sent as the page loaded in, then closed the instance of Chromium. Each pass of the tool typically yielded around 25-35 video links which I could then pursue and scrape for statistics. All of my passes for this project were done in a one hour window on 11/3/2026 from 12:00pm - 1:00pm.</p>
+<p>My full method for this data collection, including known limitations and disclaimers is outlined in my <a href="https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/notebooks/1_collecting.ipynb">1_collecting.ipynb file</a>. In the data folder of this project, the raw data from these passes is listed as “<a href="https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/data/public_1_raw_explore_videos.csv">public_1_raw_explore_videos.csv</a>”.</p>
+<p>The dataset has the following fields. Engagement counts are snapshots taken when each video was scraped, so videos collected at different times, or posted at different times, are not directly comparable.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Text</th>
+<th>Raw</th>
+<th>Description of Field</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Video</td>
+<td><code>video_id</code></td>
+<td>Anonymized Id of the video; duplicated videos will share the same anonymized id</td>
+</tr>
+<tr class="even">
+<td>Description</td>
+<td><code>description</code></td>
+<td>Description of the video</td>
+</tr>
+<tr class="odd">
+<td>Created</td>
+<td><code>created</code></td>
+<td>Time when video was posted to the platform</td>
+</tr>
+<tr class="even">
+<td>Video Duration</td>
+<td><code>duration_sec</code></td>
+<td>Duration in seconds of the video</td>
+</tr>
+<tr class="odd">
+<td>Views</td>
+<td><code>views</code></td>
+<td>Number of views at time of collection (see below)</td>
+</tr>
+<tr class="even">
+<td>Likes</td>
+<td><code>likes</code></td>
+<td>Number of likes on the video at time of recording (see below)</td>
+</tr>
+<tr class="odd">
+<td>Comments</td>
+<td><code>comments</code></td>
+<td>Number of comments on the video at time of recording (see below)</td>
+</tr>
+<tr class="even">
+<td>Shares</td>
+<td><code>shares</code></td>
+<td>Number of shares on the video at time of recording (see below)</td>
+</tr>
+<tr class="odd">
+<td>Saves</td>
+<td><code>saves</code></td>
+<td>Number of saves on the video at time of recording (see below)</td>
+</tr>
+<tr class="even">
+<td>Music</td>
+<td><code>music</code></td>
+<td>Background audio used in the video - listed as original sound if one is not used</td>
+</tr>
+<tr class="odd">
+<td>Hashtags</td>
+<td><code>hashtags</code></td>
+<td>List of hashtags attached to the video (which may also be present in the description)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="auditing-existing-culture-as-data" class="level2">
+<h2 class="anchored" data-anchor-id="auditing-existing-culture-as-data">Auditing Existing Culture as Data</h2>
+<p>One notable thing about our raw data is that I collected duplicate video information. This suggests that Tiktok does pull from some kind of list when selecting Explore page videos, considering the wealth of videos on the platform and the repetition of more than a few videos in this set. However, for me to meaningfully audit this data per video, I needed to remove the duplicate entries. I de-duplicated my raw data based on fully duplicated entries, which gave me a list with some repeated entries, but with new stats. In order to get a fully unique list, I further de-duplicated by video id.</p>
+<p>From there, I now had a list of unique videos I could begin to culturally audit. Looking at the list of videos, I first noticed that some descriptions of videos were in languages other than English. To get languages for each video, I used the python library langdetect to update a new column of languages per video. Later, when I was going through the videos by hand to check if the codes were correct, one video initially caught my eye.</p>
+<div style="display: flex; justify-content: center;">
+<p><em>Example video omitted from the course-site copy.</em></p>
+</div>
+<p>This is one in a series of infamously AI-generated videos. I won’t go into the AI ‘character’ here too much, but considering the video appeared to be fully AI-generated, I assumed the audio was AI-generated as well. If this were true, did this count as an English language video if the AI was generating muffled English sounding speech? In this video however, we clearly hear English words.</p>
+<p>After some investigation, I discovered the audio in the background is actually a <a href="https://genius.com/Chef-boy-and-e-40-gang-gang-gangland-lyrics">real song</a>. However, this example is what inspired me to begin tagging videos with AI labels, as I soon ran into similar videos.</p>
+<p>I tagged videos by watching and listening for unnatural voice-overs, logical errors in the video (unrealistic physics, duplication of objects, visual errors, etc), and by checking whether TikTok’s own AI-generated label or the creator’s description disclosed AI use. This method can only detect AI use that is visible or audible, and not, for example, AI-written scripts. A video could have more than one tag. Hand-labeling a sample of TikToks follows an approach used by McNulty (2023).</p>
+<p>The labels I recorded that TikTok uses for videos are below. I recorded instances of these tags in the <code>is_tagged_ai</code> column. I did not encounter any videos with more than one label.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tag</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>no</code></td>
+<td>Not tagged AI on TikTok</td>
+</tr>
+<tr class="even">
+<td><code>tiktok-labeled</code></td>
+<td>TikTok labeled it “Contains AI-generated media”</td>
+</tr>
+<tr class="odd">
+<td><code>creator-labeled</code></td>
+<td>TikTok labeled it “Creator labeled as AI-generated”</td>
+</tr>
+<tr class="even">
+<td><code>n/a</code></td>
+<td>Link was not reachable</td>
+</tr>
+</tbody>
+</table>
+<p>Examples in videos from the dataset:</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p><em>Example media omitted from the course-site copy; see the original essay.</em></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p><em>Example media omitted from the course-site copy; see the original essay.</em></p>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p>The two kinds of AI label TikTok displays</p>
+</div>
+</div>
+</div>
+<p>The labels I created for tagging videos by hand are below. Since there were videos that used real songs, I added specific tags for visuals, fully generated visuals, or other items such as songs.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tag</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>no_ai</code></td>
+<td>No AI use was detected in any stage of video creation</td>
+</tr>
+<tr class="even">
+<td><code>ai_voice</code></td>
+<td>AI voiceover was used (for the purposes of this study, any generated voice regardless of method will be considered here)</td>
+</tr>
+<tr class="odd">
+<td><code>ai_audio</code></td>
+<td>AI song is present in accompanying video audio</td>
+</tr>
+<tr class="even">
+<td><code>ai_visuals</code></td>
+<td>Visuals of the video are fully generated using AI and cut together; sound is not present or borrows a non_AI audio</td>
+</tr>
+<tr class="odd">
+<td><code>partial_visuals</code></td>
+<td>Some, but not all of the visuals in the video are generated using AI</td>
+</tr>
+<tr class="even">
+<td><code>fully_generated</code></td>
+<td>Video is an uncut clip fully generated using AI</td>
+</tr>
+<tr class="odd">
+<td><code>n/a</code></td>
+<td>I could not access this video via the link when revisiting it for the audit process (Either taken down or not available in region)</td>
+</tr>
+</tbody>
+</table>
+<p>The final result with code linked to steps can be found in <a href="https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/notebooks/2_auditing.ipynb">2_auditing.ipynb file</a>. The data created from this process is stored in “<a href="https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/data/public_4_hand_audited.csv">public_4_hand_audited.csv</a>”.</p>
+</section>
+<section id="what-the-datasets-reveal-together" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-datasets-reveal-together">What the Datasets Reveal Together</h2>
+<p>I created a new file called <a href="https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/notebooks/3_visualizations.ipynb">3_visualizations.ipynb</a>, which has my code for creating charts using matplotlib.</p>
+<ol type="1">
+<li>What content is served to new users?</li>
+</ol>
+<p>To find this out, I created a wordcloud displaying hashtag use across video descriptions.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figure-01.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Wordcloud of video hashtags</figcaption>
+</figure>
+</div>
+<p>From this chart, we can see that ‘fyp’ is by far the most popular tag from our data, with 26 uses (~30% of all videos in the dataset).</p>
+<p>To sum up the findings for this question, it appears that videos tagged for a general audience and algorithmic appeal tend to make it onto the for you page frequently.</p>
+<ol start="2" type="1">
+<li>What is the prevalence of AI-generation in videos?</li>
+</ol>
+<p>Once I had audited videos with AI tags, I wanted to view what the general make-up of the database contained when it came to AI presence. To do this, I visualized the dataset using a stacked bar chart comparing the <code>no_ai</code> tag against the other tags. For videos with multiple ai-related tags, each tag is counted seperately.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figure-02.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>AI presence in the dataset</figcaption>
+</figure>
+</div>
+<p>In the chart above, the 35% value is calculated by taking the total count of videos in the database and subtracting the count of <code>no_ai</code> tags, and dividing by the count of videos.</p>
+<p>When I compared my tags against TikTok’s official tags, we see that the majority (65%) of videos I found to be AI-generated in some way were not disclosed by either the creator or the platform.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figure-03.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Undisclosed AI presence in the dataset</figcaption>
+</figure>
+</div>
+<ol start="3" type="1">
+<li>Can we determine meaningful relationships between video performance and AI-generated influence?</li>
+</ol>
+<p>To answer this question, I created scatterplots of each video’s performance metrics (likes, saves, shares, comments) against views. I chose views as the metric for comparison, because all interactions required the video be viewed first for them to occur.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figure-04.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Plotted metrics vs.&nbsp;views</figcaption>
+</figure>
+</div>
+<p>This chart revealed some interesting relationships. For each line, I calculated and included the correlation coefficient. In this chart, we can see the presence of some outliers, such as in the shares vs.&nbsp;views chart, where 3 ai videos hover above the rest of the points.</p>
+<p>To determine a more accurate relationship between the performance of AI and non-AI videos, I then redrew these charts, removing the top 5% of values.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figure-05.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Plotted metrics vs.&nbsp;views (top 5% values removed)</figcaption>
+</figure>
+</div>
+<p>After performing this adjustment, the lines of best fit are a lot closer than before. The only line that shows a visible difference is the shares vs.&nbsp;views line, displaying the trend that share counts are higher among videos created using AI. However, the correlation measures for these lines are r &lt; 0.7, making it hard to say with certainty that such a relationship means anything.</p>
+<p>Ultimately, I was unable to conclude any meaningful relationships between videos created with AI, and non-AI videos with any degree of certainty.</p>
+</section>
+<section id="limits-ethics-and-uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="limits-ethics-and-uncertainty">Limits, Ethics, and Uncertainty</h2>
+<section id="limits" class="level4">
+<h4 class="anchored" data-anchor-id="limits">Limits</h4>
+<p>TikTok is able to track location for PC users. In this way, my use of a guest account is limited, as all of my data will likely be colored at least slightly by my location. I also know that TikTok experiments in other countries when it comes to algorithm use, so I can only really say the data is accurate for someone living in the midwest region of the United States.</p>
+</section>
+<section id="ethics" class="level4">
+<h4 class="anchored" data-anchor-id="ethics">Ethics</h4>
+<p>Although the data is publicly visible, collecting it by scraping may conflict with TikTok’s terms of service, and I did not use the Research API or seek institutional review. In my data, I include a step in my audit file where I strip video ids and author data to anonymize creater/videos in the data. However, researchers who build on this work should make their own decision about that tradeoff, and should check creators’ profiles and the sensitivity of the content before sharing anything.</p>
+<p>For the videos that I did tag as AI, I am confident that they were created using AI, and so downloading them and sharing their contents should not affect real people.</p>
+</section>
+<section id="uncertainty" class="level4">
+<h4 class="anchored" data-anchor-id="uncertainty">Uncertainty</h4>
+<p>TikTok is secretive about some things regarding it’s data, especially when it comes to their algorithm. Additionally, millions of videos are uploaded to the platform daily, making my sample of 112 videos potentially insignificant.</p>
+<p>Some videos were not accessible through their id links. For those videos, I marked them with n/a for <code>ai_generated</code> column.</p>
+<p>Perhaps most significantly, AI determinations were done by me and a group of friends. With our human perception of videos, it is possible that videos containing AI usage escaped our notice. To give an example, there was one video uploaded that I initially determined as being non-AI, with some degree of suspicion, which is what led to me showing it to someone else midway through the project. The video was a grainy recording of a bunch of rabbits in a humerous context, but what this new person identified to me was that at one point in the video, one rabbit splits into multiple, which was a sure sign of AI. Therefore, it is possible my AI counts are undercounted here.</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>In conclusion, my audit found that about 35% of the Explore page videos I sampled contained some AI-generated elements, and that most of them (65%) carried no disclosure from the creator or TikTok. While I was unable to determine a meaningful relationship between a video becing created using AI and it’s performance, I have determiend that there are definetly AI videos on the platform that are not disclosed, and may continue to confuse viewers.</p>
+<p>This is interesting, because it could suggest two things. One possibility is that videos with this tag are selected by TikTok for display on their Explore page. The other possibility is that adding this tag makes videos perform well on the algorithm, causing them to also appear on the Explore page.</p>
+<p>The tag <code>fyp</code> appeared on about <strong>~30%</strong> of videos, and the tags viral, for you, dance, and funny also appeared as popular words for videos in our collection. This could mean that TikTok selects videos with these tags for the Explore page, or that adding these tags helps videos perform well enough to be featured. My data cannot distinguish between the two. What it does show is that undisclosed AI content can reach new users by through the Explore page.</p>
+</section>
+<section id="reproducibility-and-reuse" class="level2">
+<h2 class="anchored" data-anchor-id="reproducibility-and-reuse">Reproducibility and Reuse</h2>
+<ul>
+<li><strong>Group repository:</strong> <a href="https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1">Group A1 repository</a></li>
+<li><strong>Custom dataset:</strong> <a href="https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/tree/main/final-project/sara/data">Data folder</a></li>
+<li><strong>Notebook and code:</strong> <a href="https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/tree/main/final-project/sara/notebooks">Notebooks</a></li>
+<li><strong>Documentation:</strong> <a href="https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/README.md">Project README</a></li>
+<li><strong>License and reuse conditions:</strong> See the <a href="https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/LICENSE.md">group repository license</a> and the original sources’ terms and reuse conditions.</li>
+<li><strong>Suggested citation:</strong> Sara J. (2026). <em>Investigating TikTok’s Explore Page</em>. IS 310, University of Illinois Urbana-Champaign.</li>
+</ul>
+</section>
+<section id="works-cited" class="level2">
+<h2 class="anchored" data-anchor-id="works-cited">Works Cited</h2>
+<!--
+List the scholarship and cultural sources cited in the essay using one consistent citation style.
+
+Markdown footnotes can provide brief clarifications without interrupting the main argument. Add the marker immediately after the relevant sentence:
+
+This category changed during the data-cleaning process.[^category-note]
+
+Then define the note on its own line elsewhere in the document:
+
+[^category-note]: The original category combined adaptations with Tolkien's published works, so I divided it into two fields.
+
+Footnotes should supplement the essay. Put complete citations in the Works Cited section using one consistent citation style.
+-->
+<!-- I used APA format -->
+<p>McNulty, T. (2023, November 8). What’s on top of TikTok? <em>Public Books</em>. <a href="https://www.publicbooks.org/whats-on-top-of-tiktok/" class="uri">https://www.publicbooks.org/whats-on-top-of-tiktok/</a></p>
+<p>Singh, S. (2026, November 14). How many people use TikTok (2026): Active user stats. <em>DemandSage</em>. <a href="https://www.demandsage.com/tiktok-user-statistics/" class="uri">https://www.demandsage.com/tiktok-user-statistics/</a></p>
+<p>TikTok. (n.d.). <em>Research API</em>. TikTok for Developers. Retrieved December 14, 2026, from <a href="https://developers.tiktok.com/products/research-api/" class="uri">https://developers.tiktok.com/products/research-api/</a></p>
+<hr>
+<p><a href="https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/data-essay.qmd">Original essay and supporting materials</a> · <a href="../../../projects/a1/index.html">Group overview</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<button id="resource-sidebar-toggle" class="btn btn-sm" type="button" aria-pressed="false" aria-label="Hide navigation and table of contents sidebars">
+  <i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i>
+  <span>Hide sidebars</span>
+</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const button = document.getElementById("resource-sidebar-toggle");
+  const isResourcePage = window.location.pathname.includes("/materials/");
+
+  if (!button || !isResourcePage) {
+    if (button) {
+      button.remove();
+    }
+    return;
+  }
+
+  const label = button.querySelector("span");
+  const icon = button.querySelector("i");
+
+  function readerModeIsActive() {
+    return window.localStorage.getItem("quarto-reader-mode") === "true";
+  }
+
+  function updateButton() {
+    const sidebarsHidden = readerModeIsActive();
+    button.setAttribute("aria-pressed", String(sidebarsHidden));
+    button.setAttribute(
+      "aria-label",
+      sidebarsHidden
+        ? "Show navigation and table of contents sidebars"
+        : "Hide navigation and table of contents sidebars"
+    );
+    label.textContent = sidebarsHidden ? "Show sidebars" : "Hide sidebars";
+    icon.className = sidebarsHidden
+      ? "bi bi-layout-sidebar"
+      : "bi bi-layout-sidebar-inset";
+  }
+
+  button.addEventListener("click", function () {
+    window.quartoToggleReader();
+    window.setTimeout(updateButton, 50);
+  });
+
+  updateButton();
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.location.pathname.includes("/projects/")) document.body.classList.add("project-page");
+  const charts = Array.from(document.querySelectorAll("iframe.project-chart"));
+  if (!charts.length) return;
+  window.addEventListener("message", function (event) {
+    if (event.origin !== window.location.origin && !(window.location.protocol === "file:" && event.origin === "null")) return;
+    const frame = charts.find(item => item.contentWindow === event.source);
+    if (!frame || event.data?.type !== "project-chart-size" || !Number.isFinite(event.data.height)) return;
+    // Very tall galleries retain their own scrolling region instead of taking over the essay.
+    frame.style.height = Math.max(120, Math.min(820, event.data.height)) + "px";
+  });
+  for (const frame of charts) {
+    const measure = () => frame.contentWindow?.postMessage({type: "project-chart-measure"}, window.location.origin === "null" ? "*" : window.location.origin);
+    frame.addEventListener("load", measure);
+    measure();
+  }
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>IS310 Culture As Data - Fall 2026</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

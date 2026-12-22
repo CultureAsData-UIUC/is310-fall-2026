@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist salaries: Karr vs H1B</title>
+<script src="../../../chart-assets/vega-embed.js"></script>
+<style>body{margin:8px;font-family:system-ui,sans-serif;background:white;color:#222}#chart{max-width:100%;overflow:auto}#status{margin:0;font-size:.9rem} </style>
+</head><body><div id="chart" role="region" tabindex="0" aria-label="Artist salaries: Karr vs H1B"></div><p id="status" role="status">Loading chart...</p>
+<script type="application/json" id="spec">{"$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "data": {"values": [{"group": "Female", "count": 19, "lower": 38000.0, "q1": 60000.0, "median": 70000.0, "q3": 85000.0, "upper": 96000.0}, {"group": "Male", "count": 30, "lower": 16000.0, "q1": 53000.0, "median": 76000.0, "q3": 86000.0, "upper": 124000.0}, {"group": "H1B records", "count": 14, "lower": 59000.0, "q1": 78000.0, "median": 91000.0, "q3": 107000.0, "upper": 141000.0}]}, "title": "Artist salaries: Karr vs H1B", "width": 600, "height": 240, "layer": [{"mark": {"type": "rule", "color": "#555"}, "encoding": {"y": {"field": "group", "type": "nominal", "title": null, "sort": ["H1B records", "Female", "Male"]}, "tooltip": [{"field": "group", "type": "nominal"}, {"field": "count", "type": "quantitative"}, {"field": "lower", "type": "quantitative", "format": "$,.0f", "title": "Lower whisker"}, {"field": "q1", "type": "quantitative", "format": "$,.0f", "title": "First quartile"}, {"field": "median", "type": "quantitative", "format": "$,.0f", "title": "Median"}, {"field": "q3", "type": "quantitative", "format": "$,.0f", "title": "Third quartile"}, {"field": "upper", "type": "quantitative", "format": "$,.0f", "title": "Upper whisker"}], "x": {"field": "lower", "type": "quantitative", "title": "Salary (USD)", "axis": {"format": "$,.0f"}}, "x2": {"field": "upper"}}}, {"mark": {"type": "bar", "size": 16}, "encoding": {"y": {"field": "group", "type": "nominal", "title": null, "sort": ["H1B records", "Female", "Male"]}, "tooltip": [{"field": "group", "type": "nominal"}, {"field": "count", "type": "quantitative"}, {"field": "lower", "type": "quantitative", "format": "$,.0f", "title": "Lower whisker"}, {"field": "q1", "type": "quantitative", "format": "$,.0f", "title": "First quartile"}, {"field": "median", "type": "quantitative", "format": "$,.0f", "title": "Median"}, {"field": "q3", "type": "quantitative", "format": "$,.0f", "title": "Third quartile"}, {"field": "upper", "type": "quantitative", "format": "$,.0f", "title": "Upper whisker"}], "x": {"field": "q1", "type": "quantitative", "title": "Salary (USD)", "axis": {"format": "$,.0f"}}, "x2": {"field": "q3"}, "color": {"field": "group", "type": "nominal", "scale": {"domain": ["H1B records", "Female", "Male"], "range": ["purple", "#4c78a8", "#f58518"]}, "legend": null}}}, {"mark": {"type": "tick", "color": "white", "thickness": 2, "size": 16}, "encoding": {"y": {"field": "group", "type": "nominal", "title": null, "sort": ["H1B records", "Female", "Male"]}, "tooltip": [{"field": "group", "type": "nominal"}, {"field": "count", "type": "quantitative"}, {"field": "lower", "type": "quantitative", "format": "$,.0f", "title": "Lower whisker"}, {"field": "q1", "type": "quantitative", "format": "$,.0f", "title": "First quartile"}, {"field": "median", "type": "quantitative", "format": "$,.0f", "title": "Median"}, {"field": "q3", "type": "quantitative", "format": "$,.0f", "title": "Third quartile"}, {"field": "upper", "type": "quantitative", "format": "$,.0f", "title": "Upper whisker"}], "x": {"field": "median", "type": "quantitative", "title": "Salary (USD)", "axis": {"format": "$,.0f"}}}}]}</script>
+<script>
+const chart = document.getElementById('chart');
+function reportHeight() {
+  if (window.parent === window) return;
+  const status = document.getElementById('status');
+  const height = Math.ceil(chart.getBoundingClientRect().height + (status ? status.getBoundingClientRect().height : 0) + 16);
+  window.parent.postMessage({type:'project-chart-size', height}, location.origin === 'null' ? '*' : location.origin);
+}
+new ResizeObserver(reportHeight).observe(chart);
+window.addEventListener('message', event => {
+  if (event.source === window.parent && event.data?.type === 'project-chart-measure') reportHeight();
+});
+const spec = JSON.parse(document.getElementById('spec').textContent);
+if ("salary-artist" === 'genre-by-year' && window.innerWidth < 500) {
+  // Keep the original chart encoding, but move the legend below the plot on phones.
+  spec.width = Math.max(180, window.innerWidth - 70);
+  spec.encoding.color.legend = {...spec.encoding.color.legend, orient:'bottom', columns:2};
+  spec.encoding.x.axis = {...spec.encoding.x.axis, labelOverlap:'greedy'};
+}
+if ("salary-artist".startsWith('salary-') && window.innerWidth < 500) {
+  spec.width = Math.max(160, window.innerWidth - 115);
+  for (const layer of spec.layer) {
+    if (layer.encoding?.x?.axis) layer.encoding.x.axis.tickCount = 3;
+  }
+}
+vegaEmbed('#chart',spec,{actions:false}).then(()=>{document.getElementById('status').remove();reportHeight()}).catch(()=>{document.getElementById('status').textContent='The chart could not load. Refer to the essay or original notebook.';reportHeight()});
+</script>
+</body></html>

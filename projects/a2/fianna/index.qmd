@@ -1,0 +1,100 @@
+---
+title: Interactive Jazz Map Analysis
+author: Fianna S.
+toc: true
+execute:
+  enabled: false
+subtitle: How Jazz culture shifts and the Issues with Data Collection
+date: '2026-12-11'
+---
+
+[Group A2 project](../index.qmd)
+
+I am a big fan of jazz performances, clubs, and musicians. My topic is about how jazz documentation has shown how culture changed over time. My question is, “How does the Village Preservation Jazz Map represent relationships among jazz styles, places, musicians, institutions, and decades in Greenwich Village, the East Village, and NoHo?”
+
+Originally, I wanted this dataset to be about gentrification in these villages and how jazz might represent this, however, the map didn’t have any leading info on that matter, and trying to find rent increases for these neighborhoods over a 50 year time span starting from 1930 was near impossible. I then shifted my focus to how this dataset can show a shift of culture in different styles over time, rather than gentrification.
+
+I created my dataset using information from the jazz map, and various sources talking about each club’s main jazz style when it existed. My dataset is called `Jazz_Map_1930_1980`, which gathers data about the institution, musicians, who inputted it, any notes they made, and more.
+
+I audited the Interactive Jazz Map as well to try and find any information on shifting cultures, and a lot of data from the map actually shows data of musicians and their relationships to each other, and the places they played at. I audited them together because the Interactive Jazz Map was what I originally used to gather the main data for my dataset, so auditing it to verify that the source took time and effort in inputting the data in the map itself was very helpful to double check the information, and remember what information I added later from another source, and what I took directly from that dataset.
+
+The first cultural material I selected was the Interactive Jazz Map, which came from the Greenwich Village Society for Historic Preservation Museum for jazz history month.
+
+The second material was, "Constructing the Jazz Tradition: Jazz Historiography." by Scott DeVeaux, which showcases the problem with data collection regarding my style category; that categories can have multiple styles play there, especially if it was open for a long time. It describes that categories don’t switch from one decade to the next instantly. It bleeds over and slowly merges, and is an overall very simplified version of history.[^phases]
+
+The next cultural material I selected was "Genre in Popular Music." by Fabian Holt. This source talks about how music categories are heavily debated and are always shifting. This source helps justify the use of “mixed” and “unclear” categories, once again due to the difficulty of finding reputable sources for all of the information of specific bars in Greenwich, NoHo, and East village.[^mixed]
+
+My third cultural material I selected was "The Power of Place: Urban Landscapes as Public History." by Dolores Hayden, which describes how underrepresented communities have been overlooked by historians, planners, and preservationists. One prominent example of this is in the Jazz map, only 8% of the map was women with their own cards. Otherwise, women were represented only through men's cards and contributions.
+
+These materials became structured records by listing them in different rows and columns sorted by the name of the institution. Each field is represented by a column, in this order: The ID is the number of the entry, the name is the name of the entry, the decades the institution existed,[^decades] the main jazz style recorded, what institution it was (venue, studio, or residence.), the address the institution existed at, the exact dates it existed,[^dates] the popular musicians that played at that institution, what the map calls the entry, what the institution did for the jazz community, who inputted it, note left by who inputted it, how confident I am of each classification of type of jazz, how supportive the map is of each classification, the styles confirmed in the source, all dates on the map, if the institution had multiple jazz styles throughout the years, and a note on the phases of each institution.
+
+I included everything because that’s what the jazz map had in it. I interpreted styles from multiple different sources as well as when they were scattered throughout the institutions. I used computation to calculate how many styles were in each decade from each institution so I could make the graph of how it changed over time.
+
+My process pivoted heavily once. I originally intended to look at the gentrification of the area through jazz documentation, specifically looking at when clubs closed, if there was an association via area, and rising rent prices. However, that data was nearly impossible to find. I attempted to look for it, but including that specific of a search area didn’t yield much info. So I pivoted to how styles changed based on the decade, and if it compared to the popular style of jazz at the time. 
+
+[Link to the complete dataset](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/tree/main/Milestone%204/Fianna)
+
+Village Preservation is a nonprofit which created the website for Jazz Appreciation month on April 2nd 2026. Juan Rivero oversaw the map, and it's created for tourists or people interested in jazz and its history. It was built on Bubble, which is a no-code app builder.[^text-source]
+
+My audit question was the same as my original question,  “How does the Village Preservation Jazz Map represent relationships among jazz styles, places, musicians, institutions, and decades in Greenwich Village, the East Village, and NoHo?” I found that it represented a lot of how institutions, musicians, and places are related to each other. It is represented in my dataset as the related musicians tab, and how multiple artists can collaborate and be represented in the same log.
+
+I realized that the map is incomplete and doesn’t have all the data, so some musicians can be missing. As well as the fact that it only includes some of the most popular musicians of all time, and not more than about 6 on each entry. 
+
+Creating my own data changes how I evaluate existing data by requiring me to take a closer look at every category before I continue with data analysis, and really take in what the data is telling me. Especially for sites like Kaggle, where the data may be incorrect. Where did they get it from? What are their sources? How do they categorize specific pieces of the data? What do null values mean in the context of their dataset? Should they be removed, or kept, and for what reason? All of these questions were asked over the course of not only this project, but this entire class.
+
+The audit changed my own categories because by looking more closely at the interactive jazz map, Claude was able to find some mistakes in my data input, and correct them in the dataset with the information I found from the audit.[^relabel] I added a `map_entry` column for how the data shows up on the map so it’s easier to find.[^spelling] I also added a `style_relationship` column so I can separate the residences from the venues.[^residences]
+
+There are also a couple of classification columns that measure how confident I am with the inputs of styles into each row.[^confidence] One of the most important columns added, though, was `styles_named_in_source`, which is style words the map actually uses, if it has one. The datasets can be meaningfully compared, since it’s based on the same map. My dataset just adds other factors the map may not have taken into account yet. 
+
+There are a lot of things that remain absent that I could definitely look deeper into, such as doing a deeper dive into the audit of the interactive jazz map. There, I can explore the relationships between the musicians, the institutions they played at, the relationships between musicians and each other, the relationship between places and jazz institutions, and how residencies changed over time.
+
+There are a lot of ethical issues in this dataset, such as the fact that the dataset only takes into account an institution only having one style, when it was highly likely that many musicians with multiple different styles played at these places.[^shared-buildings]
+
+I used AI to help me input data in all the rows, and I had to reject a column that just added nothing to this dataset that doesn’t really make sense to keep, which is the `map_url` column due to every entry having the same url as the original site. 
+
+Going back to my main question, “How does the Village Preservation Jazz Map represent relationships among jazz styles, places, musicians, institutions, and decades in Greenwich Village, the East Village, and NoHo?” People should understand that the most important thing is to actually preserve data for every type of question historians might have in the future. I gathered a lot of information on the different styles of each jazz institution and how they changed over time, however, especially for my original question on gentrification, more data should be collected especially with what we know now about data collection, and how difficult it is to input.
+
+Readers should understand that empty information doesn’t always mean “remove it, it serves no purpose”. But, “what does this represent? Why is it missing? Does it serve a purpose?” Most importantly, readers shouldn’t just understand my cultural material differently, but every material they come across, and think deeply about what each entry or non entry may mean, and how every column and row connects to each other, and the relationship between them.
+
+[^text-source]: The Jazz Map's own style tags could not be exported, so style information comes from the description text in each entry's "View Info" panel, read on December 4, 2026. The map is built on Bubble.io and does not give individual entries their own URLs.
+
+[^decades]: The decades column uses the map's decade filter tags. These tags sometimes cover years when the business operated at a different address, or after jazz had stopped there.
+
+[^dates]: The dates column records only the first "Dates:" line in each entry's panel. For some places this covers the whole building's history; for others it covers only the first phase or a second address. For example, the map tags Nick's Tavern 1930s–1960s, but its text places the club at 140 Seventh Avenue South only through 1936.
+
+[^phases]: Fifteen entries have more than one phase. Café Bohemia, for instance, began as the Pied Piper, which hosted swing nights (1944–1949), and only became a hard bop venue in 1955.
+
+[^relabel]: I changed eleven labels where the map's text named a different style. For example, Seventh Avenue South was labeled "loft jazz," but the map calls it "the center of the fusion jazz scene."
+
+[^mixed]: "Mixed" means the source names more than one style for the place or its residents. "Unclear" means the source names no style at all. I kept both as results, not missing data.
+
+[^confidence]: High confidence means the map's text names the style for this place and period. Medium means it names the style for a different period or a collaborator, or uses a looser word such as "swinging." Low means the style is not named, or a different one is.
+
+[^residences]: Residences show where musicians lived, not what audiences heard there, so the `style_relationship` field separates performed, recorded, lived, and associated entries.
+
+[^shared-buildings]: Two entries (314 and 315 East 6th Street) are apartment buildings where several musicians lived at different times, so a single style label cannot describe all of them.
+
+[^spelling]: The map spells one entry "Chiaroscuoro Records/Downtown Sound." The label's actual name is Chiaroscuro, so the dataset keeps the map's spelling in a separate `map_entry_title` column.
+
+## Reproducibility and Reuse
+
+- **Group repository:** [CultureAsData-UIUC/is310-fall-2026-group-a2](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2)
+- **Custom dataset:** [`Jazz_Map_1930_1980.csv`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Fianna/Jazz_Map_1930_1980.csv)
+- **Notebook and code:** [`analysis.py`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Fianna/analysis.py)
+- **Documentation:** [`analysis.md`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Fianna/analysis.md)
+
+## Works Cited
+
+DeVeaux, Scott. "Constructing the Jazz Tradition: Jazz Historiography." *Black American Literature Forum* 25, no. 3 (1991): 525–60.
+
+Hayden, Dolores. *The Power of Place: Urban Landscapes as Public History*. Cambridge, MA: MIT Press, 1995.
+
+Holt, Fabian. *Genre in Popular Music*. Chicago: University of Chicago Press, 2007.
+
+Village Preservation. "Jazz Map." Accessed December 4, 2026. <https://jazzmap.villagepreservation.org/>.
+
+---
+
+**Suggested citation:** Fianna S. (2026). *Interactive Jazz Map Analysis*. IS 310, University of Illinois Urbana-Champaign.
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Fianna/data-essay-template.qmd) · [Group overview](../index.qmd)

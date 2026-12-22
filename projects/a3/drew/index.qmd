@@ -1,0 +1,111 @@
+---
+title: Beyond the Country Column
+author: Drew B.
+toc: true
+execute:
+  enabled: false
+subtitle: How Sports Media and NBA Roster Data Represent International Players
+date: '2026-12-11'
+---
+
+[Group A3 project](../index.qmd)
+
+## Introduction
+
+Giannis Antetokounmpo is sometimes listed as a Greek international (amongst others) playing for the NBA – revealing something about how far the NBA extends globally. However, this does not tell us much about the links that Giannis has with Greece, Nigeria and his family (and with fans in Milwaukee, which was where my initial interest lay). While country of origin can provide some insight about international players, it does not provide all the details of connections that players may have.
+
+I analysed both NBA and other media sources to investigate how sports media describe international players’ links – including with their ‘home’ countries and with international fan bases. Comparing this self-compiled dataset with NBA lists of international players (published at the start of each new NBA season – for 2024–25 and 2025–26) shows that international involvement does not always imply cultural association. Again, neither the NBA lists nor media sources fully capture all information relating to player and fan links.
+
+Falcous and Maguire (2006) analysed how the NBA was presented on UK television. This helped me to shift my research focus away from looking at whether international players had led NBA expansion to analysing how sports media describe international players. As noted above, it is the media sources (rather than international players) that provide information on how players are described.
+
+## Creating the Custom Dataset
+
+Initially, our group collected 75 items of sports media information (25 for each of soccer, basketball and Formula 1). I concentrated on basketball media (25 English-language items) for analysis – selecting items most relevant for studying links of international NBA players. The collection window was January 1, 2017, to October 22, 2026. Two FIBA items lack date information. The articles focused on seven key players, along with two items analysing international players as a group.
+
+Initially, I converted online media items into data. Rather than storing copies of protected material, I kept track of web addresses, creators and dates for media items along with short descriptions of relevant information. Later (on November 19), I analysed the 25 items to create my own data detailing my understanding of them. For instance, NBA008 relates to Dončić’s departure from Dallas and his relationship with fans there. URLs and summaries of items retain greater detail about information than simply stating a country of origin.
+
+Later, I organised my data into categories. Each item relates to one media article (not one player or one set of fans). For each article, I identified one key `cultural_frame` and one `audience_evidence` category to describe how media items support their key statements relating to audience(s). I distinguished the organisations that originally produced media items from the websites that subsequently hosted them. For instance, an Associated Press article on the NBA website is considered an independent source. Of the finalised dataset, nine items relate to institutional sources and sixteen to independent sources.
+
+As noted above, interpretation is needed to organise data in this way. Slater, Burch and Zimmerman (2023) analysed media commentary describing Basketball Africa League games to understand how athletes are described (including reference to countries of origin). Again, they recognised that media sources can present information (with cultural importance) beyond just basic athlete details. As with them, my categories recognise distinctions between, for example, national associations, local pride, diaspora and dual associations – alongside celebrity and international fan promotion. Again, these categories do not reflect players’ actual self-perceptions.
+
+![Article counts by cultural frame and source](images/figure-01.png)
+
+*Figure 1. One key cultural frame per article. Numbers show how many items were analysed within my bespoke dataset. Sample sizes differ between institutional and independent sources.*
+
+Python was used to combine my data with my November analysis (also organised by article) to check for duplicates and permissible entries. National association was most frequently recognised (seven of 25 items). Dual association was next (five items). Of the independent items, three highlighted local pride whilst two emphasised diaspora. None of the institutional items highlighted either of these as key categories. Institutional source items included three national association items, two relating to market promotion, two referring to global celebrity, one dual association item and one international recognition item. Again, these results relate specifically to the deliberately chosen items analysed – rather than representing overall statistics.
+
+Whilst analysing data, I amended four of my (initially AI-assisted) classifications. For example, NBA002 was re-coded to recognise dual association – as Giannis’ links with Greece (alongside family nationality) had more significance than just country of origin. Similarly, NBA025 was re-coded to recognise international recognition – since NBA international player lists (listing countries) do not necessarily show players as current ambassadors for these countries. I confirmed the remaining 21 classifications. Both my original data and analysis data are important – as the initial group’s data categories differed from mine. Thus, creating a table comparing initial and later data categories would invent data not actually captured.
+
+## Auditing Existing Culture as Data
+
+Whilst initially auditing my own data was important, it did not fully address how culture was already represented in existing data. Finally, to clearly distinguish between my analyses and those of the NBA, I compared NBA-published international player lists for the start of the [2024–25](https://www.nba.com/news/2024-25-international-players-opening-night-rosters-official-release) and [2025–26](https://www.nba.com/news/2025-26-international-players-opening-night) NBA seasons. The NBA announced that there were 125 and 135 international players for these two seasons respectively. These NBA lists are also part of my media data (as NBA024 and NBA025). Again, these NBA list rows are distinct from media articles relating to them.
+
+Using AI-assisted methods, I identified where each of my seven key players was included in both NBA lists. Only these 14 player-season data rows were then kept. For each, the NBA-specified country and team (plus any supplementary location) were noted along with web address and location within the web page. Python was used to remove accents and make text lower-case (to facilitate matching) – but retained the original spelling (so Jokić matched with Jokic – without needing to infer based on country of origin). Of the 25 media items, 23 related to my key players. The two media items relating to international players as a group remained within my media data – but were not used in the player-specific matching exercise.
+
+| Published roster variable | 2024–25 (7 players) | 2025–26 (7 players) |
+|---|---:|---:|
+| Country specified | 7 | 7 |
+| NBA team specified | 7 | 7 |
+| Supplementary location specified | 3 | 3 |
+| Empty supplementary location | 4 | 4 |
+| Separate information on citizenship, national team(s) and/or audiences | 0 | 0 |
+
+*Table 1. Note: The audit analysed data relating to my seven key players. It did not analyse all information provided in the NBA’s published data, nor analyse all NBA players.*
+
+As noted above, both NBA lists recognise that Giannis is associated with Nigeria (as well as Greece), Wembanyama with the Democratic Republic of the Congo (as well as France) and Hachimura with Benin (as well as Japan). None of the country or supplementary location details for these seven players changed between the two NBA list dates. Only Dončić’s NBA team changed – from Dallas to the Lakers. Again, these data indicate how the NBA defined players’ associations at the start of each season. An empty supplementary location does not always mean that players do not have other associations.
+
+## What the Datasets Reveal Together
+
+As noted above, whilst both NBA lists specify Cameroon as Embiid’s country of origin, my media data (NBA019) identifies Embiid’s choice to play for the USA. Further, another media item (NBA020) highlights Embiid’s links with Cameroon (and other possible national team options). Both of these were analysed as dual association items. Again, this is not necessarily an error in the roster. The primary country column does not allow distinction to be made between players’ country of origin, nationality and eligibility for national teams – and players’ own choices about which team to play for. Similarly, Dončić’s country of association (Slovenia) did not change despite him moving NBA teams – and despite the community links analysed in NBA008.
+
+Conversely, whilst both NBA lists recognised Hachimura’s supplementary association with Benin, media items (NBA021–023) largely focussed on Japanese media and promotion relating to Hachimura. So again, whilst the NBA lists recognised a supplementary association, this was not the main focus of media items analysed. Both media and structured data selectively highlight particular information for specific uses.
+
+As noted above, the internet and other digital platforms are increasingly used to both produce and consume sports media (Hutchins & Rowe, 2012). This was another reason for distinguishing between different types of audience-related information – as organisations, reporters and fans provide different forms of audience information.
+
+![Article counts by audience evidence and source](images/figure-02.png)
+
+*Figure 2. Audience evidence (not independently determined audience behaviour) was recognised for items in my bespoke dataset.*
+
+Only two items provided quantified audience information (NBA010 and NBA017). Six items made no audience-related statements. Five items contained anecdotal observations whilst three quoted audience members. Two items referenced statements made by the NBA or a team. Hence, even media items analysing international player popularity do not always provide quantified information on audience expansion. Whilst the NBA’s lists provide information on numbers of international players, they do not provide information on how media have influenced fans – something which should not be conflated as it affects my area of investigation.
+
+## Limits, Ethics, and Uncertainty
+
+As noted above, my self-targeted dataset is limited in scope (only English-language items were analysed) and does not represent globally available NBA data. Indeed, multiple media items analysed referred to the same player – so numbers of media items do not equate to numbers of people. Some sources from the Sports Business Journal may need to be accessed via subscription – although my November analysis notes that I personally accessed these. As explained above, a full record of my search for suitable data was not maintained – so exact reproduction of my search is not possible. However, analysis of my data can be reproduced.
+
+As noted above, my main categories do not recognise complex instances of multiple associations. Further work could introduce additional categories (or an ‘uncertain’ category) to recognise such cases. Greater numbers of media items relating to players’ home countries could also be analysed. A second analyst could then verify areas of differing analysis. As noted above, only two seasons of NBA data were audited and only seven key players were analysed. Furthermore, the NBA’s criteria for specifying countries for international players are not fully detailed in the lists. All 14 NBA list items analysed were cross-checked against the NBA’s published lists. The absence of data in a particular category or from a particular source does not mean that individuals did not have those associations.
+
+## Conclusion
+
+Culture as data relies on our decisions about what to record. Whilst NBA structured data can be used to compare international player involvement across seasons, it does not replace the cultural information presented in sports media. Similarly, my own categories do not capture all information. Clearly recording where data does and does not cover information – alongside maintaining both my original data and analysis – allows data to be effectively used by others to analyse sports as both national and international cultural material.
+
+## Reproducibility and Reuse
+
+- **Group data:** [IS310 Group A3](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3)
+
+- **Custom data:** [nba_media_final.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/final%20project%20submission/drew_nba_media_analysis/data/nba_media_final.csv)
+
+- **Audit data:** [roster_audit.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/final%20project%20submission/drew_nba_media_analysis/data/roster_audit.csv)
+
+- **Code and notebook:** [analysis.ipynb](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/final%20project%20submission/drew_nba_media_analysis/analysis.ipynb) and [analysis.py](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/final%20project%20submission/drew_nba_media_analysis/analysis.py)
+
+- **Documentation:** [README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/final%20project%20submission/drew_nba_media_analysis/README.md), [codebook](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/final%20project%20submission/drew_nba_media_analysis/codebook.md), [audit summary](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/final%20project%20submission/drew_nba_media_analysis/audit-summary.md) and [AI-use log](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/final%20project%20submission/drew_nba_media_analysis/ai-chat-log.md)
+
+- **License and sharing guidance:** See the [license information](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/LICENSE) in the group GitHub repository. Maintain records of data origins, along with my original analysis data and notes. Article copyright remains with original publishers.
+
+- **Recommended citation:** Bowen, D. (2026). *Beyond the Country Column: How Sports Media and NBA Roster Data Represent International Players*. IS310 Group A3. University of Illinois Urbana-Champaign.
+
+## Works Cited
+
+- Falcous, M., & Maguire, J. (2006). Imagining “America”: The NBA and local–global mediascapes. *International Review for the Sociology of Sport, 41*(1), 59–78. <https://doi.org/10.1177/1012690206066961>
+
+- Hutchins, B., & Rowe, D. (2012). *Sport beyond television: The internet, digital media and the rise of networked media sport.* Routledge. <https://doi.org/10.4324/9780203120415>
+
+- Slater, K., Burch, L. M., & Zimmerman, M. H. (2023). On the “Basketball Africa League”: Framing analysis of the broadcast commentary of an African professional basketball league. *Communication & Sport, 11*(5), 968–992. <https://doi.org/10.1177/21674795221103408>
+
+- NBA. (2024, October 22). 2024–25 opening-night international-player roster. <https://www.nba.com/news/2024-25-international-players-opening-night-rosters-official-release>
+
+- NBA. (2025, October 22). 2025–26 opening-night international-player roster. <https://www.nba.com/news/2025-26-international-players-opening-night>
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/final%20project%20submission/drew_nba_media_analysis/data-essay.qmd) · [Group overview](../index.qmd)

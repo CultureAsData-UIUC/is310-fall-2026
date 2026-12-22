@@ -1,0 +1,84 @@
+---
+title: Why Big Ten Athletics Revenue Depends on Where You Look
+author: Brayden L.
+toc: true
+execute:
+  enabled: false
+---
+
+[Group B3 project](../index.qmd)
+
+## Introduction
+
+I had a simple question when I first came up with the idea for my individual project. I wanted to figure out how much money each school in the Big Ten brings in through athletics. I started with Illinois and asked a more specific question. How much revenue did Illinois athletics report for the 2024-25 school year? At first, I found several sources that only gave me part of the information I needed. Then I found two sources that directly answered my question, but they gave me different numbers. The EADA database showed $174.6 million, while the Knight-Newhouse database showed $194.8 million. Seeing a difference of about $20 million between two sources I trusted made me wonder what each one counted as revenue. That difference changed what I wanted to figure out. I compared how the two sources reported athletics revenue across all 18 Big Ten schools and used university financial reports to see what could explain some of the gaps.
+
+## Creating the Custom Dataset
+
+In Milestone 1, I thought the best way to start my dataset was to focus on schools that had been in the Big Ten longer. I figured that might make it easier to look at earlier years if I needed to. During my research, I also saw gaps in the public records for some private universities. My main idea for the custom dataset was to put the numbers from EADA and Knight-Newhouse side by side so I could see where the sources agreed and where I needed to look more closely.
+
+With help from ChatGPT, I created a Python script that extracted financial figures from saved copies of the source pages and organized them into a CSV file called `big_ten_2024_25.csv`. Each row showed one financial measure for one school, with a separate column for each source. The script calculated the difference when both sources had a number. If a source was missing a figure, I left that cell blank.
+
+By Milestone 2, I included all 18 schools so I could show what each source reported across the entire Big Ten. Northwestern is a good example of a school where one source had a figure the other was missing. EADA reported $131.8 million in athletics revenue, but the Knight-Newhouse profile I saved didn't have an athletics finance chart. I included the EADA figure and marked the Knight-Newhouse figure as missing so Northwestern still had a place in the dataset.
+
+## Auditing Existing Culture as Data
+
+The U.S. Department of Education collects EADA disclosures, which include financial information organized around teams and school-level totals. Knight-Newhouse uses financial reports that schools submit to the NCAA and groups some of the original line items into broader categories. I could match the records by school and reporting year, but I still had to check what went into each number. [EADA data](https://ope.ed.gov/athletics/) | [Knight-Newhouse methodology](https://knightnewhousedata.org/about-the-data)
+
+After I put the numbers side by side, I went back to Illinois to see if I could explain the $20.1 million gap. I checked the university's NCAA financial report and found that its total matched the $194.8 million Knight-Newhouse reported. I then compared the revenue each source listed without assigning it to a specific team. EADA showed about $44.6 million in that category, while the NCAA report showed about $64.3 million. That difference accounted for most of the overall gap. I could see where the totals started to differ, but the reports didn't give me enough detail to identify the specific transactions behind the gap. [Illinois NCAA filing, page 92](https://fightingillini.com/documents/download/2026/1/29/FY25_IL_NCAA_Full_Report__Revised_1-22-26_.pdf#page=92)
+
+After looking at Illinois, I wanted to see if the same pattern would show up at other Big Ten schools. In my Python notebook, I subtracted the EADA revenue figure from the Knight-Newhouse figure for each school where both numbers were available. For Ohio State, Knight-Newhouse reported about $40.8 million more than EADA. For Rutgers, it reported about $25 million less. Seeing the difference go in both directions made me realize that what I found at Illinois could only explain part of the story. I would need to look at each school's reports to understand what was behind its gap.
+
+Penn State gave me a clearer example of how one reporting choice could affect the numbers. This time, I looked at expenses. Knight-Newhouse reported about $254.6 million in athletics expenses, while EADA reported about $231.7 million. The EADA report included a note saying that its total left out about $22.9 million in debt service. That amount was only $681 away from the difference between the department totals. The note helped me understand the department gap, but it left the $11.8 million football expense gap unresolved. [Case review](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Brayden/case_review.md)
+
+## What the Datasets Reveal Together
+
+Lawrence, Gabriel, and Tuttle (2010) discuss inconsistencies in how Division I athletics departments assign costs. Their research helped me put the Penn State example in context. Where an expense is recorded and whether it is included in a total can affect how a reader compares schools. At Penn State, I could point to a specific note about debt service. That gave me more information about the department total than the difference in my spreadsheet could give me on its own.
+
+The audit also changed what I wanted to keep in my own dataset. My first version covered four measures for each school, giving me 72 rows. The final version added two EADA measures: revenue assigned to teams and revenue left unassigned. That brought the dataset to 108 rows. Those two measures gave me a way to show where most of the Illinois gap appeared. I also kept the original field labels and source links so someone looking at my CSV could trace a figure back to where it came from.
+
+Cheslock and Knight (2015) explain that college athletics departments can draw on commercial revenue, student fees, and institutional support. That matters for my original question about how much money a school brings in. A department's reported revenue total can include different kinds of funding, so I would need to look at those categories to understand where the money came from. Delaney and Kearney (2022) show why that detail matters. In their study of college sports television networks, they found declines in direct subsidies and student fees, while the change in indirect subsidies was statistically insignificant. Looking only at one total would have hidden those differences between funding categories.
+
+## Limits, Ethics, and Uncertainty
+
+One limit is that the 2024-25 label does not always cover the same months. My notebook showed that 17 schools' EADA records covered July 2024 through June 2025. Northwestern's record covered September 2024 through August 2025. I kept the start and end dates in the final CSV because the year label alone would hide that difference. My project also covers one reporting cycle. I would need more years of data to see whether the gaps I found were common over time.
+
+Another limit is how much I can conclude from a missing figure. The saved Knight-Newhouse profile tells me which figures I could see for Northwestern. It leaves open why the athletics chart was missing. I kept blanks and reported zeros separate. The Knight-Newhouse category data contained 16 reported zeros. Filling blank cells with zero would have made missing figures look like confirmed dollar amounts and could have made a school's reported funding appear lower.
+
+I used ChatGPT to help write the extraction script. The project checks addressed two questions. First, did the script copy the figure correctly from the saved source? Second, could I trace particular figures back to the university's own report? The first check tested whether the extraction could be reproduced. The second helped me interpret selected figures, like Illinois's department revenue. The filing checks include page numbers so readers can see what I compared and follow the same steps.
+
+## Conclusion
+
+The filing checks also showed how a figure can be available in an original report and still be missing from a database profile. For example, Illinois's NCAA filing listed about $87.9 million in football revenue, which matched EADA. The saved Knight-Newhouse profile had no football revenue figure. I kept the NCAA amount in the filing checks so readers could see where it came from and left the Knight-Newhouse entry blank. Across the 12 filing checks, nine matched the figure being checked, two found figures absent from the saved profile, and one found a difference between reporting systems. Those checks cover selected figures from the project.
+
+I started by looking for one athletics revenue number for each Big Ten school. By the end, I was asking what each source counted and what the public records could tell me about the differences. I could trace the Knight-Newhouse total for Illinois to the university's NCAA filing and see where most of the gap appeared. Penn State showed how a note about debt payments could explain nearly all of an expense gap. Northwestern showed why it mattered to keep a school in the dataset even when one source had a missing figure. If I were using these numbers to compare or rank schools, I would first check the reporting dates, read the notes, and look at what each total includes.
+
+## Reproducibility and Reuse
+
+- [Final dataset](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Brayden/big_ten_finance_final.csv)
+- [Analysis notebook](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Brayden/finance_analysis.ipynb)
+- [Build script](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Brayden/build_final.py)
+- [README and reproduction instructions](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Brayden/README.md)
+- [Filing checks](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Brayden/filing_checks.csv)
+- [Group repository and license](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3)
+
+Suggested citation: Levinson, B. (2026). *Why Big Ten athletics revenue depends on where you look*. IS 310, Group B3.
+
+## Works Cited
+
+Cheslock, J. J., & Knight, D. B. (2015). Diverging revenues, cascading expenditures, and ensuing subsidies: The unbalanced and growing financial strain of intercollegiate athletics on universities and their students. *The Journal of Higher Education, 86*(3), 417-447. [Article](https://doi.org/10.1080/00221546.2015.11777370)
+
+Delaney, J. A., & Kearney, T. D. (2022). TV networks for college sports: Implications for institutional subsidies. *Research in Higher Education, 63*(7), 1158-1203. [Article](https://doi.org/10.1007/s11162-022-09684-w)
+
+Lawrence, H. J., Gabriel, E. A., & Tuttle, L. E. (2010). Using activity-based costing to create transparency and consistency in accounting for Division I intercollegiate athletics. *Journal of Intercollegiate Sport, 3*(2), 366-381. [Article](https://doi.org/10.1123/jis.3.2.366)
+
+Knight-Newhouse College Athletics Database. (n.d.). *About the data*. [Methodology](https://knightnewhousedata.org/about-the-data)
+
+U.S. Department of Education. (n.d.). *Equity in Athletics Data Analysis*. [Database](https://ope.ed.gov/athletics/)
+
+University of Illinois. (2026). *FY 2025 NCAA financial report* (revised). [Report](https://fightingillini.com/documents/download/2026/1/29/FY25_IL_NCAA_Full_Report__Revised_1-22-26_.pdf#page=92)
+
+Pennsylvania State University. (2026). *FY 2025 NCAA financial report*. [Report](https://storage.googleapis.com/gopsusports-prod/2026/02/05/IW8b4ZXbrdkZIDoc9OFKuwsOMrNWoYNqwPs8w3Gl.pdf#page=103)
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Brayden/data-essay.qmd) · [Group overview](../index.qmd)

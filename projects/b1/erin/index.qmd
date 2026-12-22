@@ -1,0 +1,99 @@
+---
+title: Constructing German Folklore
+author: Erin C.
+toc: true
+execute:
+  enabled: false
+subtitle: Cultural Identity and the Limitations of Cultural Data
+date: '2026-12-14'
+---
+
+[Group B1 project](../index.qmd)
+
+## Introduction
+For my project I wanted to explore how the collection and classification of folktales helped make culturally mobile stories appear distinctly German. My focus was on German oral folklore and how the Brothers Grimm contributed to the development of German national identity through their collection and publication of folktales. I became interested in this exploration  after taking Grimm’s Fairy Tales in Context last spring. This course dissected popular fairy tales and uncovered their cultural themes and social implications. Norberg (2022) explains that the Brothers Grimm presented the stories they collected as German in hopes of unifying the nation through a shared identity. However, the majority of these tales originated from other countries. Through computational work, I created a custom dataset and audited an existing dataset to explore how collection and classification of these tales obscure or preserve cross-cultural connections in fairytales.
+
+
+## Creating the Custom Dataset
+When I was creating my custom dataset, I decided to include the first 50 tales in the Brothers Grimm's Children's and Household Tales, using their KHM identifiers to establish a consistent and reproducible sample. I decided on this selection method to reduce selection bias of only picking well known fairytales. Each row in my dataset represents one KHM entry, but some have multiple narratives per entry. I used D. L. Ashliman's digital folktale collection from the University of Pittsburgh as my main digital source.
+When structuring my dataset, I initially created 10 fields and eventually expanded to 26. Some notably important fields were `documented_source`, `source_region`, `source_evidence_status`, and `cross_cultural_connection`. I thought that with the addition of these variables, that my dataset would better capture the cultural complexity of my project. After conducting research, I decided to avoid creating a definitive national origin column because it was difficult to trace a story back to one country. I also distinguished between publication locations, linguistic traditions, and storyteller associations. Another interpretive decision was to leave unknown values as unknown on my dataset, instead of making unsupported  assumptions. I initially started by focusing on 11 fairy tales but after realizing the magnitude of information available, I narrowed my focus to 5. This allowed me to go into more detailed historical coding. 
+My main method for computational work was Python and pandas. With these tools I was able to create, merge, and validate my dataset. I decided to use the existing ATU classification to organize my computations. An interesting discovery was that 31 out of the 50 tales were classified as Tales of Magic. I also scraped historical metadata, using BeautifulSoup, regular expressions, and word matching. For example I used keyword matching to obtain years, languages, and geographic mentions. This worked successfully for 40 out of 50 of my tales, and for the unsuccessful extractions I retained and documented the limitations of my methods. After this I merged the collected metadata with the original dataset using the KHM identifiers again. 
+One limitation I discovered was that keyword matching couldn't capture the cultural context of each fairytale accurately. One example is when I was trying to extract metadata about Rapunzel, it only detected the word German. But after further research I discovered there were earlier connections to France and Italy. Similarly, mentions of English could indicate translation rather than cultural origin. This demonstrated that although computational methods are useful for collecting and organizing large amounts of data, human interpretation remains necessary to understand the cultural significance of the data.
+
+Tale
+Automated language mentions
+Historical cultural connections
+Rapunzel
+German
+Italian; French
+Little Red Cap
+English
+French
+The Elves
+None detected
+Unknown
+The Juniper Tree
+German; Low German
+Low German
+Little Brier-Rose
+English
+French
+
+Table 1. Comparison of automated keyword extraction and targeted historical coding.
+
+
+## Auditing Existing Culture as Data
+For the second part of my project, I audited an existing dataset called Grimms’ Fairy Tales, published on Kaggle by the user tschomacker. I selected this dataset because it had a lot of relevant fields and complemented my historical metadata well. Also because it provided access to full narrative texts, allowing me to explore how another dataset represented the same cultural material. The dataset contains 63 records and has three columns, which are index, title, and text. When I was inspecting, I found no missing values or duplicate records. I also identified Project Gutenberg eBook #2591 as the likely textual source through matching titles, story order, and narrative wording. However, one significant  limitation was that the unploaders transformation process is unknown.
+When deciding how I should audit this dataset, I realized that it lacked KHM identifiers which made direct story matching difficult. Thus, I used Python to standardize all the titles by getting rid of punctuation and capitalization differences. I also discovered that various english translations used different story titles for the same tale, so I created alternative title mapping. For example I mapped Cinderella as both Cinderella and Ashputtel. Through these methods I was able to identify corresponding records partially and completely for 52% of the 50 tales. I preserved the unmatched records because the inability to match a tale computationally did not necessarily indicate its absence from the dataset.
+![Figure 1. Language mentions in historical source notes.](images/figure-01.png)
+
+When I was looking at the Kaggle titles in the dataset, I found that row ID 22 had a sentence instead of a normal story title. I looked at Project Gutenberg for comparison and saw that it belonged to the second episode of Little Red Cap. I used a standardizing capitalization check to look if there were similar errors, but only this record was flagged. So I decided to use python to restructure the additional episodes and merge records, which reduced my dataset to 62 records. This also increased the storied word count from 1,086 to 1,378. This segmentation error is an example of how incorrect segmentation can influence computational analysis and the representation of cultural metadata.
+To conclude, the Kaggle dataset prioritizes narrative content whereas my custom dataset prioritizes historical attribution, cultural connections, and uncertainty.  Kaggle’s dataset lacks important fields like geographic associations and folklore classifications, which are necessary to explore the cultural complexity. These differences in structures influence the scope of what researchers can investigate with each dataset.
+![Figure 2. Results of computational title matching.](images/figure-02.png)
+
+
+## What the Datasets Reveal Together
+What both datasets revealed was how they both represented the Brothers Grimm’s folklore but prioritized different information. The Kaggle dataset presented the stories as independent literary objects, whereas my custom dataset revealed the languages and cultural traditions behind them. By omitting these historical relationships can reinforce the representation of the tales as distinctly German. This connects back to Norberg's discussion of German national identity, and how claiming the stories and not acknowledging the true context and history led to this misconception. I realized that cultural data is not a neutral representation of its source but is shaped by historical and computational decisions.
+Zipes (2002) challenges the traditional perception of the Brothers Grimm as collectors of authentic German folklore by examining the social and political influences behind their work. Similarly, Bottigheimer (1987) examines how revisions across different editions of the tales reflected intentional social and moral values, including how male and female characters were represented. I found parallels between these historical editorial decisions and modern computational transformations. For example, the segmentation error in Little Red Cap demonstrates how the process of digitizing literature can unintentionally alter the structure of a cultural object.
+However, my custom dataset is also a product of interpretive decisions. By selecting specific tales for further research, organizing them through ATU classifications, and determining which historical fields to include, I influenced how the cultural material was represented. I realized that the goal of creating cultural data is not necessarily to eliminate subjectivity, but rather to acknowledge and document the decisions that shape its representation.
+![Figure 3. Comparison of metadata availability across both datasets.](images/figure-03.png)
+
+## Limits, Ethics, and Uncertainty
+One significant limitation I faced was the uncertainty surrounding the historical origins of folktales. Although I was able to identify connections to various cultural traditions, the existence of an earlier literary version does not necessarily establish where a tale originated. Stories have circulated through oral storytelling, translations, and publications, making it very difficult to trace their origins to one particular country.
+Another limitation was the scope of my historical research. Although my dataset contains 50 tales, I only conducted historical-source research on 11 and more detailed historical coding on five. Additionally, my computational extraction was successful for only 80% of the tales. The limitations of keyword matching demonstrated that computational methods can overlook important cultural relationships even when metadata is successfully extracted.
+From an ethical perspective, I wanted to avoid making unsupported historical assumptions. Instead of filling every field for the sake of completeness, I preserved unknown values and documented unsuccessful extractions. I also avoided redistributing copyrighted translations and historical source notes, instead retaining citations and computationally extracted metadata.
+Throughout this project, I used generative AI to assist with developing Python code, debugging, and suggesting research directions. This project taught me the importance of being transparent about the methods, uncertainties, and interpretive decisions involved in creating cultural data.
+
+
+Further details regarding my use of generative AI are documented in the [project README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/erin-grimm-folklore/README.md).
+
+
+
+
+## Conclusion
+Through creating my custom dataset and auditing an existing dataset, I developed a greater understanding of how classification and computational transformations influence the representation of culture. Although the Brothers Grimm's folktales are commonly associated with German national identity, their historical connections reveal a more complex cultural background. My findings demonstrate that computational methods can both uncover and obscure cultural information depending on how data is structured. Ultimately, this project taught me that representing culture as data requires more than technical accuracy. It also requires historical understanding, ethical consideration, transparency, and an acknowledgment of uncertainty.
+
+
+## Reproducibility and Reuse
+
+
+- **Group repository:** https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/tree/main 
+- **Custom dataset:** https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/erin-grimm-folklore/grimm_folklore_final.csv 
+- **Notebook and code:** https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/erin-grimm-folklore/Grimm_Folklore_Audit.ipynb & https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/erin-grimm-folklore/Grimm_Folklore_Dataset.ipynb 
+- **Documentation:** https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/erin-grimm-folklore/README.md & https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/erin-grimm-folklore/audit_plan.md 
+- **License and reuse conditions:** Researchers should consult the group repository's license before reusing my original data and code. Historical attributions should be interpreted alongside their citations and evidence status. Copyrighted translations and historical source notes are not included for redistribution. The Kaggle dataset should be obtained from its original source and used according to its applicable license.
+- **Suggested citation:** Chon, Erin. "Constructing German Folklore: Cultural Identity and the Limitations of Cultural Data." IS 310: Culture as Data, University of Illinois Urbana-Champaign, 2026.
+
+
+## Works Cited
+Ashliman, D. L. The Grimm Brothers' Children's and Household Tales (Grimms' Fairy Tales). University of Pittsburgh, 1998–2020. <https://sites.pitt.edu/~dash/grimmtales.html>.
+Bottigheimer, Ruth B. Grimms' Bad Girls and Bold Boys: The Moral and Social Vision of the Tales. Yale University Press, 1987.
+Grimm, Jacob, and Wilhelm Grimm. Grimms' Fairy Tales. Project Gutenberg, 2001, eBook no. 2591. <https://www.gutenberg.org/ebooks/2591>.
+Harvard Library. "Folktale Classification and Structure." Library Research Guide for Folklore and Mythology. <https://guides.library.harvard.edu/folk_and_myth/indices>.
+Norberg, Jakob. The Brothers Grimm and the Making of German Nationalism. Cambridge University Press, 2022. <https://doi.org/10.1017/9781009063890>.
+tschomacker. Grimms' Fairy Tales. Kaggle. <https://www.kaggle.com/datasets/tschomacker/grimms-fairy-tales>.
+Zipes, Jack. The Brothers Grimm: From Enchanted Forests to the Modern World. 2nd ed., Palgrave Macmillan, 2002. <https://doi.org/10.1007/978-1-137-09873-3>.
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b1/blob/main/erin-grimm-folklore/data-essay.md) · [Group overview](../index.qmd)

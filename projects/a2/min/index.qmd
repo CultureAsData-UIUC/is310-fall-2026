@@ -1,0 +1,95 @@
+---
+title: When Does a Hit Become Global?
+author: Min K.
+toc: true
+execute:
+  enabled: false
+subtitle: Chart thresholds, missing weeks, and the classifications behind music data
+date: '2026-12-07'
+---
+
+[Group A2 project](../index.qmd)
+
+## Introduction
+
+A song can lead a country chart without entering a platform's Global Top 10. That difference looks like an answer to a question about musical reach, but it is also a result of how charts are assembled, sampled, and compared. This project asks how Spotify's national and Global rankings make musical visibility comparable while leaving listening contexts unresolved. Its argument is modest: chart overlap describes visibility within a specified ranking system, rather than measuring a song's cultural importance or establishing its national identity.
+
+The project connects a 50-position custom sample from Milestone 2 with an audit of Güncel Gürsel Artıktay's archived chart dataset. The custom contribution is now a record-level verification table: original values remain beside coverage decisions, discrepancies, and explicit limits on verification. The archive supports a separate three-date comparison using track identifiers. Together, these products show why apparently straightforward questions about “global music” require attention to dates, thresholds, and classification rules.
+
+## Creating the Custom Dataset
+
+The original sample selects ranks 1–10 from the United States, Brazil, Nigeria, South Korea, and Global charts for October 15, 2026. One row represents a chart position, not a unique recording or listener. Keeping a track's appearances in different charts separate preserves the context in which its rank was assigned. The four national markets are a bounded comparison, not representatives of continents or self-contained musical cultures.
+
+Two transformations are involved. First, chart listings become working representations of listening: dated ranked pages containing titles, credits, and eligible stream counts. The Milestone 2 documentation identifies Kworb as the immediate transcription source and lists Spotify routes for verification. Second, selected page values become CSV fields. The final version preserves that original CSV unchanged and adds a custom verification table linking each position to an evidence decision. The continental `macro_region` field is omitted from the revised table because it adds a broad cultural grouping unsupported by the research question.
+
+This revision follows the instructor's request to preserve sources and distinguish corrections from originals. Verification fields include the source, check date, comparison method, archive stream count, stream difference, and status. Blank direct-Spotify values mean verification was not completed; they do not mean zero streams. Computation supports these decisions by validating keys, locating comparable records, and producing reviewable outputs. It cannot retroactively preserve the exact mirror page read in October.
+
+A present-day source check illustrates that problem. The U.S. Kworb page returned December 3 rather than the sampled week. The dated Spotify route returned an application shell without the requested chart rows in the downloaded HTML. Neither observation establishes the historical numbers. The final table therefore treats source access as evidence about reproducibility instead of converting an accessible URL into a claim of verified data.
+
+## Auditing Existing Culture as Data
+
+Artıktay's versioned Zenodo release supplies chart positions, identifiers, code, and a country-assignment validation sample. Its research context is a comparison of national music charts across Spotify and YouTube. This audit does not rerun the entire study. It examines the preserved 2026 Spotify file, selected source code, and supplied YouTube validation records, keeping the platform-specific scopes separate.
+
+The first computational finding concerns time. For the four national markets, the file contains eleven 2026 observations spaced 28 days apart; Global has 42 weekly observations. October 15 appears only for Global. Consequently, forty custom national rows cannot be checked against a same-date archive row. The script does not substitute October 8 and call it agreement. Instead, it extracts a separate 150-position comparison for August 13, September 10, and October 8, the last three dates shared by the selected markets before the original week.
+
+For the ten same-date Global positions, all stream counts agree with the original sample. Credit formatting is less simple. The custom credit for “BbY WOW” is `KAROL G (with Judeline, rusowsky)`, while the archive separates the same displayed names with vertical bars. A conservative comparison normalizes quotation marks and spacing but does not erase parentheses or reorder collaborators. Seven rows match after normalization; three retain credit-disagreement flags. The discrepancy is evidence about representation, not proof that a different recording exists.
+
+The second audit concerns the meaning of “home country.” The supplied validation table contains 500 YouTube cases, with ten unknown country codes. Comparing the remaining codes without equivalence rules gives 424 agreements out of 490, or 86.5%. Reproducing the evaluator's rule that treats Puerto Rico and the United States as equivalent gives 435 agreements, or 88.8%, matching the supplied report. Eleven cases account for the difference. This is not a calculation error: it is a consequential definition of what counts as agreement. These are sensitivity results for the provided coding, not independent verification of artists' identities or an accuracy estimate for Spotify.
+
+## What the Datasets Reveal Together
+
+<iframe class="project-chart" src="charts/global-overlap.html" title="Country Top 10 overlap with Global Top 10 and Top 200" loading="lazy" style="width:100%;height:350px;border:0"></iframe>
+
+
+::: {.callout-note collapse="true"}
+## Static figure
+
+![Country Top 10 overlap with Global Top 10 and Top 200 on three shared dates.](images/figure-01.png)
+:::
+
+*Figure 1. Counts use Spotify track IDs. Both panels keep the same country Top 10; only the Global cutoff changes. The dates are four weeks apart.*
+
+At the Global Top 10 threshold, U.S. overlap is four, four, and six tracks across the three dates. Brazil, Nigeria, and South Korea each have zero. Yet widening only the Global threshold to 200 changes the result. South Korea has two, one, and zero matches; Brazil has one, zero, and one. A zero in the narrower comparison therefore cannot establish that those recordings are absent from the broader Global ranking, much less from worldwide listening.
+
+Way, Garcia-Gathright, and Cramer's (2020) research finds persistent geographically patterned consumption despite expanded streaming access. It motivates taking differences seriously, but this small chart sample cannot test their listener-level findings. In particular, appearance on a Korean market chart does not establish a recording's Korean origin. The comparison measures where recordings are ranked, not where their creators belong.
+
+Prey's (2020) account of curatorial power helps interpret the Global chart as platform-mediated visibility rather than a transparent summary of taste. His study addresses playlists, so it does not demonstrate how this chart's specific algorithm works. The connection is conceptual: categories and interfaces organize attention. Here, changing a researcher's cutoff changes which recordings become visible as cross-chart matches.
+
+Morris and Powers (2015) similarly argue that streaming access is organized through branded, bounded musical experiences. That perspective supports naming the source layers in this project: Spotify ranking, third-party mirror, archived research export, and custom audit. These are related representations, not interchangeable observations. The archive makes an identifier-based comparison feasible, while creating the smaller table exposes the dates and credit conventions that prevent an effortless join.
+
+The comparison also separates absence from inaccessibility. A track outside a ranked cutoff has a different status from a chart week missing in an archive, and both differ from a page that loads without exposing its historical rows. Collapsing these into one blank cell would make the final chart easier to draw but harder to interpret. The verification statuses preserve that distinction, allowing another researcher to choose a different cutoff or obtain a direct export without erasing what was unavailable during this audit.
+
+## Limits, Ethics, and Uncertainty
+
+This project expanded the comparison across sampled dates, not across consecutive weeks. It cannot detect a recording that entered and left the chart between observations. Top 10 selection also foregrounds chart leaders. The Global chart is not an independent audience against which national charts are tested; national listening contributes to the aggregate under unequal platform conditions. No population adjustment, listener demographics, or causal model is supplied.
+
+The country-rule audit shows why identity classifications require separate scrutiny. A citizenship-related equivalence can be defensible for one operational purpose while obscuring a distinction relevant to cultural circulation. The sensitivity calculation does not select an artist's “true” country, and this project adds no nationality labels to recordings. Its reusable contribution is the visible alternative calculation and the eleven affected rows.
+
+AI assistance is part of this project's labor and limits. Codex generated supporting code, computed results, and helped draft documentation and this essay. Checks included source-file hashes, row counts, identifier joins, reproducing the supplied evaluation rule, and retaining unresolved credit cases. No independent student listening sessions, manual identity recoding, or direct Spotify download are claimed. The archive also declares AI-assisted coding and author review; its review declaration is preserved as provenance, not treated as work repeated here.
+
+## Conclusion
+
+The strongest result is not that one market's music is more global. It is that visibility changes when dates, cutoffs, and equivalence rules change. The custom verification table makes an incomplete historical join legible; the archive comparison shows a narrower zero becoming a broader match. Responsible reuse requires preserving both the numbers and the rules that made them comparable.
+
+## Reproducibility and Reuse
+
+- **Custom data and field definitions:** [verification table](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Min/data/chart_verification.csv), [original sample](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Min/data/initial_chart_sample.csv), and [data dictionary](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Min/data/README.md).
+- **Audit evidence:** [write-up and preserved inputs](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Min/audit/README.md).
+- **Computational work:** [analysis script](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Min/code/analyze_project.py) and [executed notebook](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Min/notebooks/analysis.ipynb).
+- **Group repository:** [Group A2](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2).
+- **Reuse:** original annotations and documentation CC BY 4.0; code MIT. Third-party pages retain their owners' rights. See [README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Min/README.md).
+- **Suggested citation:** Kim, Min. 2026. “When Does a Hit Become Global?” IS310 Group A2, University of Illinois Urbana-Champaign.
+
+## Works Cited
+
+Artıktay, Güncel Gürsel. 2026. *National Music Charts on YouTube and Spotify, 43 Countries, May 2018 to October 2026: Weekly Chart Positions, Home Country Assignments, Validation Sample and Code*. Version 1.0.1. Zenodo. <https://doi.org/10.5281/zenodo.23645386>.
+
+Morris, Jeremy Wade, and Devon Powers. 2015. “Control, Curation and Musical Experience in Streaming Music Services.” *Creative Industries Journal* 8 (2): 106–122. <https://doi.org/10.1080/17510694.2015.1090222>.
+
+Prey, Robert. 2020. “Locating Power in Platformization: Music Streaming Playlists and Curatorial Power.” *Social Media + Society* 6 (2). <https://doi.org/10.1177/2056305120933291>.
+
+Way, Samuel F., Jean Garcia-Gathright, and Henriette Cramer. 2020. “Local Trends in Global Music Streaming.” *Proceedings of the International AAAI Conference on Web and Social Media* 14 (1): 705–714. <https://doi.org/10.1609/icwsm.v14i1.7336>.
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a2/blob/main/Milestone%204/Min/data-essay.md) · [Group overview](../index.qmd)

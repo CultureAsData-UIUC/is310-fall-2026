@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Library editions with and without covers</title>
+<script src="../../../chart-assets/vega-embed.js"></script>
+<style>body{margin:8px;font-family:system-ui,sans-serif;background:white;color:#222}#chart{max-width:100%;overflow:auto}#status{margin:0;font-size:.9rem} </style>
+</head><body><div id="chart" role="region" tabindex="0" aria-label="Open Library editions with and without covers"></div><p id="status" role="status">Loading chart...</p>
+<script type="application/json" id="spec">{"$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "title": "Open Library audit: editions with a dated publication record", "data": {"values": [{"decade": 0, "cover": "Cover available", "editions": 1}, {"decade": 1680, "cover": "Cover available", "editions": 1}, {"decade": 1680, "cover": "No cover", "editions": 1}, {"decade": 1710, "cover": "Cover available", "editions": 2}, {"decade": 1710, "cover": "No cover", "editions": 1}, {"decade": 1750, "cover": "Cover available", "editions": 4}, {"decade": 1760, "cover": "Cover available", "editions": 5}, {"decade": 1770, "cover": "Cover available", "editions": 2}, {"decade": 1790, "cover": "Cover available", "editions": 8}, {"decade": 1800, "cover": "Cover available", "editions": 14}, {"decade": 1810, "cover": "Cover available", "editions": 13}, {"decade": 1820, "cover": "Cover available", "editions": 13}, {"decade": 1820, "cover": "No cover", "editions": 1}, {"decade": 1830, "cover": "Cover available", "editions": 22}, {"decade": 1830, "cover": "No cover", "editions": 1}, {"decade": 1840, "cover": "Cover available", "editions": 17}, {"decade": 1850, "cover": "Cover available", "editions": 23}, {"decade": 1850, "cover": "No cover", "editions": 5}, {"decade": 1860, "cover": "Cover available", "editions": 41}, {"decade": 1860, "cover": "No cover", "editions": 3}, {"decade": 1870, "cover": "Cover available", "editions": 45}, {"decade": 1880, "cover": "Cover available", "editions": 66}, {"decade": 1880, "cover": "No cover", "editions": 6}, {"decade": 1890, "cover": "Cover available", "editions": 75}, {"decade": 1890, "cover": "No cover", "editions": 2}, {"decade": 1900, "cover": "Cover available", "editions": 64}, {"decade": 1900, "cover": "No cover", "editions": 5}, {"decade": 1910, "cover": "Cover available", "editions": 35}, {"decade": 1910, "cover": "No cover", "editions": 2}, {"decade": 1920, "cover": "Cover available", "editions": 18}, {"decade": 1930, "cover": "Cover available", "editions": 6}, {"decade": 1930, "cover": "No cover", "editions": 2}, {"decade": 1940, "cover": "Cover available", "editions": 10}, {"decade": 1940, "cover": "No cover", "editions": 1}, {"decade": 1950, "cover": "Cover available", "editions": 21}, {"decade": 1950, "cover": "No cover", "editions": 3}, {"decade": 1960, "cover": "Cover available", "editions": 38}, {"decade": 1960, "cover": "No cover", "editions": 2}, {"decade": 1970, "cover": "Cover available", "editions": 28}, {"decade": 1980, "cover": "Cover available", "editions": 36}, {"decade": 1980, "cover": "No cover", "editions": 2}, {"decade": 1990, "cover": "Cover available", "editions": 180}, {"decade": 1990, "cover": "No cover", "editions": 5}, {"decade": 2000, "cover": "Cover available", "editions": 308}, {"decade": 2000, "cover": "No cover", "editions": 4}, {"decade": 2010, "cover": "Cover available", "editions": 168}, {"decade": 2010, "cover": "No cover", "editions": 6}, {"decade": 2020, "cover": "Cover available", "editions": 19}, {"decade": 2020, "cover": "No cover", "editions": 1}]}, "mark": "bar", "width": 500, "height": 250, "encoding": {"x": {"field": "decade", "type": "ordinal", "title": "Publication decade"}, "y": {"field": "editions", "type": "quantitative", "title": "Editions"}, "color": {"field": "cover", "type": "nominal", "title": "Cover availability"}, "tooltip": [{"field": "decade"}, {"field": "cover"}, {"field": "editions"}]}}</script>
+<script>
+const chart = document.getElementById('chart');
+function reportHeight() {
+  if (window.parent === window) return;
+  const status = document.getElementById('status');
+  const height = Math.ceil(chart.getBoundingClientRect().height + (status ? status.getBoundingClientRect().height : 0) + 16);
+  window.parent.postMessage({type:'project-chart-size', height}, location.origin === 'null' ? '*' : location.origin);
+}
+new ResizeObserver(reportHeight).observe(chart);
+window.addEventListener('message', event => {
+  if (event.source === window.parent && event.data?.type === 'project-chart-measure') reportHeight();
+});
+const spec = JSON.parse(document.getElementById('spec').textContent);
+if ("audit-cover-counts" === 'genre-by-year' && window.innerWidth < 500) {
+  // Keep the original chart encoding, but move the legend below the plot on phones.
+  spec.width = Math.max(180, window.innerWidth - 70);
+  spec.encoding.color.legend = {...spec.encoding.color.legend, orient:'bottom', columns:2};
+  spec.encoding.x.axis = {...spec.encoding.x.axis, labelOverlap:'greedy'};
+}
+if ("audit-cover-counts".startsWith('salary-') && window.innerWidth < 500) {
+  spec.width = Math.max(160, window.innerWidth - 115);
+  for (const layer of spec.layer) {
+    if (layer.encoding?.x?.axis) layer.encoding.x.axis.tickCount = 3;
+  }
+}
+vegaEmbed('#chart',spec,{actions:false}).then(()=>{document.getElementById('status').remove();reportHeight()}).catch(()=>{document.getElementById('status').textContent='The chart could not load. Refer to the essay or original notebook.';reportHeight()});
+</script>
+</body></html>

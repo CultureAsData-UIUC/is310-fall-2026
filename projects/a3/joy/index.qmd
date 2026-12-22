@@ -1,0 +1,104 @@
+---
+title: One code, many flags
+author: Joy
+toc: true
+execute:
+  enabled: false
+date: '2026-12-11'
+---
+
+[Group A3 project](../index.qmd)
+
+## Introduction
+
+My favorite player is Daniil Medvedev. In March 2022 the Russian flag next to his name disappeared from the scoreboard, and I did not know what to call that. He had not switched anything. I was born in India and moved to the US when I was around eight, and I have felt split between the two for a while. A form with one country box has never fit me well.
+
+When Daria Kasatkina announced on 29 March 2025 that she would play for Australia, the most widely used open tennis dataset had already been calling her Australian for three months. That gap is what this project is about. I ask how media frame tennis players whose national representation changes, and what a dataset's single country code hides about them. I avoid calling all of this "nationality switching" because the cases differ. Some are federation transfers, one rests on permanent residency instead of citizenship and some are flags taken away by the sport's governing bodies.
+
+I worked with two datasets. The custom one has 75 media items about 10 players: six Russian-born players who joined Kazakhstan, Kasatkina (Australia), Natela Dzalamidze (Georgia) and two comparison cases, Andrey Rublev and Aryna Sabalenka, who have competed without a flag since March 2022. The audited one is Jeff Sackmann's ATP and WTA main-draw singles files for 2008 to 2026. My argument is that the coverage treats representation as several things at once (citizenship, residence, funding, family) while the match data flattens it into one code. The audit then shows that this code is not even a record of what appeared next to the player's name on court.
+
+## Creating the custom dataset
+
+One row is one article, interview or statement. My scripts started from 158 candidate URLs and saved 133 usable snapshots, each pinned with a hash. I kept 75 after cutting two near duplicates. Every row has a primary frame from a nine-frame codebook, an optional secondary frame, the identities the piece mentions and whether the player speaks. Turning a web page into a row loses layout, images and tone, so each row also carries a paraphrased evidence note and an uncertainty note.
+
+Entman (1993) treats framing as a choice about which parts of a story get foregrounded, which is why I code what the headline and lead push forward instead of everything an article mentions. Shachar (2011) calls the fast-tracking of elite athletes a talent-for-citizenship exchange. That idea splits into two of my frames: `opportunity_funding` when coverage treats the exchange as normal support and `flag_of_convenience` when coverage treats the flag as bought.
+
+Table 1. Primary frame by case type (n = 75).
+
+| Primary frame | Federation switch (59) | Neutral status (16) |
+|---|---:|---:|
+| `opportunity_funding` | 16 | 0 |
+| `belonging_homecoming` | 10 | 1 |
+| `flag_of_convenience` | 9 | 0 |
+| `politics_war` | 5 | 13 |
+| All other frames | 19 | 2 |
+
+The easy cases are the ones where the player's own words carry the frame. TEN022 is a Nur.kz piece from January 2026 in which Yulia Putintseva, asked about Kazakh fans after an Australian Open win, says she feels Kazakh. I coded it `belonging_homecoming`. Even there the uncertainty note records that she also mentions her Russian roots.
+
+The more useful example is one event seen from different places. Hutchins and Rowe (2012) argue that sport now circulates through networked digital media instead of a single broadcast, so the same story reaches readers as wire copy, national portals and exile outlets. That is why I compare items by where the outlet sits relative to the player's old and new country. When Kasatkina switched, the Australian wire AAP (TEN046) reported a warm welcome from Tennis Australia, which I coded `belonging_homecoming`. Mail.ru (TEN052), a Russian domestic portal, reported it flatly and called it a change of citizenship even though the post it quotes is about permanent residency. Meduza and Radio Svoboda (TEN050, TEN051), exile Russian outlets, built their pieces around people back home calling her a traitor, so those are `loyalty_betrayal`. All three `loyalty_betrayal` items in the dataset come from exile outlets. With n = 3 that is a pointer and not a measurement.
+
+The biggest methodological failure was the first round of coding. I had Claude draft every code, and the first pass only worked from key sentences pulled out of each article. A second pass that read all 77 selected articles in full changed 51 rows. I was surprised by the number, but it made sense, since a few key sentences cannot show what a headline is doing. TEN002, an AFP preview of Elena Rybakina, went from `pragmatic_career` to `flag_of_convenience` once the subheading and a line about "sweeteners" were read in context. In TEN062 the first note had credited Alexander Ovechkin's words to Rublev. My regex keyword flags agree with the final primary frame on only 50 of 75 items. After that I reviewed the items myself, sent back a fix list and approved all 75. A validator reporting zero problems only means the file is consistent. It says nothing about whether a frame fits.
+
+The full read also changed the codebook. Jansen, Oonk and Engbersen (2018) studied 167 Olympic athletes who competed for two countries and found that purely market-driven switches were a limited share, with many echoing earlier migration histories. Dzalamidze fits that warning. In TEN059 she explains that her father is Georgian and that she needed no new passport, so I dropped `belonging_homecoming` and added a `multiple_identity` code.
+
+## Auditing existing culture as data
+
+Sackmann's original repositories returned 404 when I checked on 28 October 2026, so the audit uses an archival mirror pinned to one commit. The files hold 102,609 match rows, which I reshaped into 205,218 player appearances. None has a blank country code. Even the field's identity is unsettled. The README calls it `country_code`, the file header calls it `ioc` and across 34 countries where IOC and ISO codes differ, 36,512 appearances use the IOC form while 6 use the ISO form.
+
+The core result is how rarely the code moves. Only 7 of 3,909 players carry more than one code across 19 seasons, no season file ever holds two codes for one player and 4 of the 7 changes fall exactly between the 2024 and 2025 files. Kasatkina is RUS in 494 appearances through the 2024 file and AUS in all 60 after it. Fourteen of those AUS appearances are from the first weeks of the 2025 season, before her announcement, when she was still playing without a flag. These rows surprised me most. I expected the data to lag behind her switch, and it ran ahead.
+
+Alexander Shevchenko shows the same thing and connects back to my hardest item to code. TEN042 is a Kazakh federation statement from October 2022 saying only that it had received his request, published after a Stockholm results graphic showed him with a Kazakh flag. I coded it other and kept his switch at January 2024. Sackmann codes him KAZ in 36 appearances from July 2022 to November 2023, a period I treat as flagless, since his switch was not official until January 2024.
+
+Table 2. Appearances played without a flag that still carry a country code.
+
+| Player | Code in the data | Appearances |
+|---|---|---:|
+| Andrey Rublev | RUS | 299 |
+| Aryna Sabalenka | BLR | 296 |
+| Daria Kasatkina | RUS, then AUS | 179 + 14 |
+| Alexander Shevchenko | KAZ | 36 |
+| Total | | 824 |
+
+Across my 10 players, 2,976 appearances match what the player was competing as on that date, 831 do not and 39 are unclear because my event dates are only precise to a month or year. The pattern fits codes being stamped onto each season file from a player table as it stood when that file was written. It does not fit a record made match by match. I cannot say when files were rebuilt because the mirror is a single commit with no history, so I describe this as an observed property of the mirror and not as something Sackmann did on purpose.
+
+## What the datasets reveal together
+
+I joined the two by matching each player name to a Sackmann ID (all 10 matched exactly) and then comparing each `tourney_date` with 13 dated representation events. Read side by side, the datasets disagree about what matters. Neutral status dominates the coverage of Rublev and Sabalenka, where 13 of 16 items are `politics_war`, and it does not exist in the match data. Kasatkina's items argue over whether she is a citizen or a resident of Australia, and neither Sackmann's `ioc` column nor my own `to_nation` column can hold that distinction.
+
+The audit also made me change my own dataset. I had been writing `NEUTRAL` in `to_nation` as if it were a code. The governing bodies' joint statement of 1 March 2022 never uses that word. It only says players may not compete under the name or flag of Russia or Belarus. So `NEUTRAL` was my label, and I had quietly made the same move I was criticizing. I built representation_events.csv and code_crosswalk.csv to keep what a source wrote apart from what I use for comparison, and the 2022 flag removal became its own event for Kasatkina, Shevchenko and Dzalamidze.
+
+## Limits, ethics and uncertainty
+
+The sample supports exploratory comparison and nothing stronger. There are 7 or 8 items per player, and nearly all come out of one geopolitical context. The outlet mix (48 items from third countries, 19 from the new country, 8 from the old one) reflects what one search on one day returned. I found no Georgian-language items for Dzalamidze and only one Belarusian outlet for Sabalenka.
+
+Twenty-five items are in Russian. I read them through AI-assisted translation and no fluent reader has checked the paraphrases. AI also drafted every code, so the decisions I can claim are the ones I signed off on, such as keeping Shevchenko's switch at 2024 and coding Kasatkina as AUS with a residency note. For copyright reasons no article text is in the repository.
+
+The audit covers one mirror and singles main draws only. Dzalamidze is mostly a doubles player, so she has zero appearances and still shows as RUS in the players file. The uncertainty I could not resolve is where early codes come from. Putintseva is KAZ in a 2010 row, two years before her citizenship, and I cannot tell whether a later rebuild or the original source produced that.
+
+## Conclusion
+
+The media items and the match files answer different questions. Coverage asks what a switch means and gives different answers depending on where the outlet stands. The match data asks which three letters go next to a name and answers once per season file. What falls between them is what made these cases worth studying: years without a flag, codes that run ahead of the announcement and residency standing in for citizenship. Anyone using a country field in sports data should treat it as one institution's label at one moment and keep representation, legal status and source code in separate, dated fields. I knew that from one-box forms long before I had 824 rows to show it.
+
+## Reproducibility and reuse
+
+Everything is in the joy_tennis_nationality folder of the group repository. The dataset is data/tennis_nationality_dataset.csv with players.csv, representation_events.csv and code_crosswalk.csv beside it. scripts/check_dataset.py validates the structure, scripts/sackmann_audit.py writes the data/audit_*.csv files and notebooks/tennis_final_analysis.ipynb rebuilds the tables and charts. Sackmann's files (CC BY-NC-SA 4.0) and the article snapshots are not redistributed. AI-assisted steps are logged in ai-chat-log.md.
+
+## Works cited
+
+ATP, WTA, ITF and Grand Slams. (2022, March 1). Joint statement by the international governing bodies of tennis. <https://www.atptour.com/-/media/sites/atp-tour/press/press-releases/joint-statement-by-the-international-governing-bodies-of-tennis-1-march-2022.pdf>
+
+Entman, R. M. (1993). Framing: Toward clarification of a fractured paradigm. Journal of Communication, 43(4), 51–58. <https://doi.org/10.1111/j.1460-2466.1993.tb01304.x>
+
+Hutchins, B., & Rowe, D. (2012). Sport beyond television: The internet, digital media and the rise of networked media sport. Routledge. <https://doi.org/10.4324/9780203120415>
+
+Jansen, J., Oonk, G., & Engbersen, G. (2018). Nationality swapping in the Olympic field: Towards the marketization of citizenship? Citizenship Studies, 22(5), 523–539. <https://doi.org/10.1080/13621025.2018.1477921>
+
+Sackmann, J. (2026). Tennis databases, files, and algorithms (tennis_atp, tennis_wta) [Data set]. Tennis Abstract. CC BY-NC-SA 4.0. Accessed through the mirror Aneeshers/tennis-sackmann-archive, commit 8373358735.
+
+Shachar, A. (2011). Picking winners: Olympic citizenship and the global race for talent. Yale Law Journal, 120(8), 2088–2139.
+
+---
+
+**Suggested citation:** Joy (2026). *One code, many flags*. IS 310, University of Illinois Urbana-Champaign.
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a3/blob/main/final%20project%20submission/final%20project%20submission/joy_tennis_nationality/data-essay.qmd) · [Group overview](../index.qmd)

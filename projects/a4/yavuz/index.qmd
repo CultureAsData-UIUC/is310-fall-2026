@@ -1,0 +1,71 @@
+---
+title: Which Move Mattered?
+author: Yavuz A.
+toc: true
+execute:
+  enabled: false
+subtitle: Stockfish, Lichess, and the player’s account of a chess game
+---
+
+[Group A4 project](../index.qmd)
+
+## Introduction
+
+A game can have a worst move and a different turning point. In one of my online chess games, Stockfish identified my tenth move, Re1, as my costliest mistake. In my own review, I chose my opponent’s later g6?? as the moment the game turned. Both observations describe the same game. They answer different questions. A move can deserve criticism even in a win, and what decides the result can depend on an error made by the other player.
+
+I started with a question about what gets lost when playing chess becomes a row of data. I made a dataset of 50 of my own games from Lichess, ran Stockfish on my moves, and reviewed seven games from 2026 by hand. I also audited 200 games from Lichess’s public archive to see what it records about moves, timing, and evaluation. That comparison shows why the difference between a measurable mistake and a turning point needs to be built into the dataset itself.
+
+## Creating the custom dataset
+
+I first tried to pull my games from the API. That attempt returned an HTML page, so I used the Lichess browser export to get 160 games as Portable Game Notation (PGN). PGN gave me a working copy with an ordered move sequence and game headers. I turned those games into rows by applying exclusions and using `python-chess` to replay the move sequence. The project excluded nonstandard variants, computer opponents, casual games, games marked abandoned or rules infraction, and games shorter than ten full moves. Of the 145 games that passed the project’s filters, I kept the ten eligible games from 2023 and 2026 and randomly selected 40 rapid games from 2018 with seed 310. The resulting [CSV](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/yavuz-chess/chess_dataset.csv) has one row per selected game.
+
+For each of my moves, the script evaluated the position before and after the move from my side of the board. The drop is the difference between those two scores, with negative drops set to zero. A lower score means the engine considers the position worse for me. The script counted drops of at least 200 centipawns as blunders and saved the first move with the largest drop. Those are project-specific rules. The script gives Stockfish 0.05 seconds per position and caps the evaluations at 1,000 centipawns in either direction. The resulting values are comparable within the script’s settings, with the limits of a time-bounded search and capped scores.
+
+I wanted a second description of the game from the player’s point of view. For the seven reviewed games, I recorded the moment I thought mattered, how much I agreed with the engine, possible causes of mistakes, and how confident I was in my review. The largest engine drop offered a consistent place to start, which also meant I saw the engine’s assessment before writing my own. This was an anchored review rather than a blinded test. The older 43 rows have engine values and a planned `reconstructed` review mode. Their turning-point and agreement cells are blank. The mode label marks how a future review would be conducted and does not count as a review.
+
+## Auditing existing culture as data
+
+[Lichess publishes its database exports under CC0](https://database.lichess.org/). I used the October 2026 rated standard games export, a compressed PGN file. The audit takes the first 200 complete records from that file. Its script reads PGN headers such as time control, result, ratings, and opening code, then counts move-level clock and evaluation annotations. It also removes PGN directives from comments and checks whether any plain text remains. The [audit table](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/yavuz-chess/lichess_audit.csv) keeps one row per game with counts and basic metadata. It omits player handles and raw comments because they are unnecessary to establish field coverage.
+
+All 200 games in the sample were played on October 1. Clock annotations appear on all 13,554 recorded half-moves. An engine evaluation appears on 947 half-moves across 17 games. One game has a plain-text comment, which records an offer of a draw. A documented offer is an action the system recorded. It gives no evidence about why the player offered it. I chose the file prefix to keep the audit small and reproducible. The results describe this slice, with no claim about the rate of annotation across the month or across Lichess overall.
+
+![Three bars showing that 200 games contain clock annotations, 17 contain an evaluation, and one contains a plain-text comment.](images/figure-01.png)
+
+The audit changed how I described the missing clocks in my custom data. The export I used for my own games lacked clock values, but the monthly archive demonstrably carries them. I can say that I lacked direct clock evidence for interpreting time pressure in the custom dataset. A clock could tell me how much time remained at a given move. Establishing why I rushed would require a different kind of evidence. The archive also carries evaluation values for some games. Coverage alone gives no basis to treat the archive’s values as interchangeable with my own runs of Stockfish.
+
+## What the datasets reveal together
+
+In [the Re1 game](https://lichess.org/jNNTQbfX), my tenth move produced a drop of 346 centipawns in the custom run. My review still named the opponent’s g6?? as the turning point. The same distinction appears in [a second win](https://lichess.org/tMpzGiE8), where Stockfish flagged my 13th move, fxe5, after a drop of 405 centipawns. I picked the opponent’s Qf8?? as the turning point. I recorded agreement with the engine on both games while naming a different move. I can agree that I made a costly mistake and still think a later opponent move decided the game.
+
+The distinction does not require disagreement in every game. In [one loss](https://lichess.org/YD9fSNIi), my review and the engine both identified Bxg3. The agreement field is a response in its own right. I kept the original values, with their variation in capitalization and wording, and normalized them in the notebook for an aggregate count. Six responses explicitly agreed and one indicated partial agreement. I did not use that tally as a move-matching score. Some annotations name a move, some give a move number, and the two questions ask for different judgments.
+
+Ensmenger’s history of computer chess situates the game as a site where AI researchers could operationalize performance and compare systems over time. The precision of the rules made chess an appealing test case. In later work, McIlroy-Young and colleagues showed that an engine designed to predict human moves could improve on strong engines at that specific task. Predicting a player’s next move differs from recovering why they made it, but the study sharpens the distinction between evaluating a move and describing human play. My comparison makes a related distinction with a much smaller, first-person dataset.
+
+## Limits, ethics, and uncertainty
+
+The seven reviewed games are all from 2026, with five bullet and two blitz games. All 40 games from 2018 are rapid. I cannot use the annotated sample to separate the effect of recency from the effect of game speed. I also cannot use the older games to measure agreement until I have their first-person annotations. A remembered game can be interpreted differently from an older one studied after the fact. Keeping both review mode and review completion visible makes that uncertainty possible to check.
+
+Some player notes include possible explanations for an opponent’s move. Those lines document my impression at review time. They offer no basis for inferring another player’s thoughts. The analysis uses their observable moves as examples and omits unrelated identities from the monthly audit. Claude assisted with the original engine workflow. ChatGPT helped draft the archive parser, reproduce the counts, and assemble this draft. The raw annotation text remains the record of my judgments.
+
+## Conclusion
+
+A chess game can be replayed from its moves, timed from its clocks, and evaluated with an engine. The answer to which move mattered depends on what we are trying to explain. I would keep the largest drop on the player’s own moves, the player-nominated turning point, and the review conditions as distinct fields. That structure lets the same record show when two descriptions agree and when each reveals something different.
+
+## Reproducibility and reuse
+
+- **Group repository:** [IS 310 Group A4](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4).
+- **Data:** [Custom chess dataset](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/yavuz-chess/chess_dataset.csv) and [Lichess audit table](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/yavuz-chess/lichess_audit.csv).
+- **Code:** [Analysis notebook](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/yavuz-chess/chess_data_analysis.ipynb), [audit script](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/yavuz-chess/audit_lichess.py), and [original Stockfish script](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/yavuz-chess/analyze_games.py).
+- **Documentation:** [Final project guide](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/yavuz-chess/FINAL_README.md).
+- **Reuse:** Lichess releases monthly database exports under CC0. The repository does not state a separate reuse license for the original annotations or project code. Ask the author about reuse of those materials.
+- **Suggested citation:** Yavuz Abasiyanik, “Which Move Mattered?” IS 310: Culture as Data, Group A4, Fall 2026.
+
+## Works cited
+
+- Ensmenger, Nathan. “Is Chess the Drosophila of Artificial Intelligence? A Social History of an Algorithm.” *Social Studies of Science* 42, no. 1 (2012): 5–30. [DOI](https://doi.org/10.1177/0306312711424596).
+- Lichess. *Lichess Open Database*, rated standard games, October 2026. [Data and format documentation](https://database.lichess.org/).
+- McIlroy-Young, Reid, Siddhartha Sen, Jon Kleinberg, and Ashton Anderson. “Aligning Superhuman AI with Human Behavior: Chess as a Model System.” *KDD* (2020). [Preprint](https://arxiv.org/abs/2006.01855).
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/yavuz-chess/data-essay.qmd) · [Group overview](../index.qmd)

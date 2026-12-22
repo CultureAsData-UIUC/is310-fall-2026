@@ -1,0 +1,217 @@
+---
+title: Investigating TikTok's Explore Page
+author: Sara J.
+toc: true
+execute:
+  enabled: false
+subtitle: What does TikTok feature to guest users on it's explore page? What does
+  that say about popularity on the Internet in 2026?
+date: '2026-12-11'
+---
+
+[Group A1 project](../index.qmd)
+
+## Introduction
+
+TikTok is a platform for users to upload and share short-form video content. As of 2026, Tiktok currently has 2.21 billion monthly active users globally (Singh, 2026). 
+
+I am one of those users, and I personally use the app to like videos, share content with my friends, and keep collections of helpful videos related to my hobbies, like recipe videos, gaming tips, and fashion guides. However, my feed, with all it's interactions, reflects my own viewing history, so it tells me little about what TikTok is promoting to people by default.
+
+With so many users and with features to track video engagement such as comments, likes, and saves, TikTok has a wealth of data pertaining to trends and popular content. TikTok has chosen to offer this data to researchs through an academic API, but restrictive terms of service, and needing approval from the platform for research has made this largely untested in published work (McNulty, 2023). 
+
+Researchers have used workarounds to collect data from the front end of the platform using a logged-out front page and saving a personal For You page (fyp) over time (McNulty, 2023). This project employs similar methods to how McNulty's work was done, on a much smaller scale.
+
+In this project, I collected a sample of videos and corresponding metrics from TikTok's Explore page using a logged-out guest session and audited them by hand for additional language details and AI-generated content. In my sample of the Explore page, 35% of videos contained some AI-generated elements according to my hand audit, though I could not establish a clear link between AI use and engagement.
+
+My research questions were:
+
+1. What content is served to logged-out guest users on the Explore page?
+2. How prevalent is AI-generated content among those videos?
+3. Do videos containing AI-generated content differ in engagement (likes, shares, saves, comments, relative to views) from videos without it?
+
+
+## Creating the Custom Dataset
+
+In order to get a read on what TikTok’s algorithm determines is ‘popular’ content, I decided my best bet would be the Explore page. Because platforms control much of what counts as popular (McNulty, 2023), the Explore page is a useful place to see what TikTok itself decides to feature to its users.
+
+Initially, I imagined my method for collecting video data would be to scroll through TikTok, note important metrics from the video, or even scrape them per video, and do this around 50 times. However, when I tried to implement my methods, I ran into two problems. Pausing on a video, even briefly, would likely bias the algorithm, and affect subsequent videos. Also, using an account that I owned and had scrolling history on would also bias my data collection. For my study then, I needed to use a fresh/guest account and employ a method to instantly collect video data without 'watching' anything. Collecting from the front end of a logged-out page follows approaches described by McNulty (2023). To fix both these problems, I investigated using a web scraper to achieve both courses of action.
+
+TikTok's Research API is the authorized route for researchers interested in their data. However access requires, among other things, an ethical review, a formal research proposal, demonstrated expertise, and agreement to the Research Tools Terms of Service (TikTok). I did not apply because these requirements are designed for larger research programs and could not be met within the timeline of a one-semester course project.
+
+To collect data without scrolling, I used Playwright with Chromium to open a guest instance of the Tiktok Explore page. Once the instance of Chromium was launched, I had the scraper capture page responses sent as the page loaded in, then closed the instance of Chromium. Each pass of the tool typically yielded around 25-35 video links which I could then pursue and scrape for statistics. All of my passes for this project were done in a one hour window on 11/3/2026 from 12:00pm - 1:00pm.
+
+My full method for this data collection, including known limitations and disclaimers is outlined in my [1_collecting.ipynb file](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/notebooks/1_collecting.ipynb). In the data folder of this project, the raw data from these passes is listed as "[public_1_raw_explore_videos.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/data/public_1_raw_explore_videos.csv)".
+
+The dataset has the following fields. Engagement counts are snapshots taken when each video was scraped, so videos collected at different times, or posted at different times, are not directly comparable.
+
+| Text | Raw | Description of Field |
+| -------- | -------- | -------- |
+| Video  | `video_id`   | Anonymized Id of the video; duplicated videos will share the same anonymized id |
+| Description   | `description`   | Description of the video  |
+| Created   | `created`   | Time when video was posted to the platform   |
+| Video Duration   | `duration_sec`  | Duration in seconds of the video   |
+| Views   | `views`   | Number of views at time of collection (see below)   |
+| Likes   | `likes`   | Number of likes on the video at time of recording (see below)  |
+| Comments   | `comments`   | Number of comments on the video at time of recording (see below)  |
+| Shares   | `shares`   | Number of shares on the video at time of recording (see below)   |
+| Saves   | `saves`   | Number of saves on the video at time of recording (see below)   |
+| Music   | `music`  | Background audio used in the video - listed as original sound if one is not used  |
+| Hashtags   | `hashtags`   | List of hashtags attached to the video (which may also be present in the description)  |
+
+## Auditing Existing Culture as Data
+
+One notable thing about our raw data is that I collected duplicate video information. This suggests that Tiktok does pull from some kind of list when selecting Explore page videos, considering the wealth of videos on the platform and the repetition of more than a few videos in this set. However, for me to meaningfully audit this data per video, I needed to remove the duplicate entries. I de-duplicated my raw data based on fully duplicated entries, which gave me a list with some repeated entries, but with new stats. In order to get a fully unique list, I further de-duplicated by video id. 
+
+From there, I now had a list of unique videos I could begin to culturally audit. Looking at the list of videos, I first noticed that some descriptions of videos were in languages other than English. To get languages for each video, I used the python library langdetect to update a new column of languages per video. Later, when I was going through the videos by hand to check if the codes were correct, one video initially caught my eye.
+
+::: {style="display: flex; justify-content: center;"}
+*Example video omitted from the course-site copy.*
+:::
+
+This is one in a series of infamously AI-generated videos. I won't go into the AI 'character' here too much, but considering the video appeared to be fully AI-generated, I assumed the audio was AI-generated as well. If this were true, did this count as an English language video if the AI was generating muffled English sounding speech? In this video however, we clearly hear English words. 
+
+After some investigation, I discovered the audio in the background is actually a [real song](https://genius.com/Chef-boy-and-e-40-gang-gang-gangland-lyrics). However, this example is what inspired me to begin tagging videos with AI labels, as I soon ran into similar videos. 
+
+I tagged videos by watching and listening for unnatural voice-overs, logical errors in the video (unrealistic physics, duplication of objects, visual errors, etc), and by checking whether TikTok's own AI-generated label or the creator's description disclosed AI use.  This method can only detect AI use that is visible or audible, and not, for example, AI-written scripts. A video could have more than one tag. Hand-labeling a sample of TikToks follows an approach used by McNulty (2023).
+
+The labels I recorded that TikTok uses for videos are below. I recorded instances of these tags in the `is_tagged_ai` column. I did not encounter any videos with more than one label.
+
+| Tag | Definition |
+| -------- | -------- |
+| `no`  | Not tagged AI on TikTok |
+| `tiktok-labeled`  | TikTok labeled it "Contains AI-generated media" |
+| `creator-labeled`  | TikTok labeled it "Creator labeled as AI-generated" |
+| `n/a`  | Link was not reachable |
+
+Examples in videos from the dataset:
+
+::: {layout-ncol=2}
+*Example media omitted from the course-site copy; see the original essay.*
+
+*Example media omitted from the course-site copy; see the original essay.*
+
+The two kinds of AI label TikTok displays
+:::
+
+The labels I created for tagging videos by hand are below. Since there were videos that used real songs, I added specific tags for visuals, fully generated visuals, or other items such as songs. 
+
+| Tag | Definition |
+| -------- | -------- |
+| `no_ai`  | No AI use was detected in any stage of video creation |
+| `ai_voice`  | AI voiceover was used (for the purposes of this study, any generated voice regardless of method will be considered here) |
+| `ai_audio`  | AI song is present in accompanying video audio |
+| `ai_visuals`  | Visuals of the video are fully generated using AI and cut together; sound is not present or borrows a non_AI audio|
+| `partial_visuals`  | Some, but not all of the visuals in the video are generated using AI |
+| `fully_generated`  | Video is an uncut clip fully generated using AI |
+| `n/a`  | I could not access this video via the link when revisiting it for the audit process (Either taken down or not available in region) |
+
+The final result with code linked to steps can be found in [2_auditing.ipynb file](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/notebooks/2_auditing.ipynb). The data created from this process is stored in "[public_4_hand_audited.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/data/public_4_hand_audited.csv)".
+
+## What the Datasets Reveal Together
+
+I created a new file called [3_visualizations.ipynb](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/notebooks/3_visualizations.ipynb), which has my code for creating charts using matplotlib.
+
+1. What content is served to new users?
+
+To find this out, I created a wordcloud displaying hashtag use across video descriptions.
+
+![Wordcloud of video hashtags](images/figure-01.png){fig-align="center" width="80%"}
+
+From this chart, we can see that 'fyp' is by far the most popular tag from our data, with 26 uses (~30% of all videos in the dataset). 
+
+To sum up the findings for this question, it appears that videos tagged for a general audience and algorithmic appeal tend to make it onto the for you page frequently.
+
+2. What is the prevalence of AI-generation in videos?
+
+Once I had audited videos with AI tags, I wanted to view what the general make-up of the database contained when it came to AI presence. To do this, I visualized the dataset using a stacked bar chart comparing the `no_ai` tag against the other tags. For videos with multiple ai-related tags, each tag is counted seperately. 
+
+![AI presence in the dataset](images/figure-02.png){fig-align="center" width="80%"}
+
+In the chart above, the 35% value is calculated by taking the total count of videos in the database and subtracting the count of `no_ai` tags, and dividing by the count of videos.
+
+When I compared my tags against TikTok's official tags, we see that the majority (65%) of videos I found to be AI-generated in some way were not disclosed by either the creator or the platform.
+
+![Undisclosed AI presence in the dataset](images/figure-03.png){fig-align="center" width="80%"}
+
+3. Can we determine meaningful relationships between video performance and AI-generated influence?
+
+To answer this question, I created scatterplots of each video's performance metrics (likes, saves, shares, comments) against views. I chose views as the metric for comparison, because all interactions required the video be viewed first for them to occur. 
+
+![Plotted metrics vs. views](images/figure-04.png){fig-align="center" width="80%"}
+
+This chart revealed some interesting relationships. For each line, I calculated and included the correlation coefficient. In this chart, we can see the presence of some outliers, such as in the shares vs. views chart, where 3 ai videos hover above the rest of the points.
+
+To determine a more accurate relationship between the performance of AI and non-AI videos, I then redrew these charts, removing the top 5% of values.
+
+![Plotted metrics vs. views (top 5% values removed)](images/figure-05.png){fig-align="center" width="80%"}
+
+After performing this adjustment, the lines of best fit are a lot closer than before. The only line that shows a visible difference is the shares vs. views line, displaying the trend that share counts are higher among videos created using AI. However, the correlation measures for these lines are r < 0.7, making it hard to say with certainty that such a relationship means anything. 
+
+Ultimately, I was unable to conclude any meaningful relationships between videos created with AI, and non-AI videos with any degree of certainty. 
+
+## Limits, Ethics, and Uncertainty
+
+#### Limits
+
+TikTok is able to track location for PC users. In this way, my use of a guest account is limited, as all of my data will likely be colored at least slightly by my location. I also know that TikTok experiments in other countries when it comes to algorithm use, so I can only really say the data is accurate for someone living in the midwest region of the United States. 
+
+#### Ethics
+
+Although the data is publicly visible, collecting it by scraping may conflict with TikTok's terms of service, and I did not use the Research API or seek institutional review. In my data, I include a step in my audit file where I strip video ids and author data to anonymize creater/videos in the data. However, researchers who build on this work should make their own decision about that tradeoff, and should check creators' profiles and the sensitivity of the content before sharing anything.
+
+For the videos that I did tag as AI, I am confident that they were created using AI, and so downloading them and sharing their contents should not affect real people.
+
+#### Uncertainty
+
+TikTok is secretive about some things regarding it's data, especially when it comes to their algorithm. Additionally, millions of videos are uploaded to the platform daily, making my sample of 112 videos potentially insignificant.
+
+Some videos were not accessible through their id links. For those videos, I marked them with n/a for `ai_generated` column.
+
+Perhaps most significantly, AI determinations were done by me and a group of friends. With our human perception of videos, it is possible that videos containing AI usage escaped our notice. To give an example, there was one video uploaded that I initially determined as being non-AI, with some degree of suspicion, which is what led to me showing it to someone else midway through the project. The video was a grainy recording of a bunch of rabbits in a humerous context, but what this new person identified to me was that at one point in the video, one rabbit splits into multiple, which was a sure sign of AI. Therefore, it is possible my AI counts are undercounted here.
+
+## Conclusion
+
+In conclusion, my audit found that about 35% of the Explore page videos I sampled contained some AI-generated elements, and that most of them (65%) carried no disclosure from the creator or TikTok. While I was unable to determine a meaningful relationship between a video becing created using AI and it's performance, I have determiend that there are definetly AI videos on the platform that are not disclosed, and may continue to confuse viewers.
+
+This is interesting, because it could suggest two things. One possibility is that videos with this tag are selected by TikTok for display on their Explore page. The other possibility is that adding this tag makes videos perform well on the algorithm, causing them to also appear on the Explore page. 
+
+The tag `fyp` appeared on about **~30%** of videos, and the tags viral, for you, dance, and funny also appeared as popular words for videos in our collection. This could mean that TikTok selects videos with these tags for the Explore page, or that adding these tags helps videos perform well enough to be featured. My data cannot distinguish between the two. What it does show is that undisclosed AI content can reach new users by through the Explore page.
+
+
+## Reproducibility and Reuse
+
+- **Group repository:** [Group A1 repository](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1)
+- **Custom dataset:** [Data folder](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/tree/main/final-project/sara/data)
+- **Notebook and code:** [Notebooks](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/tree/main/final-project/sara/notebooks)
+- **Documentation:** [Project README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/README.md)
+- **License and reuse conditions:** See the [group repository license](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/LICENSE.md) and the original sources' terms and reuse conditions.
+- **Suggested citation:** Sara J. (2026). *Investigating TikTok's Explore Page*. IS 310, University of Illinois Urbana-Champaign.
+
+## Works Cited
+
+<!--
+List the scholarship and cultural sources cited in the essay using one consistent citation style.
+
+Markdown footnotes can provide brief clarifications without interrupting the main argument. Add the marker immediately after the relevant sentence:
+
+This category changed during the data-cleaning process.[^category-note]
+
+Then define the note on its own line elsewhere in the document:
+
+[^category-note]: The original category combined adaptations with Tolkien's published works, so I divided it into two fields.
+
+Footnotes should supplement the essay. Put complete citations in the Works Cited section using one consistent citation style.
+-->
+
+
+<!-- I used APA format -->
+
+McNulty, T. (2023, November 8). What's on top of TikTok? *Public Books*. <https://www.publicbooks.org/whats-on-top-of-tiktok/>
+
+Singh, S. (2026, November 14). How many people use TikTok (2026): Active user stats. *DemandSage*. <https://www.demandsage.com/tiktok-user-statistics/>
+
+TikTok. (n.d.). *Research API*. TikTok for Developers. Retrieved December 14, 2026, from <https://developers.tiktok.com/products/research-api/>
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a1/blob/main/final-project/sara/data-essay.qmd) · [Group overview](../index.qmd)

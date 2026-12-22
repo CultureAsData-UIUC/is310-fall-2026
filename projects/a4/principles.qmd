@@ -1,0 +1,108 @@
+---
+title: Collective Principles for Working With Sports and Game Data
+toc: true
+---
+
+[Group A4 project](index.qmd)
+
+**Group:** Group 4  
+**Contributors:** Yavuz A., Gavin W., Jack G., Andres, Kingsley O.   
+**Repository:** <https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/tree/main>
+
+## Purpose and Scope
+
+Our group examines how human performance in sports and games is represented through data. Although our individual projects focus on different areas, we are all interested in how human sports abilities and experiences are turned into measurable statistics.
+
+These principles are intended for researchers and students who work with sports and game data. Our projects cover video game player ratings, professional soccer market values, NFL scouting reports, and chess engine evaluations. 
+
+Our scope does not include sports betting, fan communities, or sports journalism in general. We are mostly interested in how human performance is measured and how these measurements influence our understanding of players.
+
+## How We Developed These Principles
+
+We developed these principles through creating our own datasets, auditing existing datasets, reviewing scholarly sources, and revising our research methods based on instructor feedback.
+
+Although we started with a shared interest in sports and game analytics, our projects developed in different directions. Some of us focused on numerical comparisons, such as player ratings and market values, while others examined human experiences and subjective descriptions that were missing from existing datasets.
+
+Throughout the process, we found that the decisions made during data collection directly affected what we could learn from the data. For example, comparing soccer players using goals and assists may overlook important defensive contributions. Similarly, a chess engine can identify a mistake without explaining why a player made that mistake.
+
+These differences helped us recognize that there is no single way to fully measure human performance. Rather than trying to establish one measurement method that works for every project, we developed principles that help researchers better understand the limitations of the data they work with.
+
+
+
+## Principle 1: Understand What a Metric Actually Measures Before Using it
+
+**Claim:** Before using a statistic or rating to evaluate human performance, researchers should understand what it measures and what it does not account for. A numerical representation should not be treated as a complete representation of a person's ability.
+
+**Why it matters:** Numbers make it easier to compare players, but they can also create misleading impressions. Players with different responsibilities or opportunities may produce very different statistics, even when they are at a similar skill level. Without understanding the context behind these different metrics, researchers may draw incorrect conclusions in their studies.
+
+**Evidence:** In Gavin's EA FC project, Bukayo Saka and Enzo Fernández both have a passing rating of 85, but Saka had more than twice as many expected assists per 90 minutes. However, this does not necessarily mean Saka is a better passer, since the two players are in very different positions on the field.
+
+**Recommended practice:** Researchers should examine how a statistic was produced and whether it is appropriate for their research question. When comparing players, they should consider differences in playing time, responsibilities, and the circumstances under which the data was collected.
+
+**Limits or disagreement:** This principle may not apply as strongly when the purpose of a study is to describe statistical outcomes rather than evaluate a player's overall ability. For example, if a researcher simply wants to identify who scored the most goals in a season, additional context about playing time or tactical responsibilities is not necessary, and there is no "understanding" the metric required to do so.
+
+## Principle 2: Treat What a Dataset Leaves Out as Evidence, Not Just Missing Data
+
+**Claim:** When a dataset is missing a record, it should prompt the researcher to ask questions about why there is missing data, not just let it go by the wayside. A gap in data usually effects why the data is made, and it should not be dropped from the set. 
+
+**Why it matters:** Datasets about human performance are built by people with their own choices about what to record. If a researcher treats absences as random noise, they may treat the pattern in the data as a pattern in the people. A missing record can show which players were covered and which were ignored, and how the data was made.
+
+**Evidence:** In Jack's NFL scouting project, he searched for a pre-draft scouting report for 60 sampled quarterbacks and found 44. The missing reports were not spread evenly: reports existed for all 20 first-round quarterbacks, 16 of 20 in rounds 2–3, and 8 of 20 in rounds 4–7. Coverage followed draft position. The nflverse draft table has no evaluation columns at all, so even when a report existed it left no trace in the open data. Trevor Siemian, a seventh-round pick with no report in the dataset, shows this: nflverse records 40 games, an approximate value of 16 and two seasons as a primary starter, but nothing about how he was described before the draft. This connects to the group's other projects, where some of us looked at subjective descriptions that existing datasets left out, and where a chess engine can mark a mistake without explaining why it happened. boyd and Crawford (2012) argue that big data is not neutral, and Drucker (2011) argues that data are made, not given. Both point to choices behind what appears in a dataset and what doesn't.
+
+**Recommended practice:** Keep rows for missing cases instead of deleting them, and record where you looked. Check whether the gaps follow a pattern, for example by round, era or position. Read the existing dataset's documentation for its source and what it records. Write "not found" as "I did not find a record," not "no record exists," and say what your source cannot show.
+
+**Limits or disagreement:** ome gaps are technical, such as a page that moved or a field that wasn't scraped, and they say nothing about the people involved. Researchers usually can't tell why a record is missing, and the explanation may stay unknown. For a study that only describes recorded outcomes, such as who scored the most goals in a season, the gaps matter less. In Jack's project, the sample for late-round players in 2018–22 had only 2 found reports out of 10, so the pattern is suggestive but too small to prove anything about changes over time.
+
+
+## Principle 3: Verify and Document Data When Combining Multiple Sources
+
+**Claim:** When combining data from different sources, researchers should make sure that the records refer to the same people and relevant time periods. They should also document how the data was matched and organized.
+
+**Why it matters:** Different datasets are often created for different purposes and may organize information differently. Even when two datasets cover the same sport or players, differences in names, dates, and measurement methods can lead to inaccurate comparisons. These errors can affect the results of a study without the researcher realizing it.
+
+**Evidence:** In Kingsley's soccer project, Ballon d'Or rankings from 2021 to 2025 were combined with player market value data to examine the relationship between player recognition and financial valuation. This required matching players across different datasets rather than simply combining the records. A player's market value can also change over time, making the timing of the data important when comparing it with award rankings. This connects to our group's other projects because combining performance statistics, player ratings, scouting reports, or chess evaluations requires researchers to understand how different sources relate to each other.
+
+**Recommended practice:** Researchers should verify player identities, check the time periods covered by each dataset, and review uncertain matches before combining records. They should keep their original datasets, document their matching process, and preserve the code used to create the combined dataset so that future researchers can understand and reproduce their work.
+
+**Limits or disagreement:** Not every dataset provides unique identifiers or complete historical information, so perfect matching may not always be possible. Researchers should acknowledge these limitations rather than assume that every match is accurate. Combining multiple sources can provide a better understanding of human performance, but it does not automatically make the resulting dataset more reliable.
+
+## Principle 4: Keep Engine Evaluations and Player Judgments in Separate Fields
+
+**Claim:** An engine's evaluation of a move and a player's judgment about a game answer different questions. Researchers should record them in separate fields instead of merging them into a single "key moment" or "mistake" column.
+
+**Why it matters:** An engine score measures how far a move falls from the engine's preferred play. It does not say which moment decided the game for the people playing it, or why a move was made. If a dataset stores only one answer, the other is lost, and agreement between the two can look like a contradiction.
+
+**Evidence:** In Yavuz's chess project, in [one of his Lichess games](https://lichess.org/jNNTQbfX), Stockfish identified his tenth move, Re1, as his costliest mistake, with a 346-centipawn drop in evaluation. Yavuz agreed that the move was costly but picked his opponent's later g6?? as the turning point. Both descriptions are accurate, yet a single field could hold only one of them. Guid and Bratko (2006) used a chess program to evaluate world champions' games and designed a method to assess position difficulty to compensate for differences in playing style, which shows that even engine-based measures depend on context the raw score leaves out. This connects to the group's other projects, where a rating, market value, or draft position also sits beside human descriptions that measure something different.
+
+**Recommended practice:** Record the engine's worst move, the evaluation drop, the player's turning point, and the review conditions as separate fields. Document the engine version and search settings next to the engine fields, and note whether the player reviewed the game before or after seeing the engine's results.
+
+**Limits or disagreement:** Yavuz reviewed seven games after seeing the engine results, so his judgments were anchored by the engine. The sample is too small and too dependent on that review order to establish how often independent player judgments would differ from the engine. Separate fields make the difference visible, but they do not by themselves show which description is more useful for a given question.
+
+## Principle 5: Consider the context behind the data before comparing players
+
+**Claim:** When working with sports data, researchers should consider the context behind a player's statistics before comparing them to other players. Looking at numbers alone does not always show the full picture of a player's performance.
+
+**Why it matters:** Players can have different roles, amounts of playing time, and opportunities during a game or season. For example, a soccer player who scores fewer goals might still be very important to their team because of their passing, defensive work, or ability to create opportunities for teammates. If researchers only focus on certain statistics, they might overlook other important parts of a player's performance.
+
+**Evidence:** While working with sports data in Python, we learned that comparing players using only a few statistics can lead to incomplete conclusions. Two players might have very different numbers in certain categories, but that does not automatically mean one player is better than the other. Their positions, responsibilities, and playing time can help explain those differences.
+
+**Recommended practice:** Researchers should look at multiple statistics when evaluating players instead of focusing on just one or two numbers. They should also consider the player's position, role on the team, and playing time. Using Python to explore different variables and compare patterns can help researchers get a better understanding of what the data actually shows.
+
+**Limits or disagreement:** This principle may not be as important when the research question focuses on one specific statistic. For example, if someone only wants to find out which player scored the most goals in a season, comparing goal totals is enough. However, if the goal is to evaluate a player's overall performance, looking at only one statistic is not enough.
+
+
+## Contributions
+
+Summarize who drafted, researched, reviewed, and revised each part of this document. Link to the group's finalized `group-work-log.md`, which should preserve the dated history of the project and clearly identify individual contributions and the group's division of labor.
+
+- **Yavuz A.:** chess analysis and Principle 4 (Keep Engine Evaluations and Player Judgments in Separate Fields).
+- **Jack G.** Principle 2 along with NFL draft scouting analysis.
+- **Gavin W.** Purpose and scope, how we developed these principles, and principle 1.
+- **Kingsley O.:** Ballon d'Or and soccer player market value analysis, and Principle 3 (evaluating players using multiple statistics and contextual information).
+- **Andres**  How important are soccer players for their team, and overall performance, principle 5.
+
+See the [group work log](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/group-work-log.md) for the dated history and individual contributions.
+
+---
+
+[Original collective principles](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/group-principles-template.md)

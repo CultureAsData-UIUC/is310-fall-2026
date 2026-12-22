@@ -1,0 +1,96 @@
+---
+title: What a Football Game Record Leaves Out
+author: Chenglin C.
+toc: true
+execute:
+  enabled: false
+subtitle: Guarantee Payments, Missing Evidence, and the Limits of Standard College
+  Football Data
+date: '2026-12-18'
+---
+
+[Group B3 project](../index.qmd)
+
+## Introduction
+
+College football game data usually makes the sporting event easy to see: two teams, a date, a location, and a final score. Guarantee games add another layer. In these matchups, a larger program commonly pays a smaller program to play a road game, so the event is also a financial relationship between institutions. That relationship is often absent from ordinary game records. This project asks: **what becomes visible when guarantee-game payments are documented alongside the standard sporting record, and what still remains uncertain?**
+
+To answer that question, I created a 50-record dataset of 2024 games in which an FBS team hosted an FCS team and a public source reported a payout or contract-based guarantee. I then audited the way CollegeFootballData (CFBD) represents games. The custom dataset and the audit show that the main challenge is not simply finding a dollar amount. The harder part is deciding what kind of evidence the amount represents and being clear about what cannot be verified. A reported payout, a contract amount, and proof of a completed payment are not interchangeable.
+
+## Creating the Custom Dataset
+
+The custom dataset is stored in `guarantee_games.csv`. One row represents one game. The sample is limited to the 2024 season, FBS home teams, and FCS visiting teams. A game was included only when the date and result could be checked and a public source provided financial evidence. The 50 records are therefore a purposive sample of publicly documented guarantee games, not a random or complete sample of every FBS–FCS game in 2024.
+
+The first transformation brought information from several separate sources into one working representation. The sources included HERO Sports payout reporting, FBSchedules contract-based reporting, official university athletics pages, schedules, and box scores. These sources were not created as one dataset and did not describe the financial arrangement with the same level of detail. For each candidate game, the teams, date, subdivision, score, and payout evidence had to be brought together manually.
+
+The second transformation organized those notes into structured fields. Sporting fields include `game_date`, `home_team`, `away_team`, `home_level`, `away_level`, `home_score`, `away_score`, and `score_difference`. Financial fields include `reported_amount_usd`, `contract_amount_usd`, `actual_payment_evidence`, and `payment_status`. Source and uncertainty fields preserve provenance rather than hiding it.
+
+The most important methodological decision was separating reported, contractual, and confirmed payment evidence. Of the 50 records, 49 contain a reported payout amount, only 2 contain a contract-based amount, and 0 contain independent evidence that the payment was completed. The median available payout in the sample is $500,000, but that number should not be read as a median of verified transfers. It is a median of the best available payout figure recorded for each row.
+
+A concrete example is Southern Illinois at BYU. The public reporting described $560,000 connected to the game, but closer examination showed that the amount combined a $425,000 BYU guarantee with $135,000 tied to an earlier Kansas agreement. Recording only one payout number would hide how that total was constructed. The dataset therefore records the contract-based amount separately and explains the ambiguity in notes.
+
+Computation was used for consistency checking rather than to replace interpretation. The script `check_dataset.py` recalculates score differences, checks the FBS-home/FCS-away scope, detects duplicate games, and counts the different types of payout evidence. The current version reports 0 score-difference problems, 0 out-of-scope rows, and 0 duplicate game records. This makes the dataset internally consistent, but it does not prove that every financial statement is complete.
+
+The project also changed in response to feedback. The original idea was broader and could have expanded toward 75–100 records. Instead, the final dataset stayed at 50 so that the sample definition, source provenance, and missing evidence could be documented more carefully. This made the project smaller, but it also made the sample and the evidence easier to explain and check.
+
+![Financial evidence counts in the custom dataset.](images/figure-01.png)
+
+## Auditing Existing Culture as Data
+
+The existing data audited in this project is CollegeFootballData, a platform and API designed to represent college football through schedules, results, teams, venues, scores, and related sporting metadata. The official Games API includes fields such as season, start date, venue, home and away teams, subdivision classifications, and points. Those fields closely match the sporting side of the custom dataset.
+
+The audit compares the 21 custom fields with the documented CFBD Games schema. Eight custom fields have direct equivalents in CFBD, including season, date, team names, classifications, and final points. `score_difference` is derivable from the two point fields. `location` is only a partial match because CFBD stores a venue rather than the same city-and-state representation. The `notes` field is also only a partial match because CFBD's game notes are not designed to preserve payout provenance or uncertainty.
+
+The largest difference is financial representation. Ten of the 21 custom fields have no direct counterpart in the CFBD Games schema. These include contract amount, reported payout, actual-payment evidence, payment status, contract date, cancellation terms, payout source type, payout source URL, game source URL, and uncertainty notes. This is not a flaw in CFBD. It reflects what the platform defines a college football game to be.
+
+This changes what the same game record can tell a researcher. In CFBD, a game can be represented completely enough for many sports questions without containing any financial relationship between the institutions. In the custom dataset, the financial evidence is part of the record itself. The audit is therefore less about asking why CFBD has no payout field and more about asking what a standard game record leaves out.
+
+![Relationship between the custom fields and the documented CFBD Games schema.](images/figure-02.png)
+
+## What the Datasets Reveal Together
+
+Looking at the two datasets together shows why sources and missing information matter. Standard game data can describe what happened on the field, while the custom data adds evidence about why the matchup may also matter institutionally. Neither representation is sufficient for every question.
+
+The data also shows that guarantee games are not always predictable from the payout or the matchup alone. The median score difference in the sample is 35 points, so many games were lopsided. But three games were decided by seven points or fewer. Texas Tech defeated Abilene Christian 52–51, Colorado defeated North Dakota State 31–26, and Idaho defeated Wyoming 17–13. The Idaho result is especially important because the FCS visitor won. These examples show why payout size and score margin alone cannot establish that a game was "paid to lose."
+
+Published research on guarantee games supports this more careful interpretation. Faure and Cranor (2010) describe financial motivation as a major reason FCS institutions schedule these games, while also identifying exposure, scheduling needs, morale, and injury concerns. Ballou and Nordstrom (2020) focus on athlete safety and show why the institutional relationship cannot be reduced to the payout alone. Toma (2010) places college athletics spending within broader institutional incentives and helps explain why financial decisions in athletics can reflect goals beyond simple short-term efficiency.
+
+## Limits, Ethics, and Uncertainty
+
+The main limitation is verification. Most payout values in the dataset come from secondary reporting, and only two rows currently contain contract-based amounts. No row contains independent evidence of a completed transfer. Blank `contract_date`, `cancellation_terms`, or `actual_payment_evidence` fields therefore mean "not verified from the available public evidence," not zero and not proof that the event did not occur.
+
+The audit has another limit: the final comparison is primarily a schema-level audit of CFBD's documented Games representation, supported by a reproducible field-mapping notebook. CFBD's live API requires authenticated access, so the final package does not claim that all 50 rows were independently matched against live API responses. Instead, it documents exactly which parts of the custom representation CFBD is designed to store and which parts it is not designed to represent. A future extension could use an API key to perform row-level matching of dates, team names, venues, classifications, and scores.
+
+AI tools were used to help organize prose and troubleshoot code. Dataset values, source links, field definitions, and computational checks were reviewed against the project files and cited sources before inclusion. AI output was treated as drafting assistance rather than evidence.
+
+## Conclusion
+
+The most important finding is that a guarantee-game payout is not one self-explanatory number. The meaning of the record changes depending on whether the evidence is a news report, a contract, or proof of payment. Standard football data makes the sporting event visible; the custom dataset makes part of the financial relationship visible; and the remaining blanks show what public evidence still cannot establish.
+
+Creating and auditing these datasets together changed how I understood a "game record." The project showed that collecting values is only one part of building a useful dataset. The sources, evidence level, and uncertainty also need to be documented so another person can understand what the data can and cannot support.
+
+## Reproducibility and Reuse
+
+- **Group repository:** <https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3>
+- **Custom dataset:** `Chenglin/guarantee_games.csv`
+- **Custom-data check:** `Chenglin/check_dataset.py`
+- **CFBD audit notebook:** `Chenglin/cfbd_audit.ipynb`
+- **CFBD field audit:** `Chenglin/cfbd_schema_audit.csv`
+- **Audit write-up:** `Chenglin/cfbd_audit.md`
+- **Documentation:** `Chenglin/README.md`
+- **License and reuse conditions:** Original code is licensed under the MIT License. Original data and documentation produced by Group B3 are licensed under CC BY 4.0. Third-party source material remains subject to its own rights and terms.
+- **Suggested citation:** Chu, Chenglin. 2026. "What a Football Game Record Leaves Out: Guarantee Payments, Missing Evidence, and the Limits of Standard College Football Data." IS310: Culture as Data, University of Illinois Urbana-Champaign.
+
+## Works Cited
+
+Ballou, Daniel E., and Heidi E. Nordstrom. 2020. "Safety of College Football Student-Athletes: Playing Guarantee Games Against Superior Opponents." *Journal for the Study of Sports and Athletes in Education* 14 (2): 83–99. <https://doi.org/10.1080/19357397.2020.1768035>.
+
+CollegeFootballData. "Games." College Football Data API documentation. Accessed December 18, 2026. <https://apinext.collegefootballdata.com/api/games>.
+
+Faure, Caroline E., and Cody Cranor. 2010. "Pay for Slay: An Examination of the Repercussions of the Big Money Game on the Little Guy in College Football." *Journal of Issues in Intercollegiate Athletics* 3: 194–210.
+
+Toma, J. Douglas. 2010. "Intercollegiate Athletics, Institutional Aspirations, and Why Legitimacy Is More Compelling than Sustainability." *Journal of Intercollegiate Sport* 3 (1): 51–68. <https://doi.org/10.1123/jis.3.1.51>.
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Chenglin/data-essay.qmd) · [Group overview](../index.qmd)

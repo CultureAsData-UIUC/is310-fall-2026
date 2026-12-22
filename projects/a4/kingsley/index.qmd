@@ -1,0 +1,105 @@
+---
+title: 'Beyond Performance: How Soccer Players Become Economic Data'
+author: Kingsley O.
+toc: true
+execute:
+  enabled: false
+subtitle: Ballon d'Or rankings, estimated market values, and FIFA 21
+date: '2026-12-11'
+---
+
+[Group A4 project](../index.qmd)
+
+## Introduction
+
+Soccer fans often debate whether the most valuable player is also the best player. However, sporting achievement and economic value do not necessarily mean the same thing. A player can have an outstanding season and still receive a lower market valuation than a younger player with greater perceived potential. My research question is: What player characteristics have the strongest relationship with estimated market value among Ballon d'Or-ranked soccer players from 2021 to 2025?
+
+To investigate this question, I created a dataset combining Ballon d'Or rankings with Transfermarkt-derived player information. I also audited the FIFA 21 complete player dataset, which represents soccer players through video game attributes and in-game valuations. My main finding is that age has the strongest linear relationship with estimated market value among the numerical characteristics I examined in my custom dataset. Examining both datasets also reveals that numerical value depends on the purpose of the system producing it, rather than simply reflecting a player's ability.
+
+## Creating the Custom Dataset
+
+My starting point was the published men's Ballon d'Or rankings. I selected the top 20 ranked players from each year between 2021 and 2025, producing 100 player-year records. I narrowed my original research focus to estimated market value rather than combining salaries, transfer fees, and video game values. These measurements represent different economic concepts and combining them would have made the results difficult to interpret.
+
+I obtained player profiles, historical market values, and performance statistics from the Transfermarkt-derived football datasets maintained by the GitHub user salimt. Using Python, I connected these records to the award rankings. Each row in my custom dataset represents one player in one award year, rather than one unique individual. Transfermarkt player IDs provide identifiers for linking records, while playing position, age, appearances, goals, assists, and award rank describe selected characteristics.
+
+Matching players was not as straightforward as comparing names. Differences in accents, punctuation, and spelling required name standardization. My script automatically matched 84 records, and I manually verified another 15 using identifying information. Simon Kjær remained unmatched. I retained his ranking record with missing fields instead of removing evidence of his inclusion or inventing information. This illustrates what Gitelman (2013) argues through the concept that data are never simply raw: producing usable records involves decisions about what counts as evidence.
+
+I selected the most recent available market value on or before December 31 of each award year and aggregated performance statistics for the club season ending that year. This established a consistent rule, although the performance and valuation dates do not perfectly align. Another important revision involved minutes played. Lionel Messi's 2020/21 LaLiga record reported 35 appearances but only 101 minutes. Because this raised concerns about the reliability of that field, I excluded minutes played from my analysis.
+
+The final dataset contained 100 records, with 99 matched records and no duplicate player-year records. The [custom dataset](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/ballon_dor_analysis_dataset.csv), [documentation](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/documentation.md), [matching script](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/match_players.py), and [dataset construction script](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/build_dataset.py) preserve the decisions behind this process.
+
+## Auditing Existing Culture as Data
+
+For my audit, I selected Stefano Leone's FIFA 21 complete player dataset, published on Kaggle. It contains player information extracted from the Career Mode of the FIFA video game. The dataset is intended to support exploration and comparison of player attributes. Unlike my custom dataset, it includes a much broader population of players and represents their abilities through a game's rating system.
+
+My audit examined which recorded characteristics were associated with in-game value and whether missing values revealed anything about the way players were classified. Using pandas in my Jupyter notebook, I calculated missing-value counts and percentages and examined Pearson correlations between selected numerical attributes and in-game value.
+
+The missing-value analysis revealed an important pattern. All 2,083 goalkeepers lacked a pace rating. Other outfield attributes, including shooting, passing, and dribbling, also had missing values. Goalkeeping-specific attributes were missing for most records. These patterns suggest that missing information is partly connected to the game's position-based representation rather than simply being the result of incomplete collection. Replacing these missing values with zeros would risk confusing an attribute that was not recorded with an actual rating of zero.
+
+Bowker and Star (1999) explain that classification systems shape what becomes visible and what remains excluded. The FIFA dataset provides a practical example: the attributes available for evaluating a player depend partly on the category to which that player belongs.
+
+The correlation analysis showed that overall rating had the strongest positive linear relationship with in-game value among the four characteristics examined. Potential and international reputation also had positive relationships, while age had a much weaker positive relationship. These results describe associations within the game dataset, not independent evidence of how actual transfer markets operate. The precise process used to assign individual ratings and valuations is not established by the CSV itself.
+
+![Pearson correlations between selected player characteristics and FIFA 21 in-game value.](images/figure-01.png)
+
+The [missing-value audit](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/fifa21_missing_values_audit.csv) and [correlation results](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/fifa21_correlations.csv) provide the computational evidence behind these findings.
+
+## What the Datasets Reveal Together
+
+In my custom dataset, age had a Pearson correlation of -0.761 with estimated market value. Assists and goals had positive correlations of 0.372 and 0.311 respectively, while appearances had a weaker positive correlation. Ballon d'Or rank had a negative correlation, meaning that better numerical rankings tended to be associated with higher values. However, its relationship was considerably weaker than the relationship involving age.
+
+![Age and estimated market value among matched Ballon d'Or player-year records.](images/figure-02.png)
+
+These findings challenged the idea that sporting performance alone explains economic valuation. Younger players may be valued partly for their expected future contributions, while older players may have fewer remaining years in their careers. Herm, Callsen-Bracker, and Kreis (2014) examine how crowd-based market-value estimates relate to soccer transfer fees. Their research helps distinguish estimated value from an actual transaction and situates market valuation within a broader process of economic judgment.
+
+The position analysis also revealed differences. Attacking midfielders and left wingers had average estimated values of approximately €105 million, while centre-backs averaged approximately €20 million. However, there were only three centre-back observations, compared with 12 attacking midfield observations. These differences cannot establish that playing a particular position causes higher market value.
+
+![Average estimated market value by playing position, with observation counts.](images/figure-03.png)
+
+The FIFA audit made me more cautious about treating player characteristics as universal measurements. Goals and assists are meaningful statistics, but they do not represent every position equally. Similarly, the game's position-specific ratings demonstrate how different evaluation systems prioritize different abilities.
+
+I did not join the two datasets because they represent different populations, periods, and valuation systems. Their relationship is conceptual rather than a direct numerical comparison. FIFA 21 shows how a game represents ability and potential, while my custom dataset shows how selected sporting characteristics relate to estimated economic value. Together, they demonstrate that the meaning of a player's value depends on how and why it was recorded.
+
+## Limits, Ethics, and Uncertainty
+
+One important limitation emerged when I examined Toni Kroos's 2024 record. His recorded market value was zero. Rather than assuming that this meant he had no sporting or economic worth, I tested whether excluding the record would substantially change my findings. The age correlation changed from -0.761 to -0.757, indicating that the strongest observed relationship was not dependent on that single zero-value record. The [sensitivity analysis](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/market_value_sensitivity_analysis.csv) documents this check. The exact reason for the recorded zero remains uncertain.
+
+My sample also excludes players outside the top 20 Ballon d'Or rankings. It therefore cannot represent professional soccer as a whole. Some players appear in multiple years, meaning that observations are not fully independent. Contract length, injuries, commercial popularity, and other factors that may influence valuation are not included. The correlations are descriptive and do not establish causation.
+
+AI assistance helped me develop Python code, troubleshoot errors, organize documentation, and interpret computational outputs. I ran the notebook locally and inspected the resulting tables and visualizations. The unmatched player record, unreliable minutes-played field, and zero-value observation illustrate why generated code and its outputs require checking rather than automatic acceptance. AI assistance does not independently establish the accuracy of the original source data.
+
+There is also an ethical distinction between measuring selected aspects of a person's career and claiming to measure that person's worth. A market-value estimate is a representation created for a particular purpose. It should not erase contributions that are difficult to quantify, such as tactical awareness, leadership, or defensive positioning. Future users should preserve these limitations when interpreting or reusing the dataset.
+
+## Conclusion
+
+My analysis found that age had the strongest linear relationship with estimated market value among the numerical characteristics examined in my Ballon d'Or dataset. The FIFA 21 audit revealed a different pattern, with overall rating having the strongest relationship among the selected game attributes. These findings do not establish which system measures players more accurately. Instead, they show how different systems construct value through their categories, purposes, and assumptions.
+
+The most important lesson from this project is that understanding soccer as data requires more than calculating correlations. It also requires examining how records were produced, which contributions became visible, and which information was excluded. A player's numerical value is useful evidence, but it is not a complete representation of the player.
+
+## Reproducibility and Reuse
+
+- **Group repository:** [IS310 Fall 2026 Group A4](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4)
+- **Custom dataset:** [ballon_dor_analysis_dataset.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/ballon_dor_analysis_dataset.csv)
+- **Notebook and code:** [final_analysis.ipynb](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/final_analysis.ipynb), [match_players.py](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/match_players.py), [build_dataset.py](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/build_dataset.py)
+- **Documentation:** [documentation.md](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/documentation.md)
+- **Existing dataset:** [players_21.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/players_21.csv)
+- **License and reuse conditions:** The FIFA 21 Kaggle listing identifies its license as CC0. This listing does not independently establish rights over underlying third-party materials. Consult the original source terms and group repository license before redistributing the Transfermarkt-derived records or other materials. Preserve source attribution and documented limitations. To reproduce the analysis, place both CSV datasets alongside the notebook and run all cells using Python, pandas, and matplotlib.
+- **Suggested citation:** Osei-Tutu, Kingsley. 2026. *Beyond Performance: How Soccer Players Become Economic Data*. IS310, University of Illinois Urbana-Champaign, Group A4.
+
+## Works Cited
+
+Bowker, Geoffrey C., and Susan Leigh Star. 1999. *Sorting Things Out: Classification and Its Consequences*. MIT Press.
+
+Gitelman, Lisa, ed. 2013. *“Raw Data” Is an Oxymoron*. MIT Press.
+
+Herm, Steffen, Hans-Markus Callsen-Bracker, and Henning Kreis. 2014. “When the Crowd Evaluates Soccer Players' Market Values: Accuracy and Evaluation Attributes of an Online Community.” *Sport Management Review* 17 (4): 484–492.
+
+Leone, Stefano. 2020. *FIFA 21 Complete Player Dataset*. Kaggle. <https://www.kaggle.com/datasets/stefanoleone992/fifa-21-complete-player-dataset>.
+
+salimt. n.d. *Football Datasets*. GitHub. <https://github.com/salimt/football-datasets>.
+
+Ballon d'Or ranking sources, 2021–2025. Individual source references are recorded in [ballon_dor_top20_2021_2025.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/ballon_dor_top20_2021_2025.csv).
+
+---
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-a4/blob/main/Kingsley/data-essay.qmd) · [Group overview](../index.qmd)

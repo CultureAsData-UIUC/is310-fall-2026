@@ -1,0 +1,132 @@
+---
+title: Different Dollar Figures for the Same Player
+author: Vedant P.
+toc: true
+execute:
+  enabled: false
+date: '2026-12-16'
+---
+
+[Group B3 project](../index.qmd)
+
+## Introduction
+
+In the 2025 NFL Draft, Cam Ward was selected first, followed by Travis Hunter. According to On3, which calculates the name, image, and likeness (NIL) market value of college athletes, Ward was valued at \$2,003,029 and Hunter at \$5,687,036. Professional contract tracking website Spotrac lists Ward's rookie contract at \$48,839,618 and Hunter's at \$46,649,126. On one site, Hunter is worth nearly three times as much as Ward. On the other, he is worth a little less.
+
+While Spotrac was documenting a contract signed following the draft, On3 was estimating the market value of a college player. However, each one places a dollar amount next to the same name, leaving the reader to calculate the difference. The first 50 picks across On3, Spotrac, and Over the Cap, a second contract site, are the focus of my project. Sometimes there are hundreds of thousands of dollars between the two contract sites that describe the same signed deals.
+
+## Creating the Custom Dataset
+
+I was instructed to select one draft cohort and to keep each type of figure distinct in the feedback for my first milestone. For picks 1 through 50, each player has one row in the final dataset. Each source's figure has its own column, and each row stores the page links and the collection date, December 11, 2026.
+
+I gathered the data by using browser automation to read every page and save the raw results, and then I created the dataset using two scripts. `build_dataset.py` joins the sources by draft pick, subtracts Over the Cap's figure from Spotrac's, and leaves a blank when a source has no value. The CSV and the saved results are then compared by `check_dataset.py`.
+
+The choice to leave the blanks was genuine. Twelve of the fifty players' profiles on On3 have no valuation. On3's separate draft page does display a number for four of them: Tyler Warren, Shemar Stewart, Donovan Jackson, and Tyleik Williams. The dataset would have appeared more comprehensive if those four numbers had been copied into the profile column, but it would have concealed the fact that On3 provides two distinct responses for the same player. The dataset flags the rows and retains both columns.
+
+The largest error concerned a label. Spotrac reports "Career Earnings," and Over the Cap reports an amount "earned." The project initially treated both as money received thus far. For all 50 players, Spotrac's figure was \$1.2 million to \$3.1 million higher. A difference in definition was indicated by a gap in each and every row. Spotrac displays the same figure elsewhere as "2 Year Cash," so it covers the 2025 and 2026 seasons. Over the Cap's number also proved to be narrower than its label:
+
+``` python
+import pandas as pd
+d = pd.read_csv("data/nfl_2025_draft_valuation_to_contract.csv")
+gap = d["otc_cash_earned_to_date_usd"] - d["spotrac_signing_bonus_usd"]
+print(gap.min(), gap.max())
+# 839992 840020
+```
+
+According to the Over the Cap pages I reread, the amount "earned" for each player is equal to the signing bonus plus roughly \$840,000, the 2025 salary. That column still seems to count just the first year in December of the second season.
+
+## Auditing Existing Culture as Data
+
+According to On3's [methodology page](https://www.on3.com/nil/news/about-on3-nil-valuation-per-post-value/), the valuation started out as a proprietary algorithm and changed to a deal based model on July 1, 2026. The number now "reflects the current player contract value," according to the page. What happened to earlier valuations is not stated. My dataset's valuations were all last updated between December 2024 and February 2025, which is 70 to 142 days prior to the draft. The update date is the primary clue, and numbers from the previous algorithm are stored on a website that now refers to its numbers as contract based. Additionally, 44 of the profiles are labeled as Private, 3 as Normal, 2 as Pending, and 1, Ward's, as Final. None of those labels had definitions that I could find.
+
+Because it depends on what the market will pay, Penrose (2023) contends that it might be impossible to determine a fair market value for NIL. Although the NCAA is her target, the point also applies to a media company with its own formula, so I interpreted On3's figure as an estimate from one company.
+
+I then compared Over the Cap with Spotrac. They agree on the contract total for 49 out of 50 players, the signing bonus for 48, and the guaranteed money for 45, using a \$100 rounding tolerance. The yearly rows indicated the locations of each gap when I went back and reviewed the live pages on December 16.
+
+| Player (pick) | Field | Spotrac | Over the Cap | Where the gap sits |
+|:---|:---|---:|---:|:---|
+| T.J. Sanders (41) | Contract total | \$10,720,408 | \$10,645,408 | Both list a \$75,000 workout bonus in 2028, but Spotrac’s 2028 base salary is also \$75,000 higher, so the bonus appears to be counted twice. |
+| Mykel Williams (11) | Signing bonus | \$14,780,620 | \$14,046,502 | My sum of Over the Cap’s yearly rows comes up short. |
+| Alfred Collins (43) | Guarantee | \$8,330,859 | \$9,071,886 | 2028 salary guaranteed: \$269,458 on Spotrac, \$1,010,470 on Over the Cap. That explains \$741,012 of the gap. |
+| Will Johnson (47) | Guarantee | \$7,660,119 | \$8,046,753 | Over the Cap’s own rows add up to \$7,660,118. |
+| JT Tuimoloau (45) | Guarantee | \$8,751,358 | \$8,405,411 | 2028 salary guaranteed: about \$1 million on Spotrac, \$658,737 on Over the Cap. |
+
+Five of the seven contract gaps larger than \$1,000. Booker's signing bonus has the same cause as Williams's, and Taylor's guarantee the same cause as Collins's and Tuimoloau's. Elijah Arroyo's guarantee gap is only \$548.
+
+Over the Cap's \$8,046,753 for Johnson is exactly the guarantee that both sites list for Terrance Ferguson, the player selected immediately ahead of him. Over the Cap's yearly rows for Johnson are within one dollar of Spotrac's figure. I can't prove it, but it appears to be a copying error.
+
+My own dataset was the source of the Williams gap. The script added up four annual amounts because Over the Cap does not display a single signing bonus figure. Spotrac's \$14,780,620 is precisely four times the first year's \$3,695,155. The page doesn't explain why the later years are lower. Over the Cap's own \$15,620,620 "earned" figure for Williams is equal to Spotrac's bonus plus \$840,000, so the sites may agree on the bonus and only differ in the annual split. My column's construction was at least partially to blame for what appeared to be a dispute between two websites.
+
+Benford's Law, which predicts how frequently each first digit should appear, was tested against two college athletics finance databases by Jones (2020), who discovered that they mostly fit. Because \$8,046,753 is a plausible guarantee for a pick in the forties, Johnson would not be caught by that test, which determines whether an entire dataset appears credible. The rows had to be added by someone who opened his page.
+
+## What the Datasets Reveal Together
+
+![Rookie contract total by overall pick and On3 valuation. Players with no valuation on their On3 profile are represented by hollow circles. They do not represent \$0; they are merely drawn at the bottom of the chart to indicate their location.](images/figure-01.png)
+
+The Spearman rank correlation between the contract total and the pick is precisely negative 1.0, and the contract totals on the right fall with each pick. Though much more loosely, the On3 valuations on the left also tend to decline. For the 38 players who have one, their correlation with pick is negative 0.67. There is only a 0.26 correlation between them and On3's follower counts. According to my interpretation, a player's contract total primarily indicates where he was selected because NFL rookie compensation is based on the pick, whereas the player's valuation reveals something different. Since On3's methodology page does not provide the formula, I am unable to say what.
+
+The temptation to divide one number by another is strong. Hunter's contract is 8.2 times his On3 valuation. With a \$266,671 valuation and a \$18,073,176 contract, Jahdae Barron's is 67.8 times his. That does not prove that Barron's team overpaid or that On3 undervalued him. It contrasts a contract signed after the draft with an estimate from prior to the draft. Understanding the meaning of numbers before comparing them and knowing who is paying are two of my group's principles that apply in this situation. A team agreed to pay Barron's contract. The On3 page does not show that anyone paid him \$266,671.
+
+The figure also runs into my group's principle about explaining what is missing. The chart had to place the hollow circles somewhere, so they are on the zero line, but On3 never claimed those 12 players were worthless. According to D'Ignazio and Klein (2020), numbers cannot speak for themselves and need their context attached.
+
+A similar claim is made in the essays Gitelman (2013) gathered: since people have already shaped data, it is never truly raw. One minor example is the Sanders contract. The \$75,000 bonus is listed on both websites, but because Spotrac seems to count it twice, their totals differ. My group's fourth principle is to check with code before returning to the original sources. Code discovered that gap, and reading the two pages explained it.
+
+## Limits, Ethics, and Uncertainty
+
+Nothing about later rounds or undrafted players is included here because these are the first 50 picks. I only gathered On3's draft page values for picks 1 through 32, and the dataset is a snapshot from a single day. I never saw a contract either. I can say that the rows on one site add up while those on another do not, but I am unable to state what Collins or Tuimoloau was actually guaranteed.
+
+The CSV matches what the pages stated, according to the checks I performed. Since the same scripts that created the dataset also verify it, they are not an independent review. The code and process log in this repository are my attempt to demonstrate the work that goes into data projects, as requested by D'Ignazio and Klein (2020).
+
+There are actual young people in the rows. It is simple to interpret a valuation as a person's worth, and a blank as having no value at all.
+
+## Conclusion
+
+I set out to compare an estimate with a contract and ended up with several kinds of numbers: an old estimate, a signed total, a guarantee, one year of pay, and two years of pay. They all have the same appearance on the page. The next time I see a dollar figure next to a player, I'll look up the date, see what the label says, and, if there are any yearly rows, open them. I wouldn't use a page to rank players if it doesn't specify what its number counts.
+
+## Reproducibility and Reuse
+
+- Group repository and license:
+  [is310-fall-2026-group-b3](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3)
+- Dataset:
+  [`data/nfl_2025_draft_valuation_to_contract.csv`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Vedant/Vedant/data/nfl_2025_draft_valuation_to_contract.csv)
+- Source comparisons: [`data/source_checks.csv`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Vedant/Vedant/data/source_checks.csv)
+- Documentation and reuse conditions: [`README.md`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Vedant/Vedant/README.md)
+- Audit: [`audit.md`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Vedant/Vedant/audit.md)
+- Code: [`code/build_dataset.py`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Vedant/Vedant/code/build_dataset.py) and
+  [`code/check_dataset.py`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Vedant/Vedant/code/check_dataset.py)
+- Notebook:
+  [`notebooks/valuation_to_contract_audit.ipynb`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Vedant/Vedant/notebooks/valuation_to_contract_audit.ipynb)
+- Process log: [`ai-chat-log.md`](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Vedant/Vedant/ai-chat-log.md)
+
+## Works Cited
+
+D’Ignazio, C., & Klein, L. F. (2020). *Data feminism*. MIT Press.
+<https://doi.org/10.7551/mitpress/11805.001.0001>
+
+Gitelman, L. (Ed.). (2013). *“Raw data” is an oxymoron*. MIT Press.
+
+Jones, W. A. (2020). A Benford analysis of National Collegiate Athletic
+Association Division I finance data. *Journal of Sports Economics,
+21*(3), 234 to 255. <https://doi.org/10.1177/1527002519887430>
+
+Penrose, M. (2023). The NCAA’s challenge in determining NIL market
+value. *Oklahoma Law Review, 76*(1), 203.
+<https://digitalcommons.law.ou.edu/olr/vol76/iss1/9>
+
+### Data sources
+
+On3. (n.d.). *About On3 NIL Valuation*. Retrieved December 16, 2026,
+from
+<https://www.on3.com/nil/news/about-on3-nil-valuation-per-post-value/>
+
+Over the Cap. (n.d.). *Player contract pages*. Retrieved December 11 and
+16, 2026, from <https://overthecap.com>
+
+Spotrac. (n.d.). *NFL player contract pages*. Retrieved December 11 and
+16, 2026, from <https://www.spotrac.com>
+
+---
+
+**Suggested citation:** Vedant P. (2026). *Different Dollar Figures for the Same Player*. IS 310, University of Illinois Urbana-Champaign.
+
+[Original essay and supporting materials](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b3/blob/main/Vedant/Vedant/data-essay.qmd) · [Group overview](../index.qmd)
